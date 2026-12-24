@@ -66,8 +66,8 @@ export default function Toolkit() {
                 </em>
               </h2>
               <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-paper/60 sm:text-base">
-                The languages, frameworks and infrastructure I reach for when turning
-                an idea into a running product.
+                The languages, frameworks and infrastructure I use to turn an idea into
+                a running product.
               </p>
 
               <div
@@ -148,7 +148,7 @@ export default function Toolkit() {
               <p className="mt-8 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.16em] text-paper/55 lg:mt-auto lg:pt-10">
                 {active.id === "ai"
                   ? "LLM application toolkit — retrieval, embeddings and vector search"
-                  : "Used across CareOS, Wanderlust, Rozgar Nepal & High School Youth Club"}
+                  : "Skills drawn from Manoj's coursework, projects and practice"}
               </p>
             </div>
           </div>

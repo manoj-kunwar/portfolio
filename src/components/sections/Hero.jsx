@@ -138,7 +138,7 @@ export default function Hero() {
 
             <Reveal delay={240}>
               <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-faint">
-                <span className="text-muted">Daily stack</span>
+                <span className="text-muted">Core stack</span>
                 <span className="hidden h-px w-5 bg-line sm:block" aria-hidden="true" />
                 {profile.hero.stackLine.map((item, i) => (
                   <span key={item} className="inline-flex items-center gap-3">

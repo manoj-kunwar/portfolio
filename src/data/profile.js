@@ -1,7 +1,7 @@
 export const profile = {
   name: "Manoj Kunwar",
   role: "Full-Stack Engineer",
-  availability: "Open to SDE & Full-Stack internships · 2027",
+  availability: "Open to SDE & full-stack internships or new-grad roles · 2027",
   email: "manojkunwar626@gmail.com",
   phone: "+91 63554 99709",
   phoneRaw: "+916355499709",
@@ -17,19 +17,19 @@ export const profile = {
     headline: ["Full-stack engineer", "shipping products that"],
     accent: "actually work.",
     intro:
-      "I'm Manoj Kunwar — a full-stack developer from Nepal, finishing my B.Tech in Computer Science at Parul University. I turn complex ideas into fast, reliable web apps with React, Node.js and MongoDB.",
+      "I'm Manoj Kunwar, a full-stack engineer from Nepal finishing my B.Tech in Computer Science at Parul University. I turn complex ideas into fast, reliable web products with React, Node.js and MongoDB.",
     stackLine: ["React", "Node.js", "MongoDB", "AWS"],
   },
   about: {
-    lead: "I like owning the whole pipeline — schema design, API design, the interface, and the deploy.",
+    lead: "I like owning the whole pipeline — from database schema and API design to the interface and the production deploy.",
     body: [
-      "Most of what I know comes from shipping real products instead of tutorials: a telemedicine platform with live video, a rental marketplace handling real traffic, a job portal for Nepal, and a community platform that a youth club actually uses.",
-      "I care about the details users feel — sub-300ms responses, layouts that hold up on a cheap phone, and interfaces that explain themselves. When I'm not building, I'm usually solving a DSA problem or reading about distributed systems.",
+      "Most of what I know comes from shipping real products rather than following tutorials: a telemedicine platform with live video, a rental marketplace built for real traffic, a job portal for Nepal, and a community platform that a local youth club uses.",
+      "I care about the details users notice — sub-300ms responses, layouts that hold up on low-cost phones, and interfaces that explain themselves. When I'm not building, I'm usually solving a DSA problem or reading about distributed systems.",
     ],
     values: [
       {
         title: "Performance is a feature",
-        body: "Indexes, aggregations and lean bundles — speed is part of the product, not an afterthought.",
+        body: "Indexes, aggregation pipelines and lean bundles — speed is part of the product, not an afterthought.",
       },
       {
         title: "Clarity over cleverness",
@@ -37,7 +37,7 @@ export const profile = {
       },
       {
         title: "Own it end to end",
-        body: "From the first schema to the production deploy, I stay accountable for the whole outcome.",
+        body: "From the first database schema to the production deploy, I stay accountable for the whole outcome.",
       },
     ],
   },
@@ -77,7 +77,7 @@ export const stats = [
     value: 4,
     pad: 2,
     label: "Production apps shipped",
-    detail: "Live, open source & built end to end",
+    detail: "Live, open source and built end to end",
   },
   {
     id: "dsa",
@@ -121,7 +121,7 @@ export const certifications = [
     id: "ibm-ai",
     title: "Artificial Intelligence Fundamentals",
     issuer: "IBM",
-    note: "AI principles, machine learning basics and model evaluation.",
+    note: "Core AI principles, machine learning basics and model evaluation.",
     url: "https://www.credly.com/badges/ec0de40d-57a6-4f64-adc2-d0eff71faafc/public_url",
   },
   {
@@ -142,7 +142,7 @@ export const certifications = [
     id: "nptel-iot",
     title: "Introduction to Internet of Things — Elite",
     issuer: "NPTEL · IIT Kharagpur",
-    note: "12-week NPTEL course (Jul–Oct 2026). Elite certificate with a consolidated score of 79%.",
+    note: "A 12-week NPTEL course (Jul–Oct 2026), completed with an Elite certificate and a consolidated score of 79%.",
     url: "https://drive.google.com/file/d/1rC87Q7UHV2YtLcV2ks_LPIfvKRH3YFQ5/view?usp=sharing",
   },
 ];

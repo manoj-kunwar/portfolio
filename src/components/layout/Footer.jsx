@@ -16,8 +16,8 @@ export default function Footer() {
               <Logo />
             </a>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              Full-stack engineer building fast, useful web products — from schema to
-              ship.
+              Full-stack engineer building fast, reliable web products — from database
+              schema to production.
             </p>
             <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
               <MapPin className="h-3.5 w-3.5 text-accent-deep" aria-hidden="true" />

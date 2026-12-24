@@ -51,12 +51,12 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: "Grounded, not generic",
-    body: "Answers come from Manoj's resume and project data — with sources, and no invented experience.",
+    body: "Answers come from Manoj's résumé and project data — with cited sources and no invented experience.",
   },
   {
     icon: Zap,
-    title: "Cited & instant",
-    body: "Follow-up ideas, copy-ready answers and cited pages — no sign-up, no waiting.",
+    title: "Cited and copy-ready",
+    body: "Source links, copy-ready answers and suggested follow-up questions — no sign-up required.",
   },
 ];
 
@@ -69,12 +69,12 @@ const STEPS = [
   {
     kicker: "Retrieve",
     title: "Grounded in verified facts",
-    body: "Every answer is built from Manoj's portfolio data using a strict fact sheet — not open-web guesses.",
+    body: "Each reply is built from Manoj's verified portfolio data using a strict fact sheet — never open-web guesses.",
   },
   {
     kicker: "Cite",
     title: "Sources and next questions",
-    body: "Each reply links the matching case study or profile, and suggests useful follow-ups to keep going.",
+    body: "Every reply links the matching case study, live app or profile and suggests follow-up questions to keep exploring.",
   },
 ];
 
@@ -237,7 +237,7 @@ export default function Agent() {
                 </em>
               </>
             }
-            description="Skip the scrolling. Ask about projects, AI engineering, stack, role fit or availability — every answer is grounded in Manoj's verified portfolio data, with sources and smart follow-ups."
+            description="Skip the scrolling. Ask about projects, AI engineering, stack, role fit or availability — every answer is grounded in Manoj's verified portfolio data, with cited sources and useful follow-up questions."
             action={
               <div className="inline-flex w-fit items-center gap-2.5 rounded-full border border-line bg-white px-4 py-2.5 text-[12.5px] font-semibold text-ink shadow-card">
                 <span className="relative flex h-2 w-2">

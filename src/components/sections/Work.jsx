@@ -26,7 +26,7 @@ export default function Work({ onOpenProject }) {
                 </em>
               </>
             }
-            description="Four production products — a telemedicine platform, a rental marketplace, a jobs portal and a community platform. Each one is live, open-source and built end to end."
+            description="Four production products — a telemedicine platform, a rental marketplace, a job portal and a community platform. Each one is live, open source and built end to end."
             action={
               <a
                 href={profile.github}
@@ -68,10 +68,10 @@ export default function Work({ onOpenProject }) {
           <div className="rounded-[28px] border border-line bg-white/60 p-5 sm:p-7">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
               <h3 className="text-lg font-bold tracking-[-0.02em] text-ink">
-                More experiments on GitHub
+                More projects on GitHub
               </h3>
               <p className="text-sm text-muted">
-                Always building something — currently exploring AI-powered apps.
+                Always building — currently exploring AI-powered applications.
               </p>
             </div>
             <ul className="mt-5 grid gap-2.5 sm:grid-cols-3">

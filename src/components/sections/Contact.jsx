@@ -203,8 +203,8 @@ export default function Contact() {
                 </h2>
                 <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-paper/65">
                   I&apos;m open to SDE and full-stack internships or new-grad roles starting
-                  in 2027 — and always up for a good product problem. Send a message here,
-                  or reach me on WhatsApp.
+                  in 2027 — and always happy to discuss a good product problem. Send a
+                  message here or reach me on WhatsApp.
                 </p>
 
                 <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center">

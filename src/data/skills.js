@@ -3,7 +3,7 @@ export const skillGroups = [
     id: "frontend",
     label: "Frontend",
     icon: "monitor",
-    blurb: "Interfaces that feel fast and obvious.",
+    blurb: "Interfaces that feel fast, clear and effortless.",
     skills: [
       "React.js",
       "Next.js",
@@ -32,7 +32,7 @@ export const skillGroups = [
     id: "backend",
     label: "Backend",
     icon: "server",
-    blurb: "APIs, auth and business logic that hold up under load.",
+    blurb: "APIs, authentication and business logic that hold up under load.",
     skills: [
       "Node.js",
       "Express.js",
@@ -48,7 +48,7 @@ export const skillGroups = [
     id: "data",
     label: "Data",
     icon: "database",
-    blurb: "Schemas, indexes and caches that keep queries quick.",
+    blurb: "Schemas, indexes and caches that keep queries fast.",
     skills: [
       "MongoDB",
       "Mongoose",
@@ -62,7 +62,7 @@ export const skillGroups = [
     id: "cloud",
     label: "Cloud & DevOps",
     icon: "cloud",
-    blurb: "Ship it, watch it, keep it healthy.",
+    blurb: "Deploy, monitor and keep production healthy.",
     skills: [
       "AWS",
       "Docker",

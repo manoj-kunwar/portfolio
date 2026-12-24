@@ -25,7 +25,7 @@ export default function Journey() {
                 </em>
               </>
             }
-            description="From my first C++ program to production systems used by real people — here's the short version."
+            description="From my first line of C to production systems used by real people — here is the short version."
           />
         </Reveal>
 
@@ -99,8 +99,9 @@ export default function Journey() {
                   </em>
                 </h3>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-paper/60">
-                  955+ problems across LeetCode, GFG, HackerRank, Codeforces and CodeChef.
-                  Contest ratings and a daily streak keep the fundamentals sharp.
+                  955+ problems solved across LeetCode, GeeksforGeeks, HackerRank,
+                  Codeforces and CodeChef. Contest ratings and a daily streak keep the
+                  fundamentals sharp.
                 </p>
 
                 <dl className="mt-6 grid grid-cols-2 gap-2.5">
