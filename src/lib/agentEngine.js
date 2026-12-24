@@ -898,7 +898,12 @@ function resolve(question, history = []) {
     const entry = matchTech(lower);
     if (entry) {
       const firstMatch = projects.find((item) => entry.projectIds.has(item.id));
-      return { reply: techProjectsAnswer(entry), topic: "tech-projects", extra: { entry, project: firstMatch } };
+      const matchedRepo = otherRepos.find((repo) => entry.repoNames.has(repo.name));
+      return {
+        reply: techProjectsAnswer(entry),
+        topic: "tech-projects",
+        extra: { entry: { ...entry, repoHref: matchedRepo?.href }, project: firstMatch },
+      };
     }
   }
 

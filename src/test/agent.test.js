@@ -158,6 +158,11 @@ describe("Grounded agent engine", () => {
     const aws = answerQuestion("Which projects use AWS?");
     expect(aws).toMatch(/None of Manoj's four shipped projects lists AWS/i);
     expect(aws).toContain("Cloud & DevOps");
+
+    const langchainMeta = getAgentMeta("Which projects use LangChain?");
+    expect(langchainMeta.sources.map((source) => source.href)).toContain(
+      "https://github.com/manoj-kunwar/Langchain"
+    );
   });
 
   it("answers AI/LLM, certification, role-fit and year questions from verified data", () => {
