@@ -16,6 +16,19 @@ export const skillGroups = [
     ],
   },
   {
+    id: "ai",
+    label: "AI Engineering",
+    icon: "sparkles",
+    blurb: "LLM features grounded in retrieval and real data.",
+    skills: [
+      "LLMs",
+      "RAG",
+      "LangChain",
+      "Embeddings",
+      "Vector Databases",
+    ],
+  },
+  {
     id: "backend",
     label: "Backend",
     icon: "server",
@@ -73,6 +86,7 @@ export const skillGroups = [
       "DBMS",
       "Operating Systems",
       "Computer Networks",
+      "Java",
       "C",
       "C++",
     ],

@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
-import { Cloud, Cpu, Database, MonitorSmartphone, Server } from "lucide-react";
+import { Cloud, Cpu, Database, MonitorSmartphone, Server, Sparkles } from "lucide-react";
 import { skillGroups } from "../../data/skills.js";
 
 const GROUP_ICONS = {
   monitor: MonitorSmartphone,
+  sparkles: Sparkles,
   server: Server,
   database: Database,
   cloud: Cloud,
@@ -145,7 +146,9 @@ export default function Toolkit() {
               </ul>
 
               <p className="mt-8 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.16em] text-paper/55 lg:mt-auto lg:pt-10">
-                Used across CareOS, Wanderlust, Rozgar Nepal &amp; High School Youth Club
+                {active.id === "ai"
+                  ? "LLM application toolkit — retrieval, embeddings and vector search"
+                  : "Used across CareOS, Wanderlust, Rozgar Nepal & High School Youth Club"}
               </p>
             </div>
           </div>

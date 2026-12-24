@@ -70,6 +70,13 @@ describe("Grounded agent engine", () => {
     expect(certs).toContain("IBM");
     expect(certs).toContain("Amazon Web Services");
     expect(certs).toContain("Smart Interviews");
+    expect(certs).toContain("NPTEL");
+    expect(certs).toContain("Introduction to Internet of Things");
+    expect(certs).toContain("79%");
+
+    const iot = answerQuestion("Does he have an IoT certification?");
+    expect(iot).toContain("Introduction to Internet of Things");
+    expect(iot).toContain("IIT Kharagpur");
   });
 
   it("answers skills, availability, contact and resume questions", () => {
@@ -80,6 +87,19 @@ describe("Grounded agent engine", () => {
     const backend = answerQuestion("Does he know backend?");
     expect(backend).toContain("Node.js");
     expect(backend).toContain("JWT");
+
+    const ai = answerQuestion("Does he know LangChain and RAG?");
+    expect(ai).toContain("AI Engineering");
+    expect(ai).toContain("LLMs");
+    expect(ai).toContain("LangChain");
+    expect(ai).toContain("RAG");
+    expect(ai).toContain("Embeddings");
+    expect(ai).toContain("Vector Databases");
+
+    const java = answerQuestion("Does he know Java?");
+    expect(java).toContain("Core CS");
+    expect(java).toContain("Java");
+    expect(answerQuestion("Does he know TypeScript?")).toContain("TypeScript");
 
     const fit = answerQuestion("Is he a good fit for a full-stack internship?");
     expect(fit).toContain("2027");

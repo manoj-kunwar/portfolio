@@ -47,6 +47,12 @@ function localApiPlugin() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), localApiPlugin()],
+  server: {
+    watch: {
+      // Playwright writes these during test runs; ignoring them avoids page reloads mid-test.
+      ignored: ["**/playwright-report/**", "**/test-results/**"],
+    },
+  },
   build: {
     target: "es2020",
     cssCodeSplit: true,

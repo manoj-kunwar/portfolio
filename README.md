@@ -12,8 +12,8 @@ Visitors can explore:
 
 - A concise introduction and verified headline numbers, including 955+ DSA problems solved and a 7.64 CGPA at Parul University.
 - Four production projects with live and source links, plus a full case-study sheet for each (problem, contribution, engineering highlights, architecture flow and stack).
-- Background, education, certifications and a from-first-year-to-now journey timeline.
-- An interactive technical toolkit grouped into Frontend, Backend, Data, Cloud & DevOps and Core CS.
+- Background, education, four certifications (IBM, AWS, Smart Interviews and NPTEL IoT) and a from-first-year-to-now journey timeline.
+- An interactive technical toolkit grouped into Frontend, AI Engineering, Backend, Data, Cloud & DevOps and Core CS — including TypeScript, Java, LLMs, RAG, LangChain, Embeddings and Vector Databases.
 - Eight competitive-programming profile links and contest results.
 - A **grounded AI agent** that answers questions about Manoj's projects, stack, DSA record, fit and availability using only verified portfolio data.
 - A **contact form built to send for real**: `POST /api/contact` delivers email through Resend, Web3Forms or Formspree when a provider key is configured, and returns an honest error (never a fake success) with WhatsApp, `mailto:` and copy-message fallbacks when email delivery is unavailable. **Send on WhatsApp** opens a click-to-chat with the composed message pre-filled.
@@ -33,7 +33,7 @@ The site is a single page with in-page section anchors (`#home`, `#work`, `#abou
 
 ## Screenshots
 
-All screenshots are captured from the production build on this project.
+All screenshots are captured from the current build of this project.
 
 | Desktop homepage | Mobile homepage |
 | --- | --- |
@@ -53,13 +53,13 @@ All screenshots are captured from the production build on this project.
 
 - **Premium responsive design** — warm editorial palette, Geist + Instrument Serif typography, consistent tokens for radius, spacing, borders and shadows.
 - **Sticky navigation** — active-section indicator, scroll-progress accent line, skip-to-content link and a five-tab floating mobile dock (Home, Work, AI, About, Contact) with 44px+ touch targets.
-- **Hero section** — name, role, availability, primary CTAs (`See selected work`, `Download résumé`, `Ask my AI`), a row of labelled profile links and a portrait composition with verified metrics.
+- **Hero section** — name, role, availability, primary CTAs (`See selected work`, `Download résumé`, `Ask my AI`), a row of labelled profile links and a black-and-white studio portrait composition with verified metrics.
 - **Verified stats band** — production apps shipped, DSA problems solved, peak LeetCode rating and CGPA.
 - **Selected work** — two large featured project rows and two compact project cards with domain, year, proof points and technology tags.
 - **Interactive case-study sheet** — bottom sheet on mobile and centred modal on desktop with focus trapping, Escape/backdrop close, scroll lock and real project links.
-- **About section** — portrait, story, engineering values, education card and three credential links.
+- **About section** — studio portrait, story, engineering values, education card and four credential links: IBM Artificial Intelligence Fundamentals, AWS Cloud Practitioner Essentials & Cloud Foundations, Smart Coder Diamond (Smart Interviews) and NPTEL Elite in Introduction to Internet of Things (IIT Kharagpur).
 - **Journey and competitive programming** — timeline of milestones, contest statistics, achievements and eight profile links.
-- **Technical toolkit** — keyboard-accessible tabs (arrow keys, Home/End) across five skill groups; no invented proficiency bars.
+- **Technical toolkit** — keyboard-accessible tabs (arrow keys, Home/End) across six skill groups — Frontend, AI Engineering, Backend, Data, Cloud & DevOps and Core CS — with no invented proficiency bars. The AI Engineering group covers LLMs, RAG, LangChain, Embeddings and Vector Databases; TypeScript sits in Frontend and Java in Core CS.
 - **AI agent** — chat UI with suggested prompts, typing indicator, Enter-to-send / Shift+Enter newline, reset and grounded provider label.
   - Default (zero config): a deterministic knowledge engine built from the same verified data that powers the site (`provider: "knowledge"`), including project deep-dives, follow-up questions, fit-for-role answers and an honest "not listed" fallback.
   - Optional upgrade: add a `GROQ_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` or `OPENROUTER_API_KEY` in Vercel and `/api/agent` calls that model with a strict fact-sheet system prompt. If the provider errors or times out, the endpoint falls back to the knowledge engine automatically. The browser also falls back to the local engine if `/api/agent` is unreachable.
@@ -243,7 +243,7 @@ npm run build
 npm run preview
 ```
 
-The build output is written to `dist/`. The current build is roughly 115 kB app JS (32 kB gzip), 181 kB React vendor JS (57 kB gzip), 16 kB icons vendor JS (6 kB gzip) and 55 kB CSS (11 kB gzip), plus self-hosted font files and static images.
+The build output is written to `dist/`. The current build is roughly 116 kB app JS (33 kB gzip), 181 kB React vendor JS (57 kB gzip), 16 kB icons vendor JS (6 kB gzip) and 56 kB CSS (11 kB gzip), plus self-hosted font files and static images.
 
 ---
 

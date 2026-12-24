@@ -32,12 +32,12 @@ export default function About() {
               <div className="relative overflow-hidden rounded-[32px] border border-line bg-paper-2">
                 <img
                   src="/assets/manoj-about.webp"
-                  width="1024"
-                  height="995"
-                  alt="Manoj Kunwar working on his laptop at a desk"
+                  width="941"
+                  height="1672"
+                  alt="Portrait of Manoj Kunwar, full-stack engineer"
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[5/4.6] w-full object-cover object-center sm:aspect-[5/4.2]"
+                  className="aspect-[5/4.6] w-full object-cover object-[50%_30%] sm:aspect-[5/4.2]"
                 />
                 <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl border border-white/40 bg-white/90 px-3.5 py-3 backdrop-blur-md sm:inset-x-4 sm:bottom-4">
                   <div className="flex items-center gap-2.5">
@@ -139,7 +139,7 @@ export default function About() {
                   <Award className="h-4 w-4 text-accent-deep" aria-hidden="true" />
                   Certifications &amp; credentials
                 </p>
-                <ul className="mt-3.5 grid gap-2.5 sm:grid-cols-3">
+                <ul className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
                   {certifications.map((cert) => (
                     <li key={cert.id} className="h-full">
                       <a

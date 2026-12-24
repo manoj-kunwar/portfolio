@@ -43,11 +43,24 @@ describe("Portfolio data integrity", () => {
     expect(profile.resumeUrl).toBe("/resume.pdf");
     expect(profile.github).toContain("github.com/manoj-kunwar");
     expect(profile.linkedin).toContain("linkedin.com/in/manoj-kunwar56");
-    expect(certifications).toHaveLength(3);
+    expect(certifications).toHaveLength(4);
     certifications.forEach((cert) => expect(cert.url).toMatch(/^https:\/\//));
+    const iotCert = certifications.find((cert) => cert.id === "nptel-iot");
+    expect(iotCert).toMatchObject({
+      issuer: "NPTEL · IIT Kharagpur",
+      title: "Introduction to Internet of Things — Elite",
+    });
+    expect(iotCert.url).toContain("drive.google.com");
 
-    expect(skillGroups.length).toBeGreaterThanOrEqual(5);
+    expect(skillGroups.length).toBeGreaterThanOrEqual(6);
     skillGroups.forEach((group) => expect(group.skills.length).toBeGreaterThanOrEqual(5));
+    const allSkills = skillGroups.flatMap((group) => group.skills);
+    ["TypeScript", "Java", "LLMs", "RAG", "LangChain", "Embeddings", "Vector Databases"].forEach(
+      (skill) => expect(allSkills).toContain(skill)
+    );
+    const aiGroup = skillGroups.find((group) => group.id === "ai");
+    expect(aiGroup.label).toBe("AI Engineering");
+    expect(aiGroup.skills).toEqual(["LLMs", "RAG", "LangChain", "Embeddings", "Vector Databases"]);
 
     expect(timeline.length).toBe(4);
     expect(codingProfiles.length).toBe(8);

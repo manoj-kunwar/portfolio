@@ -18,10 +18,11 @@ const PROJECT_ALIASES = {
 
 const GROUP_ALIASES = {
   frontend: ["frontend", "front-end", "front end", "react", "next.js", "nextjs", "typescript", "tailwind", "javascript", "html", "css", "ui"],
+  ai: ["ai", "artificial intelligence", "llm", "llms", "rag", "retrieval augmented generation", "retrieval", "langchain", "embedding", "embeddings", "vector database", "vector databases", "vector db", "vector store", "generative ai", "genai", "machine learning"],
   backend: ["backend", "back-end", "back end", "node", "node.js", "nodejs", "express", "rest api", "rest apis", "api", "jwt", "passport", "authentication", "bcrypt"],
   data: ["database", "databases", "mongodb", "mongo", "mongoose", "redis", "mysql", "sql", "aggregation", "indexing"],
   cloud: ["cloud", "aws", "docker", "devops", "vercel", "render", "deployment", "deploy", "git", "github actions", "postman"],
-  core: ["core cs", "fundamentals", "oop", "dbms", "operating systems", "computer networks", "networks", "c++", "c language", "data structures"],
+  core: ["core cs", "fundamentals", "oop", "dbms", "operating systems", "computer networks", "networks", "java", "c++", "c language", "data structures"],
 };
 
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -119,7 +120,7 @@ function experienceAnswer() {
   return [
     "Manoj doesn't list formal internship or employment history yet — he graduates with his B.Tech in CSE in 2027.",
     "",
-    "What he does have is four production projects built and deployed end to end, 955+ DSA problems solved, and certifications from IBM, AWS and Smart Interviews.",
+    "What he does have is four production projects built and deployed end to end, 955+ DSA problems solved, and certifications from IBM, AWS, Smart Interviews and NPTEL (IIT Kharagpur).",
     "",
     `He's open to SDE and full-stack internships or new-grad roles starting in 2027. For role details, email ${profile.email} or message him on WhatsApp (${profile.whatsapp}).`,
   ].join("\n");
@@ -194,7 +195,7 @@ function skillsAnswer(text) {
       "Manoj's toolkit, grouped:",
       ...skillGroups.map((item) => `• ${item.label}: ${item.skills.join(", ")}`),
       "",
-      "His day-to-day stack is React, Next.js, TypeScript, Node.js, Express and MongoDB, with Redis, Docker and AWS when the product needs them.",
+      "His day-to-day stack is React, Next.js, TypeScript, JavaScript and Java, Node.js, Express and MongoDB, with Redis, Docker and AWS when the product needs them. He also works with LLMs, RAG, LangChain, embeddings and vector databases.",
     ].join("\n");
   }
   return null;
@@ -205,7 +206,7 @@ function certificationsAnswer() {
     "Certifications:",
     ...certifications.map((cert) => `• ${cert.title} — ${cert.issuer}. ${cert.note}`),
     "",
-    "All three are linked from the About section.",
+    `All ${certifications.length} are linked from the About section.`,
   ].join("\n");
 }
 
@@ -480,7 +481,7 @@ export function answerQuestion(question, history = []) {
     return dsaAnswer(lower);
   }
 
-  if (includesAny(lower, ["certification", "certifications", "certified", "certificate", "ibm", "credly", "smart coder", "smart interviews", "aws cloud"])) {
+  if (includesAny(lower, ["certification", "certifications", "certified", "certificate", "ibm", "credly", "smart coder", "smart interviews", "aws cloud", "iot", "internet of things", "nptel"])) {
     return certificationsAnswer();
   }
 

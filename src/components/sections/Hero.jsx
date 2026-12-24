@@ -196,12 +196,12 @@ export default function Hero() {
                     src="/assets/manoj-profile.webp"
                     srcSet={profileSrcSet}
                     sizes="(min-width: 1024px) 410px, (min-width: 640px) 430px, 84vw"
-                    width="600"
-                    height="600"
+                    width="941"
+                    height="1672"
                     alt="Manoj Kunwar, full-stack engineer"
                     fetchPriority="high"
                     decoding="async"
-                    className="h-full w-full object-cover object-[50%_22%] transition-transform duration-700 ease-smooth group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-[50%_36%] transition-transform duration-700 ease-smooth group-hover:scale-[1.03]"
                   />
                   <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[11.5px] font-semibold text-ink backdrop-blur">
                     <MapPin className="h-3.5 w-3.5 text-accent-deep" aria-hidden="true" />

@@ -138,6 +138,13 @@ export const certifications = [
     note: "Advanced algorithms, dynamic programming, graphs and complexity analysis.",
     url: "https://smartinterviews.in/certificate/bf878cd2",
   },
+  {
+    id: "nptel-iot",
+    title: "Introduction to Internet of Things — Elite",
+    issuer: "NPTEL · IIT Kharagpur",
+    note: "12-week NPTEL course (Jul–Oct 2026). Elite certificate with a consolidated score of 79%.",
+    url: "https://drive.google.com/file/d/1rC87Q7UHV2YtLcV2ks_LPIfvKRH3YFQ5/view?usp=sharing",
+  },
 ];
 
 export const socialLinks = [
