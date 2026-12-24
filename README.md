@@ -1,6 +1,6 @@
 # Manoj Kunwar — Personal Developer Portfolio
 
-A premium, mobile-first developer portfolio for **Manoj Kunwar**, a full-stack engineer building production web products with React, Node.js and MongoDB. The site presents real, resume-verified work — CareOS, Wanderlust, Rozgar Nepal and the High School Youth Club platform — with interactive case studies, a technical toolkit, competitive-programming records, certifications and a contact composer.
+A premium, mobile-first developer portfolio for **Manoj Kunwar**, a full-stack engineer building production web products with React, Node.js and MongoDB. The site presents real, resume-verified work — CareOS, Wanderlust, Rozgar Nepal and the High School Youth Club platform — with interactive case studies, a technical toolkit, competitive-programming records, certifications, a **grounded AI agent**, and a contact form that sends **real email or WhatsApp messages**.
 
 **Live site:** [portfolio-three-ashen-84.vercel.app](https://portfolio-three-ashen-84.vercel.app/)
 
@@ -15,8 +15,9 @@ Visitors can explore:
 - Background, education, certifications and a from-first-year-to-now journey timeline.
 - An interactive technical toolkit grouped into Frontend, Backend, Data, Cloud & DevOps and Core CS.
 - Eight competitive-programming profile links and contest results.
-- A contact form that validates the fields and prepares a real email draft — it never shows a fake "sent" state.
-- A downloadable one-page resume (`public/resume.pdf`).
+- A **grounded AI agent** that answers questions about Manoj's projects, stack, DSA record, fit and availability using only verified portfolio data.
+- A **contact form that really sends**: `POST /api/contact` delivers email through the configured provider, with an honest error state and WhatsApp/email fallbacks if delivery is unavailable. **Send on WhatsApp** opens a click-to-chat with the composed message pre-filled.
+- A prominent **résumé download** in the header, hero, AI section and footer, plus labelled GitHub, LinkedIn, LeetCode, CodeChef and WhatsApp links.
 
 All personal details, project metrics and links come from Manoj's resume, existing portfolio content and public repositories. No companies, experience, statistics or testimonials were invented.
 
@@ -26,7 +27,7 @@ All personal details, project metrics and links come from Manoj's resume, existi
 
 **Production URL:** <https://portfolio-three-ashen-84.vercel.app/>
 
-The site is a single page with in-page section anchors (`#home`, `#work`, `#about`, `#journey`, `#stack`, `#contact`).
+The site is a single page with in-page section anchors (`#home`, `#work`, `#about`, `#journey`, `#stack`, `#assistant`, `#contact`).
 
 ---
 
@@ -38,31 +39,42 @@ All screenshots are captured from the production build on this project.
 | --- | --- |
 | ![Desktop homepage](docs/screenshots/desktop-home.png) | ![Mobile homepage](docs/screenshots/mobile-home.png) |
 
-| Projects section | About section | Contact section |
-| --- | --- | --- |
-| ![Projects section](docs/screenshots/projects.png) | ![About section](docs/screenshots/about.png) | ![Contact section](docs/screenshots/contact.png) |
+| AI agent | Contact section |
+| --- | --- |
+| ![AI agent section](docs/screenshots/assistant.png) | ![Contact section](docs/screenshots/contact.png) |
+
+| Projects section | About section |
+| --- | --- |
+| ![Projects section](docs/screenshots/projects.png) | ![About section](docs/screenshots/about.png) |
 
 ---
 
 ## Features
 
 - **Premium responsive design** — warm editorial palette, Geist + Instrument Serif typography, consistent tokens for radius, spacing, borders and shadows.
-- **Sticky navigation** — active-section indicator, scroll-progress accent line, skip-to-content link and a workspace-style floating mobile dock (44px+ touch targets).
-- **Hero section** — name, role, availability, primary/secondary CTAs, social links and a portrait composition with verified metrics.
+- **Sticky navigation** — active-section indicator, scroll-progress accent line, skip-to-content link and a five-tab floating mobile dock (Home, Work, AI, About, Contact) with 44px+ touch targets.
+- **Hero section** — name, role, availability, primary CTAs (`See selected work`, `Download résumé`, `Ask my AI`), a row of labelled profile links and a portrait composition with verified metrics.
 - **Verified stats band** — production apps shipped, DSA problems solved, peak LeetCode rating and CGPA.
 - **Selected work** — two large featured project rows and two compact project cards with domain, year, proof points and technology tags.
 - **Interactive case-study sheet** — bottom sheet on mobile and centred modal on desktop with focus trapping, Escape/backdrop close, scroll lock and real project links.
 - **About section** — portrait, story, engineering values, education card and three credential links.
 - **Journey and competitive programming** — timeline of milestones, contest statistics, achievements and eight profile links.
 - **Technical toolkit** — keyboard-accessible tabs (arrow keys, Home/End) across five skill groups; no invented proficiency bars.
-- **More on GitHub** — links to CineMatch AI, QuickDine and Mini ERP + CRM.
-- **Contact composer** — name, email, subject and message validation with helpful inline errors; builds a `mailto:` draft and lets visitors copy the email, draft or address. Nothing is stored or claimed as sent.
-- **Responsive footer** — branding, navigation, social and contact links, copyright and back-to-top button.
+- **AI agent** — chat UI with suggested prompts, typing indicator, Enter-to-send / Shift+Enter newline, reset and grounded provider label.
+  - Default (zero config): a deterministic knowledge engine built from the same verified data that powers the site (`provider: "knowledge"`), including project deep-dives, follow-up questions, fit-for-role answers and an honest "not listed" fallback.
+  - Optional upgrade: add a `GROQ_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` or `OPENROUTER_API_KEY` in Vercel and `/api/agent` calls that model with a strict fact-sheet system prompt. If the provider errors or times out, the endpoint falls back to the knowledge engine automatically. The browser also falls back to the local engine if `/api/agent` is unreachable.
+  - The agent speaks about Manoj in the third person, never pretends to be him, never invents experience or features, and refuses private/sensitive details.
+- **Contact that sends** — name, email, subject and message validation with inline errors and a hidden honeypot field.
+  - **Send email** posts to `/api/contact`, which validates again server-side, applies a best-effort per-IP rate limit and relays the message through Resend, Web3Forms, Formspree or FormSubmit AJAX (see [Environment Variables](#environment-variables)). Success shows a clear "Message sent." state; failures show an honest error with WhatsApp, `mailto:` and copy-message fallbacks — the UI never fakes a sent state.
+  - **Send on WhatsApp** builds a `https://wa.me/916355499709?text=…` click-to-chat link with the composed draft. Validation must pass first, then WhatsApp opens with the message ready for the visitor to press send.
+  - Direct copy-email and `mailto:` actions remain available.
+- **Résumé download** — header, hero, AI section and footer links use `download="Manoj-Kunwar-Resume.pdf"` pointing at `public/resume.pdf`.
+- **Responsive footer** — branding, navigation, social (GitHub, LinkedIn, LeetCode, CodeChef, WhatsApp) and contact links, résumé download, copyright and back-to-top button.
 - **Animation with care** — lightweight CSS/IntersectionObserver reveals, count-up stats and hover transitions; everything respects `prefers-reduced-motion`.
 - **Accessible** — semantic landmarks, labelled controls, visible focus rings, WCAG AA contrast for text and keyboard-operable dialogs/tabs.
 - **SEO and sharing** — title, meta description, canonical URL, Open Graph and Twitter cards with a generated 1200×630 `og.jpg`, JSON-LD Person/WebSite schema, sitemap, robots.txt and web manifest.
 - **Performance** — responsive WebP variants (`srcset`/`sizes`) for every project cover and the portrait, lazy loading below the fold, preloaded hero image, Fontsource self-hosted fonts, hashed vendor chunks and no animation/3D libraries.
-- **Quality gates** — oxlint, Vitest + React Testing Library, Playwright E2E across desktop/tablet/mobile and a GitHub Actions CI workflow.
+- **Quality gates** — oxlint, Vitest + React Testing Library (components, engine and API handlers), Playwright E2E across desktop/tablet/mobile and a GitHub Actions CI workflow.
 
 ---
 
@@ -73,14 +85,18 @@ All screenshots are captured from the production build on this project.
 | UI | React 19, JavaScript (ES modules), JSX |
 | Build | Vite 8, PostCSS, Autoprefixer |
 | Styling | Tailwind CSS 3, custom design tokens in `src/index.css` and `tailwind.config.js` |
-| Icons | lucide-react, inline GitHub/LinkedIn SVG marks |
+| Icons | lucide-react, inline GitHub/LinkedIn/WhatsApp SVG marks |
 | Fonts | Fontsource: Geist Variable, Geist Mono Variable, Instrument Serif (self-hosted) |
 | State & logic | React hooks, IntersectionObserver, `requestAnimationFrame` |
+| Serverless API | Vercel Node functions (`/api/agent`, `/api/contact`) with shared helpers in `server/`; the same handlers are mounted by a Vite dev/preview middleware so local tests exercise real endpoints |
+| AI (optional) | Groq, OpenAI, Gemini or OpenRouter chat-completions API; built-in grounded knowledge engine when no key is set |
+| Email (optional) | Resend, Web3Forms, Formspree, or zero-config FormSubmit AJAX |
+| Messaging | WhatsApp click-to-chat (`wa.me`) |
 | Testing | Vitest, React Testing Library, user-event, jsdom, Playwright |
 | Linting | oxlint |
 | CI/CD | GitHub Actions, Vercel |
 
-No backend, database or third-party runtime service is required.
+No database or secrets are required: the AI agent and contact form work without any environment variables (with the email activation caveat described below).
 
 ---
 
@@ -88,7 +104,11 @@ No backend, database or third-party runtime service is required.
 
 ```text
 portfolio/
+├── .env.example                   # Placeholder list of optional provider keys
 ├── .github/workflows/ci.yml       # Lint, unit tests and production build on push/PR
+├── api/
+│   ├── agent.js                   # POST /api/agent — hybrid LLM + grounded engine
+│   └── contact.js                 # POST /api/contact — validated email relay
 ├── docs/screenshots/              # Real screenshots referenced in this README
 ├── e2e/portfolio.spec.js          # Playwright end-to-end tests
 ├── public/
@@ -101,13 +121,18 @@ portfolio/
 │   ├── robots.txt                 # Crawler rules + sitemap location
 │   ├── sitemap.xml                # Single-page sitemap
 │   └── site.webmanifest           # PWA manifest
+├── server/
+│   ├── agentPrompt.js             # Verified fact sheet + strict grounding system prompt
+│   ├── email.js                   # Email provider selection, sending and error codes
+│   ├── http.js                    # JSON body parsing, rate limiting, escaping helpers
+│   └── llm.js                     # OpenAI-compatible provider calls
 ├── src/
 │   ├── App.jsx                    # Page composition and case-study state
 │   ├── main.jsx                   # React entry + font imports
 │   ├── index.css                  # Tailwind layers, tokens and utilities
 │   ├── components/
 │   │   ├── layout/                # Header, MobileDock, Footer
-│   │   ├── sections/              # Hero, StatsBand, Work, About, Journey, Toolkit, Contact
+│   │   ├── sections/              # Hero, StatsBand, Work, About, Journey, Toolkit, Agent, Contact
 │   │   ├── ui/                    # Logo, Reveal, CountUp, SectionHeading, BrandIcons
 │   │   └── work/                  # FeaturedProject, ProjectCard, CaseStudySheet
 │   ├── data/
@@ -116,11 +141,16 @@ portfolio/
 │   │   ├── skills.js              # Skill groups
 │   │   └── journey.js             # Timeline, coding stats and profiles
 │   ├── hooks/                     # useActiveSection, useReveal, useScrollLock, useScrollProgress
-│   ├── lib/                       # contact.js, scroll.js, images.js
-│   └── test/                      # Vitest setup and app tests
+│   ├── lib/
+│   │   ├── agentClient.js         # /api/agent client with local fallback
+│   │   ├── agentEngine.js         # Deterministic grounded answer engine
+│   │   ├── contact.js             # Validation, mailto + WhatsApp link builders
+│   │   ├── images.js              # Responsive image helpers
+│   │   └── scroll.js              # Smooth scrolling and clipboard helpers
+│   └── test/                      # Vitest setup, component, engine and API handler tests
 ├── index.html                     # HTML shell, SEO/Open Graph/JSON-LD metadata
 ├── tailwind.config.js             # Palette, typography, shadows, keyframes
-├── vite.config.js                 # Build chunks and Vitest configuration
+├── vite.config.js                 # Build chunks, local /api middleware and Vitest config
 ├── playwright.config.js           # Desktop, tablet and mobile projects
 ├── vercel.json                    # Vercel build settings and security headers
 └── package.json                   # Scripts and dependencies
@@ -146,17 +176,19 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints (by default <http://localhost:5173>). Content lives in `src/data/` — update profile details, projects, skills or journey entries there instead of hardcoding them in components.
+Open the URL Vite prints (by default <http://localhost:5173>). Content lives in `src/data/` — update profile details, projects, skills or journey entries there instead of hardcoding them in components. The fact sheet used by the AI agent is generated from the same files, so updating `src/data/` keeps the site and the agent in sync.
+
+The Vite dev server (and `npm run preview`) mounts the real `/api/agent` and `/api/contact` handlers as middleware, so the chat and contact form work locally without the Vercel CLI.
 
 Useful scripts:
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start the Vite dev server with hot reload |
+| `npm run dev` | Start the Vite dev server with hot reload and local `/api` handlers |
 | `npm run build` | Create the optimized production build in `dist/` |
-| `npm run preview` | Serve the production build locally |
+| `npm run preview` | Serve the production build locally (with local `/api` handlers) |
 | `npm run lint` | Run oxlint |
-| `npm run test` | Run Vitest unit/component tests once |
+| `npm run test` | Run Vitest unit/component/API tests once |
 | `npm run test:watch` | Run Vitest in watch mode |
 | `npm run test:e2e` | Run Playwright tests (install browsers once with `npx playwright install chromium`) |
 | `npm run check` | Lint, unit tests and production build in sequence |
@@ -165,15 +197,39 @@ Useful scripts:
 
 ## Environment Variables
 
-**None are required** for local development, builds or deployment. The site has no backend or API keys, and the contact form builds a `mailto:` link in the browser.
+**None are required.** The AI agent and contact form have working zero-config defaults. Everything below is optional and only needed for upgrades. Use `.env.local` locally and Vercel → Project → Settings → Environment Variables in production. Never commit real credentials; `.gitignore` excludes `.env` and `.env.*` (except `.env.example`).
 
-If you later add an email service, create a `.env.local` (already git-ignored) and document it here with placeholders only, for example:
+### AI agent (`/api/agent`)
 
-```dotenv
-VITE_CONTACT_ENDPOINT=https://your-endpoint.example.com/contact
-```
+| Variable | Purpose |
+| --- | --- |
+| `GROQ_API_KEY` | Use Groq (`llama-3.3-70b-versatile` by default) for generated replies |
+| `OPENAI_API_KEY` | Use OpenAI (`gpt-4o-mini` by default) |
+| `GEMINI_API_KEY` | Use Google Gemini (`gemini-2.5-flash` by default) |
+| `OPENROUTER_API_KEY` | Use OpenRouter (`openai/gpt-4o-mini` by default) |
+| `AGENT_PROVIDER` | Optional: force one provider (`groq`, `openai`, `gemini`, `openrouter`) |
+| `AGENT_MODEL` | Optional: override the model name |
 
-Never commit real credentials. `.gitignore` excludes `.env` and `.env.*` files.
+Provider priority without `AGENT_PROVIDER`: Groq → OpenAI → Gemini → OpenRouter. With no key set, the endpoint returns answers from the built-in grounded engine (`provider: "knowledge"`). With a key set, any provider error, timeout (18s) or empty reply falls back to the grounded engine for that request, so the chat never breaks. The system prompt is built from `src/data` and forbids inventing employers, experience, project features or private details.
+
+### Contact email (`/api/contact`)
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Send via [Resend](https://resend.com) (recommended for reliable delivery) |
+| `CONTACT_TO_EMAIL` | Destination inbox (defaults to `manojkunwar626@gmail.com`) |
+| `CONTACT_FROM_EMAIL` | Verified sender for Resend (defaults to `Portfolio <onboarding@resend.dev>`) |
+| `WEB3FORMS_ACCESS_KEY` | Send via [Web3Forms](https://web3forms.com) |
+| `FORMSPREE_FORM_ID` | Send via [Formspree](https://formspree.io) |
+| `CONTACT_PROVIDER` | Optional: force `resend`, `web3forms`, `formspree` or `formsubmit` |
+
+Provider priority without `CONTACT_PROVIDER`: Resend → Web3Forms → Formspree → FormSubmit AJAX. **With no variables set, FormSubmit is used and requires a one-time activation click** in the inbox of `manojkunwar626@gmail.com` (FormSubmit emails an "Activate Form" link on first use). Until that link is clicked, `/api/contact` returns HTTP 503 with code `EMAIL_ACTIVATION_PENDING`; the UI shows an honest "Message not sent yet" state with WhatsApp, `mailto:` and copy-message fallbacks. Adding a Resend key and verifying a sender removes this dependency.
+
+The endpoint validates every field again on the server, caps message length (5,000 characters), strips CR/LF from header fields, escapes HTML for the email body, silently accepts honeypot submissions, and applies a best-effort in-memory rate limit (6 messages / 10 minutes per IP; 40 agent questions / 5 minutes per IP). Serverless rate limits are per instance and are a speed bump, not a global quota.
+
+### WhatsApp
+
+No API key or Meta Business account is needed. **Send on WhatsApp** opens `https://wa.me/916355499709?text=<draft>` in WhatsApp Web or the app; the visitor presses send themselves. The form is validated first, and the same draft is re-encoded as fields change.
 
 ---
 
@@ -184,7 +240,7 @@ npm run build
 npm run preview
 ```
 
-The build output is written to `dist/`. The current build is roughly 84 kB app JS (22 kB gzip), 182 kB React vendor JS (57 kB gzip) and 51 kB CSS (10 kB gzip), plus self-hosted font files and static images.
+The build output is written to `dist/`. The current build is roughly 115 kB app JS (32 kB gzip), 181 kB React vendor JS (57 kB gzip), 16 kB icons vendor JS (6 kB gzip) and 55 kB CSS (11 kB gzip), plus self-hosted font files and static images.
 
 ---
 
@@ -197,8 +253,9 @@ The site is deployed on **Vercel** from the `main` branch of this repository:
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
 - **Node version:** 22.x (declared in `package.json`)
+- **Functions:** `api/agent.js` and `api/contact.js` are detected automatically from the `api/` directory and exposed at `/api/agent` and `/api/contact`; no `rewrites` are needed.
 
-`vercel.json` pins these settings and adds baseline security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`). No environment variables or serverless functions are needed.
+`vercel.json` pins these settings and adds baseline security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
 
 Every push to `main` connected to the Vercel project triggers a production deployment. To deploy manually from a machine with the Vercel CLI authenticated:
 
@@ -216,6 +273,7 @@ Production URL: <https://portfolio-three-ashen-84.vercel.app/>
 Vadodara, Gujarat, India · originally from Dhangadhi, Nepal
 
 - Email: [manojkunwar626@gmail.com](mailto:manojkunwar626@gmail.com)
+- WhatsApp: [wa.me/916355499709](https://wa.me/916355499709)
 - Phone: [+91 63554 99709](tel:+916355499709)
 - GitHub: [github.com/manoj-kunwar](https://github.com/manoj-kunwar)
 - LinkedIn: [linkedin.com/in/manoj-kunwar56](https://www.linkedin.com/in/manoj-kunwar56)

@@ -8,11 +8,12 @@ import Work from "./components/sections/Work.jsx";
 import About from "./components/sections/About.jsx";
 import Journey from "./components/sections/Journey.jsx";
 import Toolkit from "./components/sections/Toolkit.jsx";
+import Agent from "./components/sections/Agent.jsx";
 import Contact from "./components/sections/Contact.jsx";
 import CaseStudySheet from "./components/work/CaseStudySheet.jsx";
 import useActiveSection from "./hooks/useActiveSection.js";
 
-const SECTION_IDS = ["home", "work", "about", "journey", "stack", "contact"];
+const SECTION_IDS = ["home", "work", "about", "journey", "stack", "assistant", "contact"];
 
 export default function App() {
   const activeSection = useActiveSection(SECTION_IDS);
@@ -39,6 +40,7 @@ export default function App() {
         <About />
         <Journey />
         <Toolkit />
+        <Agent />
         <Contact />
       </main>
 

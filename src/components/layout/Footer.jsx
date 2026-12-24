@@ -1,6 +1,6 @@
 import { ArrowUp, Mail, MapPin } from "lucide-react";
 import Logo from "../ui/Logo.jsx";
-import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons.jsx";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "../ui/BrandIcons.jsx";
 import { navLinks, profile } from "../../data/profile.js";
 import { scrollToSection } from "../../lib/scroll.js";
 
@@ -89,6 +89,16 @@ export default function Footer() {
                     CodeChef
                   </a>
                 </li>
+                <li>
+                  <a
+                    href={profile.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-ink"
+                  >
+                    <WhatsappIcon className="h-4 w-4" /> WhatsApp
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -117,11 +127,12 @@ export default function Footer() {
                 <li>
                   <a
                     href={profile.resumeUrl}
+                    download="Manoj-Kunwar-Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm font-medium text-muted transition-colors hover:text-ink"
                   >
-                    Résumé (PDF)
+                    Download résumé (PDF)
                   </a>
                 </li>
               </ul>

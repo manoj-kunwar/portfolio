@@ -87,6 +87,7 @@ test.describe("Portfolio", () => {
       const dock = page.getByRole("navigation", { name: "Mobile navigation" });
       const targets = [
         ["Work", "work"],
+        ["AI", "assistant"],
         ["About", "about"],
         ["Contact", "contact"],
         ["Home", "home"],
@@ -118,6 +119,7 @@ test.describe("Portfolio", () => {
         ["About", "about"],
         ["Journey", "journey"],
         ["Stack", "stack"],
+        ["AI", "assistant"],
         ["Contact", "contact"],
       ];
 
@@ -181,12 +183,9 @@ test.describe("Portfolio", () => {
     await expect(secondDialog).toHaveCount(0);
   });
 
-  test("toolkit tabs switch by click and keyboard, and contact form validates and composes a draft", async ({
-    page,
-  }) => {
+  test("toolkit tabs switch by click and keyboard", async ({ page }) => {
     await page.goto("/");
 
-    // Toolkit
     const stack = page.locator("#stack");
     await stack.scrollIntoViewIfNeeded();
     await page.getByRole("tab", { name: /^Data/i }).click();
@@ -205,31 +204,132 @@ test.describe("Portfolio", () => {
       "true"
     );
     await expect(page.getByRole("tabpanel")).toContainText("Data Structures & Algorithms");
+  });
 
-    // Contact — invalid submission first
-    await page.locator("#contact").scrollIntoViewIfNeeded();
-    await clickCentered(page.getByRole("button", { name: /compose message/i }));
-    await expect(page.getByText(/please enter your name/i)).toBeVisible();
-    await expect(page.getByText(/please enter a valid email address/i)).toBeVisible();
-    await expect(page.getByText(/please add a short subject/i)).toBeVisible();
-    await expect(page.getByText(/tell me a little more/i)).toBeVisible();
+  test("AI agent answers grounded questions in the chat", async ({ page }) => {
+    await page.goto("/");
+    const assistant = page.locator("#assistant");
+    await assistant.scrollIntoViewIfNeeded();
 
-    // Contact — valid submission composes the draft
-    await page.getByLabel("Name").fill("Playwright Reviewer");
-    await page.getByLabel("Email").fill("qa@example.com");
-    await page.getByLabel("Subject").fill("Full-stack role inquiry");
-    await page.getByLabel("Message").fill(
+    const input = assistant.getByLabel(/ask manoj's ai agent a question/i);
+    await input.fill("What is his LeetCode rating?");
+    await input.press("Enter");
+
+    await expect(assistant.getByText(/Peak LeetCode rating: 1666/i)).toBeVisible();
+    await expect(assistant.getByText(/30\+ rated contests/i)).toBeVisible();
+    await expect(assistant.getByText(/grounded in verified portfolio facts/i).first()).toBeVisible();
+
+    // Suggested prompt chip asks about a project and returns grounded detail.
+    await assistant.getByRole("button", { name: /reset/i }).click();
+    await assistant.getByRole("button", { name: "Tell me about CareOS" }).click();
+    await expect(assistant.getByText(/Telemedicine & appointment platform/i)).toBeVisible();
+    await expect(assistant.getByText(/ZegoCloud/i).first()).toBeVisible();
+    await expect(assistant.getByText(/prescription|pharmacy|health monitoring/i)).toHaveCount(0);
+
+    // Reset clears the conversation back to the greeting.
+    await assistant.getByRole("button", { name: /reset/i }).click();
+    await expect(assistant.getByText(/What is his LeetCode rating\?/)).toHaveCount(1); // suggestion chip
+    await expect(assistant.getByText(/Peak LeetCode rating: 1666/i)).toHaveCount(0);
+  });
+
+  test("contact form validates, sends through /api/contact, shows success and resets", async ({
+    page,
+  }) => {
+    const payloads = [];
+    await page.route("**/api/contact", async (route) => {
+      payloads.push(route.request().postDataJSON());
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ ok: true, provider: "formsubmit" }),
+      });
+    });
+
+    await page.goto("/");
+    const contact = page.locator("#contact");
+    await contact.scrollIntoViewIfNeeded();
+
+    // Invalid submission is blocked client-side and never hits the API.
+    await clickCentered(contact.getByRole("button", { name: /send email/i }));
+    await expect(contact.getByText(/please enter your name/i)).toBeVisible();
+    await expect(contact.getByText(/please enter a valid email address/i)).toBeVisible();
+    await expect(contact.getByText(/please add a short subject/i)).toBeVisible();
+    await expect(contact.getByText(/tell me a little more/i)).toBeVisible();
+    expect(payloads).toHaveLength(0);
+
+    // Filling the form updates the WhatsApp click-to-chat draft.
+    await contact.getByLabel("Name").fill("Playwright Reviewer");
+    await contact.getByLabel("Email").fill("qa@example.com");
+    await contact.getByLabel("Subject").fill("Full-stack role inquiry");
+    await contact.getByLabel("Message").fill(
       "Hello Manoj, this is an end-to-end test message about a full-stack role."
     );
-    await clickCentered(page.getByRole("button", { name: /compose message/i }));
-    await expect(page.getByText(/your message is ready/i)).toBeVisible();
-    const mailto = await page.getByRole("link", { name: /open in email app/i }).getAttribute("href");
-    expect(mailto).toMatch(/^mailto:manojkunwar626@gmail\.com\?subject=/);
-    expect(decodeURIComponent(mailto)).toContain("Full-stack role inquiry");
-    expect(decodeURIComponent(mailto)).toContain("Playwright Reviewer");
 
-    await clickCentered(page.getByRole("button", { name: /write another message/i }));
-    await expect(page.getByRole("button", { name: /compose message/i })).toBeVisible();
+    const whatsappHref = await contact
+      .getByRole("link", { name: /send on whatsapp/i })
+      .getAttribute("href");
+    expect(whatsappHref).toMatch(/^https:\/\/wa\.me\/916355499709\?text=/);
+    expect(decodeURIComponent(whatsappHref)).toContain("Playwright Reviewer");
+    expect(decodeURIComponent(whatsappHref)).toContain("Full-stack role inquiry");
+
+    await contact.getByRole("button", { name: /send email/i }).click();
+
+    await expect(contact.getByRole("heading", { name: "Message sent." })).toBeVisible();
+    await expect(contact.getByText(/on its way to Manoj/i)).toBeVisible();
+    expect(payloads).toHaveLength(1);
+    expect(payloads[0]).toMatchObject({
+      name: "Playwright Reviewer",
+      email: "qa@example.com",
+      subject: "Full-stack role inquiry",
+      message: "Hello Manoj, this is an end-to-end test message about a full-stack role.",
+    });
+
+    const alsoWhatsApp = contact.getByRole("link", { name: /also send on whatsapp/i });
+    await expect(alsoWhatsApp).toHaveAttribute("href", whatsappHref);
+
+    await contact.getByRole("button", { name: /send another message/i }).click();
+    await expect(contact.getByRole("button", { name: /send email/i })).toBeVisible();
+    await expect(contact.getByLabel("Name")).toHaveValue("");
+  });
+
+  test("contact form never fakes success when email delivery fails", async ({ page }) => {
+    await page.route("**/api/contact", async (route) => {
+      await route.fulfill({
+        status: 503,
+        contentType: "application/json",
+        body: JSON.stringify({
+          ok: false,
+          code: "EMAIL_ACTIVATION_PENDING",
+          error:
+            "Email delivery is waiting for a one-time activation link. Please use WhatsApp or email Manoj directly.",
+        }),
+      });
+    });
+
+    await page.goto("/");
+    const contact = page.locator("#contact");
+    await contact.scrollIntoViewIfNeeded();
+
+    await contact.getByLabel("Name").fill("Playwright Reviewer");
+    await contact.getByLabel("Email").fill("qa@example.com");
+    await contact.getByLabel("Subject").fill("Full-stack role inquiry");
+    await contact.getByLabel("Message").fill(
+      "Hello Manoj, this is an end-to-end test message about a full-stack role."
+    );
+    await contact.getByRole("button", { name: /send email/i }).click();
+
+    await expect(contact.getByText(/message not sent yet/i)).toBeVisible();
+    await expect(contact.getByText(/waiting for a one-time activation link/i)).toBeVisible();
+    await expect(contact.getByRole("heading", { name: "Message sent." })).toHaveCount(0);
+
+    const tryWhatsApp = contact.getByRole("link", { name: /try whatsapp/i });
+    const waHref = await tryWhatsApp.getAttribute("href");
+    expect(waHref).toMatch(/^https:\/\/wa\.me\/916355499709\?text=/);
+    expect(decodeURIComponent(waHref)).toContain("Full-stack role inquiry");
+
+    const mailto = await contact.getByRole("link", { name: /open in email app/i }).getAttribute("href");
+    expect(mailto).toMatch(/^mailto:manojkunwar626@gmail\.com\?subject=/);
+    expect(decodeURIComponent(mailto)).toContain("Playwright Reviewer");
   });
 
   test("resume, external links and section content are all present", async ({
@@ -238,13 +338,18 @@ test.describe("Portfolio", () => {
   }) => {
     await page.goto("/");
 
-    const resumeLink = page.getByRole("link", { name: /download résumé/i });
-    await expect(resumeLink).toHaveAttribute("href", "/resume.pdf");
+    const resumeLinks = page.getByRole("link", { name: /download résumé/i });
+    const resumeCount = await resumeLinks.count();
+    expect(resumeCount).toBeGreaterThanOrEqual(3);
+    for (let i = 0; i < resumeCount; i += 1) {
+      await expect(resumeLinks.nth(i)).toHaveAttribute("href", "/resume.pdf");
+      await expect(resumeLinks.nth(i)).toHaveAttribute("download", "Manoj-Kunwar-Resume.pdf");
+    }
     const resume = await request.get("/resume.pdf");
     expect(resume.status()).toBe(200);
     expect(resume.headers()["content-type"]).toContain("pdf");
 
-    for (const id of ["home", "work", "about", "journey", "stack", "contact"]) {
+    for (const id of ["home", "work", "about", "journey", "stack", "assistant", "contact"]) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
 
@@ -265,6 +370,10 @@ test.describe("Portfolio", () => {
     expect(hrefs).toContain("https://github.com/manoj-kunwar/Rozgar");
     expect(hrefs).toContain("https://github.com/manoj-kunwar/youth_club");
     expect(hrefs).toContain("mailto:manojkunwar626@gmail.com");
+    expect(hrefs).toContain("https://wa.me/916355499709");
+    expect(hrefs).toContain("https://www.linkedin.com/in/manoj-kunwar56");
+    expect(hrefs).toContain("https://leetcode.com/u/Manojkunwar/");
+    expect(hrefs).toContain("https://www.codechef.com/users/manojkunwar_76");
 
     // Every button and link has an accessible name.
     const unnamed = await page.evaluate(() => {

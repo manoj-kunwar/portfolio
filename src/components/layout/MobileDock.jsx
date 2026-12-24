@@ -1,9 +1,10 @@
-import { Home, Layers, Mail, UserRound } from "lucide-react";
+import { Home, Layers, Mail, Sparkles, UserRound } from "lucide-react";
 import { dockLinks, dockSectionMap } from "../../data/profile.js";
 
 const ICONS = {
   home: Home,
   layers: Layers,
+  sparkles: Sparkles,
   user: UserRound,
   mail: Mail,
 };

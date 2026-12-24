@@ -5,6 +5,7 @@ export const profile = {
   email: "manojkunwar626@gmail.com",
   phone: "+91 63554 99709",
   phoneRaw: "+916355499709",
+  whatsapp: "https://wa.me/916355499709",
   location: "Vadodara, Gujarat, India",
   hometown: "Dhangadhi, Nepal",
   resumeUrl: "/resume.pdf",
@@ -47,12 +48,14 @@ export const navLinks = [
   { id: "about", label: "About" },
   { id: "journey", label: "Journey" },
   { id: "stack", label: "Stack" },
+  { id: "assistant", label: "AI" },
   { id: "contact", label: "Contact" },
 ];
 
 export const dockLinks = [
   { id: "home", label: "Home", icon: "home" },
   { id: "work", label: "Work", icon: "layers" },
+  { id: "assistant", label: "AI", icon: "sparkles" },
   { id: "about", label: "About", icon: "user" },
   { id: "contact", label: "Contact", icon: "mail" },
 ];
@@ -61,6 +64,7 @@ export const dockLinks = [
 export const dockSectionMap = {
   home: "home",
   work: "work",
+  assistant: "assistant",
   about: "about",
   journey: "about",
   stack: "about",
@@ -155,5 +159,11 @@ export const socialLinks = [
     href: "https://www.codechef.com/users/manojkunwar_76",
     handle: "@manojkunwar_76",
     icon: "code",
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/916355499709",
+    handle: "+91 63554 99709",
+    icon: "whatsapp",
   },
 ];

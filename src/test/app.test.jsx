@@ -6,7 +6,11 @@ import { profile, certifications, stats } from "../data/profile.js";
 import { projects, otherRepos } from "../data/projects.js";
 import { skillGroups } from "../data/skills.js";
 import { codingProfiles, timeline } from "../data/journey.js";
-import { buildContactMailto, validateContact } from "../lib/contact.js";
+import {
+  buildContactMailto,
+  buildWhatsAppUrl,
+  validateContact,
+} from "../lib/contact.js";
 
 describe("Portfolio data integrity", () => {
   it("has four complete projects with valid links and case study content", () => {
@@ -74,14 +78,31 @@ describe("Hero and navigation", () => {
     expect(workLink).toHaveAttribute("href", "#work");
 
     const resumeLinks = screen.getAllByRole("link", { name: /résumé/i });
-    expect(resumeLinks.length).toBeGreaterThanOrEqual(1);
-    resumeLinks.forEach((link) => expect(link).toHaveAttribute("href", "/resume.pdf"));
+    expect(resumeLinks.length).toBeGreaterThanOrEqual(3);
+    resumeLinks.forEach((link) => {
+      expect(link).toHaveAttribute("href", "/resume.pdf");
+      expect(link).toHaveAttribute("download", "Manoj-Kunwar-Resume.pdf");
+    });
+
+    expect(screen.getByRole("link", { name: /ask my ai/i })).toHaveAttribute(
+      "href",
+      "#assistant"
+    );
+
+    // Professional profiles are visible links, not just icon-only decorations.
+    ["GitHub", "LinkedIn", "LeetCode", "CodeChef"].forEach((label) => {
+      expect(screen.getAllByRole("link", { name: label }).length).toBeGreaterThanOrEqual(2);
+    });
   });
 
   it("renders every main section and navigation target", () => {
     const { container } = render(<App />);
-    ["home", "work", "about", "journey", "stack", "contact"].forEach((id) => {
+    ["home", "work", "about", "journey", "stack", "assistant", "contact"].forEach((id) => {
       expect(container.querySelector(`#${id}`)).toBeInTheDocument();
+    });
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    ["Work", "About", "Journey", "Stack", "AI", "Contact"].forEach((label) => {
+      expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
     });
     expect(screen.getByRole("navigation", { name: "Primary" })).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Mobile navigation" })).toBeInTheDocument();
@@ -163,45 +184,101 @@ describe("Toolkit tabs", () => {
   });
 });
 
+async function fillContactForm(user) {
+  await user.type(screen.getByLabelText("Name"), "Asha Reviewer");
+  await user.type(screen.getByLabelText("Email"), "asha@example.com");
+  await user.type(screen.getByLabelText("Subject"), "Full-stack role");
+  await user.type(
+    screen.getByLabelText("Message"),
+    "We would love to talk about a full-stack role on our team."
+  );
+}
+
 describe("Contact form", () => {
   it("validates empty fields and focuses the first invalid input", async () => {
     const user = userEvent.setup();
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: /compose message/i }));
+    await user.click(screen.getByRole("button", { name: /send email/i }));
 
     expect(screen.getByText(/please enter your name/i)).toBeInTheDocument();
     expect(screen.getByText(/please enter a valid email address/i)).toBeInTheDocument();
     expect(screen.getByText(/please add a short subject/i)).toBeInTheDocument();
     expect(screen.getByText(/tell me a little more/i)).toBeInTheDocument();
     expect(screen.getByLabelText("Name")).toHaveFocus();
-    expect(screen.queryByText(/your message is ready/i)).not.toBeInTheDocument();
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it("composes an email draft after valid input and allows resetting", async () => {
+  it("sends the message to /api/contact and shows a real success state", async () => {
     const user = userEvent.setup();
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => ({ ok: true, provider: "formsubmit" }),
+    });
     render(<App />);
 
-    await user.type(screen.getByLabelText("Name"), "Asha Reviewer");
-    await user.type(screen.getByLabelText("Email"), "asha@example.com");
-    await user.type(screen.getByLabelText("Subject"), "Full-stack role");
-    await user.type(
-      screen.getByLabelText("Message"),
-      "We would love to talk about a full-stack role on our team."
+    await fillContactForm(user);
+
+    const whatsapp = screen.getByRole("link", { name: /send on whatsapp/i });
+    const whatsappHref = whatsapp.getAttribute("href");
+    expect(whatsappHref).toMatch(/^https:\/\/wa\.me\/916355499709\?text=/);
+    const decoded = decodeURIComponent(whatsappHref);
+    expect(decoded).toContain("Asha Reviewer");
+    expect(decoded).toContain("Full-stack role");
+    expect(decoded).toContain("full-stack role on our team");
+
+    await user.click(screen.getByRole("button", { name: /send email/i }));
+
+    expect(await screen.findByText("Message sent.")).toBeInTheDocument();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    const [url, options] = fetchSpy.mock.calls[0];
+    expect(url).toBe("/api/contact");
+    expect(options.method).toBe("POST");
+    expect(JSON.parse(options.body)).toMatchObject({
+      name: "Asha Reviewer",
+      email: "asha@example.com",
+      subject: "Full-stack role",
+      message: "We would love to talk about a full-stack role on our team.",
+    });
+    expect(screen.getByRole("link", { name: /also send on whatsapp/i })).toHaveAttribute(
+      "href",
+      whatsappHref
     );
-    await user.click(screen.getByRole("button", { name: /compose message/i }));
+    expect(screen.getByText(/on its way to Manoj/i)).toBeInTheDocument();
 
-    expect(screen.getByText(/your message is ready/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /send another message/i }));
+    expect(screen.getByRole("button", { name: /send email/i })).toBeInTheDocument();
+    expect(screen.getByLabelText("Name")).toHaveValue("");
+  });
 
-    const openLink = screen.getByRole("link", { name: /open in email app/i });
-    const href = openLink.getAttribute("href");
-    expect(href).toMatch(/^mailto:manojkunwar626@gmail\.com\?subject=/);
-    expect(decodeURIComponent(href)).toContain("Asha Reviewer");
-    expect(decodeURIComponent(href)).toContain("Full-stack role");
-    expect(decodeURIComponent(href)).toContain("full-stack role on our team");
+  it("shows an honest error state with WhatsApp and email fallbacks when delivery fails", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: false,
+      status: 503,
+      json: async () => ({
+        ok: false,
+        code: "EMAIL_ACTIVATION_PENDING",
+        error:
+          "Email delivery is waiting for a one-time activation link. Please use WhatsApp or email Manoj directly.",
+      }),
+    });
+    render(<App />);
 
-    await user.click(screen.getByRole("button", { name: /write another message/i }));
-    expect(screen.getByRole("button", { name: /compose message/i })).toBeInTheDocument();
+    await fillContactForm(user);
+    await user.click(screen.getByRole("button", { name: /send email/i }));
+
+    expect(await screen.findByText(/message not sent yet/i)).toBeInTheDocument();
+    expect(screen.getByText(/waiting for a one-time activation link/i)).toBeInTheDocument();
+    expect(screen.queryByText("Message sent.")).not.toBeInTheDocument();
+
+    const whatsapp = screen.getByRole("link", { name: /try whatsapp/i });
+    expect(whatsapp.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/916355499709\?text=/);
+
+    const mailto = screen.getByRole("link", { name: /open in email app/i }).getAttribute("href");
+    expect(mailto).toMatch(/^mailto:manojkunwar626@gmail\.com\?subject=/);
+    expect(decodeURIComponent(mailto)).toContain("Asha Reviewer");
   });
 
   it("copies the email address to the clipboard", async () => {
@@ -219,7 +296,7 @@ describe("Contact form", () => {
     expect(await screen.findByRole("button", { name: /copied/i })).toBeInTheDocument();
   });
 
-  it("builds a valid mailto link and validation result", () => {
+  it("builds valid mailto and WhatsApp links and validation results", () => {
     const errors = validateContact({ name: "A", email: "nope", subject: "x", message: "short" });
     expect(Object.keys(errors).sort()).toEqual(["email", "message", "name", "subject"]);
 
@@ -232,5 +309,75 @@ describe("Contact form", () => {
     expect(href).toContain("mailto:manojkunwar626@gmail.com?subject=");
     expect(href).toContain("body=");
     expect(decodeURIComponent(href)).toContain("Subject: Hello there");
+
+    const wa = buildWhatsAppUrl({
+      name: "Asha / Recruiter",
+      email: "asha@example.com",
+      subject: "Role & team",
+      message: "Hello there, this is a test message.",
+    });
+    expect(wa).toMatch(/^https:\/\/wa\.me\/916355499709\?text=/);
+    expect(decodeURIComponent(wa)).toContain("Asha / Recruiter");
+    expect(decodeURIComponent(wa)).toContain("Subject: Role & team");
+  });
+});
+
+describe("AI agent section", () => {
+  it("sends a question to /api/agent and renders the grounded reply", async () => {
+    const user = userEvent.setup();
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        reply: "Peak LeetCode rating: 1666 across 30+ rated contests.",
+        provider: "knowledge",
+      }),
+    });
+    const { container } = render(<App />);
+    const section = within(container.querySelector("#assistant"));
+
+    await user.click(section.getByRole("button", { name: "Tell me about CareOS" }));
+
+    expect(
+      await section.findByText("Peak LeetCode rating: 1666 across 30+ rated contests.")
+    ).toBeInTheDocument();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    const [url, options] = fetchSpy.mock.calls[0];
+    expect(url).toBe("/api/agent");
+    expect(options.method).toBe("POST");
+    const body = JSON.parse(options.body);
+    expect(body.messages.at(-1)).toEqual({ role: "user", content: "Tell me about CareOS" });
+    expect(section.getAllByText(/grounded in verified portfolio facts/i).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("falls back to the local knowledge engine when the endpoint is unreachable", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("Failed to fetch"));
+    const { container } = render(<App />);
+    const section = within(container.querySelector("#assistant"));
+
+    await user.click(section.getByRole("button", { name: "What is his LeetCode rating?" }));
+
+    expect(await section.findByText(/Peak LeetCode rating: 1666/i)).toBeInTheDocument();
+    expect(section.getByText(/30\+ rated contests/i)).toBeInTheDocument();
+  });
+
+  it("supports typing a question and submitting with Enter, then resetting", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => ({ reply: "Remote-friendly roles starting in 2027.", provider: "knowledge" }),
+    });
+    const { container } = render(<App />);
+    const section = within(container.querySelector("#assistant"));
+
+    const input = section.getByLabelText(/ask manoj's ai agent a question/i);
+    await user.type(input, "Is he open to remote work?{Enter}");
+
+    expect(await section.findByText("Remote-friendly roles starting in 2027.")).toBeInTheDocument();
+    expect(section.getByText("Is he open to remote work?")).toBeInTheDocument();
+
+    await user.click(section.getByRole("button", { name: /reset/i }));
+    expect(section.queryByText("Is he open to remote work?")).not.toBeInTheDocument();
+    expect(section.getByText(/I'm Manoj's AI agent/i)).toBeInTheDocument();
   });
 });

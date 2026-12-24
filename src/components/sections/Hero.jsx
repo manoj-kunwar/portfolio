@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Code2, Download, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Code2, Download, MapPin, Sparkles } from "lucide-react";
 import Reveal from "../ui/Reveal.jsx";
 import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons.jsx";
 import { profile } from "../../data/profile.js";
@@ -62,8 +62,8 @@ export default function Hero() {
             </Reveal>
 
             <Reveal delay={180}>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a href="#work" className="btn-dark group h-[52px] px-6">
+              <div className="mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <a href="#work" className="btn-dark group h-[52px] px-5 sm:px-6">
                   See selected work
                   <ArrowDown
                     className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
@@ -75,32 +75,64 @@ export default function Hero() {
                   download="Manoj-Kunwar-Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-light h-[52px] px-6"
+                  className="btn-light h-[52px] px-5 sm:px-6"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   Download résumé
                 </a>
-                <span className="mx-1 hidden h-7 w-px bg-line sm:block" aria-hidden="true" />
-                <div className="flex items-center gap-2">
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="icon-btn"
-                    aria-label="GitHub profile"
-                  >
-                    <GithubIcon className="h-[18px] w-[18px]" />
-                  </a>
-                  <a
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="icon-btn"
-                    aria-label="LinkedIn profile"
-                  >
-                    <LinkedinIcon className="h-[18px] w-[18px]" />
-                  </a>
-                </div>
+                <a
+                  href="#assistant"
+                  className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-accent/35 bg-accent-soft px-5 text-[15px] font-semibold text-accent-deep transition duration-300 ease-smooth hover:-translate-y-0.5 hover:border-accent/60 hover:bg-[#FFDCCB] active:scale-[0.97] sm:px-6"
+                >
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  Ask my AI
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={210}>
+              <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2.5">
+                <span className="mr-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-faint">
+                  Find me on
+                </span>
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white/75 px-3 text-[12.5px] font-semibold text-ink transition duration-300 hover:border-ink/25 hover:bg-white"
+                >
+                  <GithubIcon className="h-3.5 w-3.5" />
+                  GitHub
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white/75 px-3 text-[12.5px] font-semibold text-ink transition duration-300 hover:border-ink/25 hover:bg-white"
+                >
+                  <LinkedinIcon className="h-3.5 w-3.5" />
+                  LinkedIn
+                </a>
+                <a
+                  href={profile.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white/75 px-3 text-[12.5px] font-semibold text-ink transition duration-300 hover:border-ink/25 hover:bg-white"
+                >
+                  <Code2 className="h-3.5 w-3.5 text-accent-deep" aria-hidden="true" />
+                  LeetCode
+                </a>
+                <a
+                  href={profile.codechef}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white/75 px-3 text-[12.5px] font-semibold text-ink transition duration-300 hover:border-ink/25 hover:bg-white"
+                >
+                  <Code2 className="h-3.5 w-3.5 text-accent-deep" aria-hidden="true" />
+                  CodeChef
+                </a>
               </div>
             </Reveal>
 

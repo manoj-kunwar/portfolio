@@ -58,9 +58,10 @@ export default function Header({ activeSection = "home" }) {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href={profile.resumeUrl}
+            download="Manoj-Kunwar-Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="View résumé (PDF)"
+            aria-label="Download résumé (PDF)"
             className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-white px-3.5 text-[13.5px] font-semibold text-ink transition-colors duration-300 hover:border-ink/25 sm:px-4"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
