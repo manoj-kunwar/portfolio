@@ -1,6 +1,6 @@
 # Project Status — Manoj Kunwar Portfolio
 
-_Last updated: 2026-12-24 (commit `ab4e52e`)_
+_Last updated: 2026-12-24 (commit `30dfd68`)_
 
 - **Repository:** `https://github.com/manoj-kunwar/portfolio` (branch `main`)
 - **Production:** `https://portfolio-three-ashen-84.vercel.app/`
@@ -12,21 +12,23 @@ _Last updated: 2026-12-24 (commit `ab4e52e`)_
 | Check | Command | Result |
 |---|---|---|
 | Lint | `npm run lint` | Pass (no findings) |
-| Unit tests | `npm run test` | Pass — 36/36 tests across 3 files (`app.test.jsx`, `agent.test.js`, `api.test.js`) |
-| Production build | `npm run build` | Pass — app JS 116.5 kB (32.6 kB gzip), React vendor 181.0 kB (56.9 kB gzip), icons vendor 15.5 kB (6.2 kB gzip), CSS 55.5 kB (10.6 kB gzip) |
-| E2E tests | `npm run test:e2e` | Pass — 27/27 (desktop 1440, tablet 768, mobile Pixel 7, breakpoints 320–1920; run with `--workers=1` after ignoring Playwright output folders in the Vite watcher) |
-| Lighthouse (mobile, live production) | Performance / Accessibility / Best Practices / SEO | 98 / 100 / 100 / 100 (Lighthouse 13.9.1: FCP 0.9 s, LCP 2.1 s, TBT 110 ms, CLS 0; local preview 97 / 100 / 100 / 100) |
-| Lighthouse (desktop, live production) | Performance / Accessibility / Best Practices / SEO | 100 / 100 / 100 / 100 (Lighthouse 13.9.1: FCP 0.3 s, LCP 0.5 s, TBT 0 ms, CLS 0.003) |
-| Live browser QA | Chromium at 1440 / 768 / 390, breakpoints 320–1920 | Pass — no console errors, failed requests, broken images or horizontal overflow; all 4 certification cards render (including NPTEL IoT with its Drive credential link); all 6 toolkit tabs render and AI Engineering / Core CS / Frontend contain the new skills; live AI agent answers LangChain/RAG and IoT-certification questions from the knowledge engine; contact form reports `EMAIL_NOT_CONFIGURED` honestly with working WhatsApp draft; live `/og.jpg` and portrait assets match local hashes |
-| Live API checks | `POST /api/agent`, `GET /api/agent`, `POST /api/contact` | `POST /api/agent` → 200 `{ provider: "knowledge", reply }` (verified for skills and IoT certification questions); `GET /api/agent` → 405; invalid contact payload → 400 with field errors; valid payload with no email key → 503 `EMAIL_NOT_CONFIGURED` |
+| Unit tests | `npm run test` | Pass — 44/44 tests across 3 files (`app.test.jsx`, `agent.test.js`, `api.test.js`) |
+| Production build | `npm run build` | Pass — app JS 145.1 kB (40.8 kB gzip), React vendor 181.0 kB (56.9 kB gzip), icons vendor 16.1 kB (6.3 kB gzip), CSS 56.8 kB (10.9 kB gzip) |
+| E2E tests | `npm run test:e2e` | Pass — 30/30 (desktop 1440, tablet 768, mobile Pixel 7, breakpoints 320–1920; run with `--workers=1` after ignoring Playwright output folders in the Vite watcher) |
+| Lighthouse (mobile, live production) | Performance / Accessibility / Best Practices / SEO | 98 / 100 / 100 / 100 (Lighthouse 13.9.1: FCP 0.9 s, LCP 2.3 s, TBT 70 ms, CLS 0; local preview 95–96 / 100 / 100 / 100) |
+| Lighthouse (desktop, live production) | Performance / Accessibility / Best Practices / SEO | 100 / 100 / 100 / 100 (Lighthouse 13.9.1: FCP 0.3 s, LCP 0.5 s, TBT 0 ms, CLS 0.003; one earlier run scored 97 due to Speed Index variance, retry returned 100) |
+| Live browser QA | Chromium at 1440 / 768 / 390, breakpoints 320–1920 | Pass — no console errors, failed requests, broken images or horizontal overflow at 320 / 375 / 390 / 430 / 768 / 1024 / 1440 / 1920; upgraded AI agent verified live at all three viewports: 6 topic shortcuts and 6 starter prompts, AI & LLM topic answer with CineMatch AI source chip, follow-up chip continues the thread, CareOS reply renders linkified URLs plus Live app / Source code chips, Copy answer shows "Answer copied", follow-up "How was CareOS built?" returns the architecture; contact form still reports `EMAIL_NOT_CONFIGURED` honestly; live JS/CSS hashes match the local build |
+| Live API checks | `POST /api/agent`, `GET /api/agent`, `POST /api/contact` | `POST /api/agent` → 200 `{ provider: "knowledge", reply, followUps, sources }` (verified for "Compare CareOS and Wanderlust" → 3 follow-ups + CareOS/Wanderlust live sources, and "Which projects use LangChain?" → honest none-of-four answer citing CineMatch AI); `GET /api/agent` → 405; valid contact payload with no email key → 503 `EMAIL_NOT_CONFIGURED` |
 | Live static assets & headers | `/assets/manoj-profile*.webp`, `/assets/manoj-about.webp`, `/resume.pdf`, `/og.jpg`, `/robots.txt`, `/sitemap.xml`, `/site.webmanifest` | All HTTP 200 with correct content types and matching local SHA-256 hashes; security headers present (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) |
 
 ## Features shipped
 
 - **Portraits replaced with black-and-white studio photos** — both supplied studio portraits now power the site: the straight-on portrait is the hero image and the tilted portrait is the About image. Old colour laptop/desk photos are gone from `public/assets/`, `public/og.jpg` and `docs/screenshots/`.
 - **Skills and certifications updated** — the technical toolkit now has six groups: Frontend, **AI Engineering** (LLMs, RAG, LangChain, Embeddings, Vector Databases), Backend, Data, Cloud & DevOps and Core CS. TypeScript sits in Frontend and Java in Core CS. The About section lists a fourth credential: **Introduction to Internet of Things — Elite, NPTEL · IIT Kharagpur** (12-week course, Jul–Oct 2026, 79%, linked to the certificate). The grounded AI agent picks up the new skills and certification automatically from `src/data/`.
-- **Grounded AI agent** (`#assistant`, section 05, in desktop nav and mobile dock as **AI**)
-  - Zero-config default: a deterministic knowledge engine built from the same `src/data` facts that power the site (`provider: "knowledge"`). It answers identity, project deep-dives, follow-ups, skills, DSA record, education, certifications, fit and availability questions in the third person and returns an honest "not listed" fallback for anything outside verified facts.
+- **Grounded AI agent** (`#assistant`, section 05, in desktop nav and mobile dock as **AI**) — upgraded with a richer interface and a deeper grounded engine:
+  - **UI:** six-topic launchpad (Projects, Tech stack, AI & LLM, DSA record, Role fit, Certifications), six starter prompts in a two-column card grid, rich message rendering (paragraphs, bullets, clickable URLs and email links), copy-answer button with "Copied" confirmation, verified source chips per answer, context-aware follow-up chips ("Keep exploring"), typing label, reset, wider conversation log and a three-step "Ask → Retrieve → Cite" strip under the chat. Reduced-motion rules respected; no horizontal overflow 320–1920px.
+  - **Engine:** zero-config deterministic knowledge engine (`provider: "knowledge"`) built from the same `src/data` facts that power the site. New intents cover project comparisons ("CareOS vs Wanderlust"), technology-to-project lookups ("Which projects use Redis?"), AI/LLM depth (AI Engineering skills, CineMatch AI repo with LangChain & Gemini, IBM AI Fundamentals, the grounded agent itself), per-certification detail, frontend/backend/AI role-fit answers, year milestones ("What did he ship in 2025?"), other-repo detail, platform-specific DSA profiles, an honest "not listed in the toolkit" answer for unlisted technologies (e.g. Kubernetes, Python) and a prompt-injection guard. Follow-up questions stay scoped to the project being discussed and no longer hijack general questions like "What is his tech stack?".
+  - **Metadata:** every reply carries `followUps` and verified `sources` (`src/lib/agentMeta.js`) from `/api/agent` in local, hosted-LLM and fallback modes; the browser client sanitises both before rendering, and the local fallback attaches them too.
   - Optional hosted LLM upgrade: setting `GROQ_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` or `OPENROUTER_API_KEY` in Vercel makes `/api/agent` call that model with a strict fact-sheet system prompt (`AGENT_PROVIDER` / `AGENT_MODEL` optional overrides); provider errors or timeouts fall back to the knowledge engine per request.
   - The browser client also falls back to the local engine if `/api/agent` is unreachable.
 - **Contact form built to send for real** (`#contact`, section 06)
@@ -35,7 +37,7 @@ _Last updated: 2026-12-24 (commit `ab4e52e`)_
   - **Send on WhatsApp** validates the form first, then opens `https://wa.me/916355499709?text=<composed draft>` so the visitor presses send in WhatsApp. No API key or Meta account is needed.
 - **Résumé download** — header, hero, AI section and footer links use `download="Manoj-Kunwar-Resume.pdf"` pointing at `public/resume.pdf`.
 - **Profile links** — labelled GitHub, LinkedIn, LeetCode and CodeChef links in the hero ("Find me on"), plus WhatsApp in the footer and contact area.
-- **Docs** — `.env.example` with placeholder optional variables, updated `README.md`, refreshed `docs/screenshots/` (`desktop-home.png`, `mobile-home.png` and `about.png` now show the studio portraits; `assistant.png`, `contact.png`, `projects.png` remain from the same design) and updated SEO/OG/Twitter meta copy with a regenerated `public/og.jpg`.
+- **Docs** — `.env.example` with placeholder optional variables, updated `README.md` (agent features, UI, metadata contract and file tree), refreshed `docs/screenshots/` (`desktop-home.png`, `mobile-home.png` and `about.png` show the studio portraits; `assistant.png` now captures the upgraded agent with sources and follow-ups) and updated SEO/OG/Twitter meta copy with a regenerated `public/og.jpg`.
 
 ## Environment / activation status
 
@@ -54,7 +56,7 @@ _Last updated: 2026-12-24 (commit `ab4e52e`)_
 
 ## Notes
 
-- History from the original repository is preserved; all changes are committed on top of `main` (`23b4c80`, `6e8f002`, `e547f7d`, `e134983`, `ab4e52e`).
+- History from the original repository is preserved; all changes are committed on top of `main` (`23b4c80`, `6e8f002`, `e547f7d`, `e134983`, `ab4e52e`, `41cc188`, `30dfd68`).
 - The résumé PDF attached for the IoT certification update (`Manoj_Kunwar (1).pdf`, created 2026-11-24) differs from the shipped `public/resume.pdf` (created 2026-08-04): it lists 780+ DSA problems and a 150+ day streak, adds Kubernetes/CI-CD, and shows only two projects. The site and shipped résumé were intentionally not changed on those points because they were outside the requested scope; confirm which résumé is authoritative before syncing them.
 - No internship or employment history appears in the resume, so none is shown on the site or claimed by the AI agent.
 - The project and the AI agent never claim prescriptions, pharmacy or health-monitoring features for CareOS, nor payments/bookings for Wanderlust, because those are not part of the verified implementations.

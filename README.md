@@ -15,7 +15,7 @@ Visitors can explore:
 - Background, education, four certifications (IBM, AWS, Smart Interviews and NPTEL IoT) and a from-first-year-to-now journey timeline.
 - An interactive technical toolkit grouped into Frontend, AI Engineering, Backend, Data, Cloud & DevOps and Core CS — including TypeScript, Java, LLMs, RAG, LangChain, Embeddings and Vector Databases.
 - Eight competitive-programming profile links and contest results.
-- A **grounded AI agent** that answers questions about Manoj's projects, stack, DSA record, fit and availability using only verified portfolio data.
+- A **grounded AI agent** with a topic launchpad, suggested starters, follow-up questions, cited sources and copy-ready answers. It covers projects and comparisons, AI/LLM work, technology-to-project lookups, role fit, DSA, certifications, education and availability — using only verified portfolio data.
 - A **contact form built to send for real**: `POST /api/contact` delivers email through Resend, Web3Forms or Formspree when a provider key is configured, and returns an honest error (never a fake success) with WhatsApp, `mailto:` and copy-message fallbacks when email delivery is unavailable. **Send on WhatsApp** opens a click-to-chat with the composed message pre-filled.
 - A prominent **résumé download** in the header, hero, AI section and footer, plus labelled GitHub, LinkedIn, LeetCode, CodeChef and WhatsApp links.
 
@@ -60,8 +60,10 @@ All screenshots are captured from the current build of this project.
 - **About section** — studio portrait, story, engineering values, education card and four credential links: IBM Artificial Intelligence Fundamentals, AWS Cloud Practitioner Essentials & Cloud Foundations, Smart Coder Diamond (Smart Interviews) and NPTEL Elite in Introduction to Internet of Things (IIT Kharagpur).
 - **Journey and competitive programming** — timeline of milestones, contest statistics, achievements and eight profile links.
 - **Technical toolkit** — keyboard-accessible tabs (arrow keys, Home/End) across six skill groups — Frontend, AI Engineering, Backend, Data, Cloud & DevOps and Core CS — with no invented proficiency bars. The AI Engineering group covers LLMs, RAG, LangChain, Embeddings and Vector Databases; TypeScript sits in Frontend and Java in Core CS.
-- **AI agent** — chat UI with suggested prompts, typing indicator, Enter-to-send / Shift+Enter newline, reset and grounded provider label.
-  - Default (zero config): a deterministic knowledge engine built from the same verified data that powers the site (`provider: "knowledge"`), including project deep-dives, follow-up questions, fit-for-role answers and an honest "not listed" fallback.
+- **AI agent** — chat UI with a six-topic launchpad (Projects, Tech stack, AI & LLM, DSA record, Role fit, Certifications), six starter suggestions, typing indicator, Enter-to-send / Shift+Enter newline, reset and grounded provider label.
+  - **Rich, cited replies** — answers render paragraphs, bullets and clickable URLs/emails, with copy-answer feedback, verified source chips (case study, live app, source code, profile or credential) and context-aware follow-up questions. A compact "how it works" strip explains Ask → Retrieve → Cite.
+  - **Deeper grounded engine** — the deterministic knowledge engine (`src/lib/agentEngine.js` + `src/lib/agentMeta.js`) built from the same verified data that powers the site (`provider: "knowledge"`) handles project deep-dives and comparisons, technology-to-project lookups ("Which projects use Redis?"), AI/LLM work (including CineMatch AI and IBM AI Fundamentals), per-certification detail, frontend/backend/AI role-fit answers, year milestones, and context follow-ups. It answers honestly when a technology is not listed, resists prompt-injection attempts, and never invents experience or features.
+  - **Structured API metadata** — `/api/agent` returns `followUps` and `sources` alongside `reply` and `provider` in every mode (local engine, hosted LLM and fallback); the browser sanitises them before rendering.
   - Optional upgrade: add a `GROQ_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` or `OPENROUTER_API_KEY` in Vercel and `/api/agent` calls that model with a strict fact-sheet system prompt. If the provider errors or times out, the endpoint falls back to the knowledge engine automatically. The browser also falls back to the local engine if `/api/agent` is unreachable.
   - The agent speaks about Manoj in the third person, never pretends to be him, never invents experience or features, and refuses private/sensitive details.
 - **Contact that sends** — name, email, subject and message validation with inline errors and a hidden honeypot field.
@@ -134,7 +136,7 @@ portfolio/
 │   ├── components/
 │   │   ├── layout/                # Header, MobileDock, Footer
 │   │   ├── sections/              # Hero, StatsBand, Work, About, Journey, Toolkit, Agent, Contact
-│   │   ├── ui/                    # Logo, Reveal, CountUp, SectionHeading, BrandIcons
+│   │   ├── ui/                    # Logo, Reveal, CountUp, SectionHeading, BrandIcons, AgentMessage
 │   │   └── work/                  # FeaturedProject, ProjectCard, CaseStudySheet
 │   ├── data/
 │   │   ├── profile.js             # Identity, nav, stats, education, certifications, socials
@@ -143,8 +145,9 @@ portfolio/
 │   │   └── journey.js             # Timeline, coding stats and profiles
 │   ├── hooks/                     # useActiveSection, useReveal, useScrollLock, useScrollProgress
 │   ├── lib/
-│   │   ├── agentClient.js         # /api/agent client with local fallback
-│   │   ├── agentEngine.js         # Deterministic grounded answer engine
+│   │   ├── agentClient.js         # /api/agent client with local fallback + metadata sanitising
+│   │   ├── agentEngine.js         # Deterministic grounded answer engine and intent router
+│   │   ├── agentMeta.js           # Per-topic follow-up prompts and verified source links
 │   │   ├── contact.js             # Validation, mailto + WhatsApp link builders
 │   │   ├── images.js              # Responsive image helpers
 │   │   └── scroll.js              # Smooth scrolling and clipboard helpers
@@ -211,7 +214,7 @@ Useful scripts:
 | `AGENT_PROVIDER` | Optional: force one provider (`groq`, `openai`, `gemini`, `openrouter`) |
 | `AGENT_MODEL` | Optional: override the model name |
 
-Provider priority without `AGENT_PROVIDER`: Groq → OpenAI → Gemini → OpenRouter. With no key set, the endpoint returns answers from the built-in grounded engine (`provider: "knowledge"`). With a key set, any provider error, timeout (18s) or empty reply falls back to the grounded engine for that request, so the chat never breaks. The system prompt is built from `src/data` and forbids inventing employers, experience, project features or private details.
+Provider priority without `AGENT_PROVIDER`: Groq → OpenAI → Gemini → OpenRouter. With no key set, the endpoint returns answers from the built-in grounded engine (`provider: "knowledge"`). With a key set, any provider error, timeout (18s) or empty reply falls back to the grounded engine for that request, so the chat never breaks. The system prompt is built from `src/data` and forbids inventing employers, experience, project features or private details. Responses always include `followUps` (suggested next questions) and `sources` (verified case-study, profile or credential links) alongside `reply` and `provider`, whether the answer came from the hosted model, the local engine or a fallback.
 
 ### Contact email (`/api/contact`)
 
