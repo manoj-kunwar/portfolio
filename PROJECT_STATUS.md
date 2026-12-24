@@ -1,6 +1,6 @@
 # Project Status — Manoj Kunwar Portfolio
 
-_Last updated: 2026-12-24 (commit `e547f7d`)_
+_Last updated: 2026-12-24 (commit `ab4e52e`)_
 
 - **Repository:** `https://github.com/manoj-kunwar/portfolio` (branch `main`)
 - **Production:** `https://portfolio-three-ashen-84.vercel.app/`
@@ -13,16 +13,18 @@ _Last updated: 2026-12-24 (commit `e547f7d`)_
 |---|---|---|
 | Lint | `npm run lint` | Pass (no findings) |
 | Unit tests | `npm run test` | Pass — 36/36 tests across 3 files (`app.test.jsx`, `agent.test.js`, `api.test.js`) |
-| Production build | `npm run build` | Pass — app JS 115.5 kB (32.1 kB gzip), React vendor 181.0 kB (56.9 kB gzip), icons vendor 15.5 kB (6.2 kB gzip), CSS 55.4 kB (10.6 kB gzip) |
-| E2E tests | `npm run test:e2e` | Pass — 27/27 (desktop 1440, tablet 768, mobile Pixel 7, breakpoints 320–1920) |
-| Lighthouse (mobile, live production) | Performance / Accessibility / Best Practices / SEO | 99 / 100 / 100 / 100 (second run 93 due to local network variance; local preview 97 / 100 / 100 / 100) |
-| Lighthouse (desktop, live production) | Performance / Accessibility / Best Practices / SEO | 100 / 100 / 100 / 100 (local preview also 100 / 100 / 100 / 100) |
-| Live browser QA | Chromium at 1440 / 768 / 390, breakpoints 320–1920 | Pass — no console errors, failed requests, broken images or horizontal overflow; 4 résumé links; AI chat, WhatsApp drafts, contact error + fallbacks all verified |
-| Live API checks | `POST /api/agent`, `GET /api/agent`, `POST /api/contact` | `POST /api/agent` → 200 `{ provider: "knowledge", reply }`; `GET /api/agent` → 405; invalid contact payload → 400 with field errors; valid payload with no email key → 503 `EMAIL_NOT_CONFIGURED` |
-| Live static assets & headers | `/resume.pdf`, `/og.jpg`, `/assets/careos.webp`, `/robots.txt`, `/sitemap.xml`, `/site.webmanifest`, `/favicon.svg` | All HTTP 200 with correct content types; security headers present (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) |
+| Production build | `npm run build` | Pass — app JS 116.5 kB (32.6 kB gzip), React vendor 181.0 kB (56.9 kB gzip), icons vendor 15.5 kB (6.2 kB gzip), CSS 55.5 kB (10.6 kB gzip) |
+| E2E tests | `npm run test:e2e` | Pass — 27/27 (desktop 1440, tablet 768, mobile Pixel 7, breakpoints 320–1920; run with `--workers=1` after ignoring Playwright output folders in the Vite watcher) |
+| Lighthouse (mobile, live production) | Performance / Accessibility / Best Practices / SEO | 98 / 100 / 100 / 100 (Lighthouse 13.9.1: FCP 0.9 s, LCP 2.1 s, TBT 110 ms, CLS 0; local preview 97 / 100 / 100 / 100) |
+| Lighthouse (desktop, live production) | Performance / Accessibility / Best Practices / SEO | 100 / 100 / 100 / 100 (Lighthouse 13.9.1: FCP 0.3 s, LCP 0.5 s, TBT 0 ms, CLS 0.003) |
+| Live browser QA | Chromium at 1440 / 768 / 390, breakpoints 320–1920 | Pass — no console errors, failed requests, broken images or horizontal overflow; all 4 certification cards render (including NPTEL IoT with its Drive credential link); all 6 toolkit tabs render and AI Engineering / Core CS / Frontend contain the new skills; live AI agent answers LangChain/RAG and IoT-certification questions from the knowledge engine; contact form reports `EMAIL_NOT_CONFIGURED` honestly with working WhatsApp draft; live `/og.jpg` and portrait assets match local hashes |
+| Live API checks | `POST /api/agent`, `GET /api/agent`, `POST /api/contact` | `POST /api/agent` → 200 `{ provider: "knowledge", reply }` (verified for skills and IoT certification questions); `GET /api/agent` → 405; invalid contact payload → 400 with field errors; valid payload with no email key → 503 `EMAIL_NOT_CONFIGURED` |
+| Live static assets & headers | `/assets/manoj-profile*.webp`, `/assets/manoj-about.webp`, `/resume.pdf`, `/og.jpg`, `/robots.txt`, `/sitemap.xml`, `/site.webmanifest` | All HTTP 200 with correct content types and matching local SHA-256 hashes; security headers present (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) |
 
 ## Features shipped
 
+- **Portraits replaced with black-and-white studio photos** — both supplied studio portraits now power the site: the straight-on portrait is the hero image and the tilted portrait is the About image. Old colour laptop/desk photos are gone from `public/assets/`, `public/og.jpg` and `docs/screenshots/`.
+- **Skills and certifications updated** — the technical toolkit now has six groups: Frontend, **AI Engineering** (LLMs, RAG, LangChain, Embeddings, Vector Databases), Backend, Data, Cloud & DevOps and Core CS. TypeScript sits in Frontend and Java in Core CS. The About section lists a fourth credential: **Introduction to Internet of Things — Elite, NPTEL · IIT Kharagpur** (12-week course, Jul–Oct 2026, 79%, linked to the certificate). The grounded AI agent picks up the new skills and certification automatically from `src/data/`.
 - **Grounded AI agent** (`#assistant`, section 05, in desktop nav and mobile dock as **AI**)
   - Zero-config default: a deterministic knowledge engine built from the same `src/data` facts that power the site (`provider: "knowledge"`). It answers identity, project deep-dives, follow-ups, skills, DSA record, education, certifications, fit and availability questions in the third person and returns an honest "not listed" fallback for anything outside verified facts.
   - Optional hosted LLM upgrade: setting `GROQ_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` or `OPENROUTER_API_KEY` in Vercel makes `/api/agent` call that model with a strict fact-sheet system prompt (`AGENT_PROVIDER` / `AGENT_MODEL` optional overrides); provider errors or timeouts fall back to the knowledge engine per request.
@@ -33,7 +35,7 @@ _Last updated: 2026-12-24 (commit `e547f7d`)_
   - **Send on WhatsApp** validates the form first, then opens `https://wa.me/916355499709?text=<composed draft>` so the visitor presses send in WhatsApp. No API key or Meta account is needed.
 - **Résumé download** — header, hero, AI section and footer links use `download="Manoj-Kunwar-Resume.pdf"` pointing at `public/resume.pdf`.
 - **Profile links** — labelled GitHub, LinkedIn, LeetCode and CodeChef links in the hero ("Find me on"), plus WhatsApp in the footer and contact area.
-- **Docs** — `.env.example` with placeholder optional variables, updated `README.md`, refreshed `docs/screenshots/` (`assistant.png`, `contact.png`, `desktop-home.png`, `mobile-home.png`) and updated SEO/OG/Twitter meta copy.
+- **Docs** — `.env.example` with placeholder optional variables, updated `README.md`, refreshed `docs/screenshots/` (`desktop-home.png`, `mobile-home.png` and `about.png` now show the studio portraits; `assistant.png`, `contact.png`, `projects.png` remain from the same design) and updated SEO/OG/Twitter meta copy with a regenerated `public/og.jpg`.
 
 ## Environment / activation status
 
@@ -44,16 +46,17 @@ _Last updated: 2026-12-24 (commit `e547f7d`)_
 
 ## Content and assets
 
-- All profile metrics are aligned with the resume: 955+ DSA problems across five platforms, peak LeetCode rating 1666 (30+ rated contests), CodeChef max 1386, 266+ day streak, CGPA 7.64, plus verified project facts from the resume and project READMEs.
-- Project covers and the portrait are WebP with responsive `640w` / `960w` / `1200w` (and `320w` portrait) variants; `public/og.jpg` is a 1200×630 social preview generated from the live hero.
-- `docs/screenshots/` contains real captures referenced from `README.md`.
+- Site metrics match the résumé PDF currently shipped at `public/resume.pdf`: 955+ DSA problems across five platforms, peak LeetCode rating 1666 (30+ rated contests), CodeChef max 1386, 266+ day streak, CGPA 7.64, plus verified project facts from the resume and project READMEs.
+- Portraits are WebP: the hero serves responsive `320w` / `600w` / `941w` variants (`manoj-profile-320.webp`, `manoj-profile.webp`, `manoj-profile-941.webp`) and About serves the full `941×1672` image (`manoj-about.webp`, 50.6 kB). Project covers keep their `640w` / `960w` / `1200w` variants. `public/og.jpg` is a 1200×630 social preview regenerated from the updated hero.
+- `docs/screenshots/` contains real captures referenced from `README.md` (desktop home, mobile home and About refreshed after the portrait and credential changes).
 - `vercel.json` pins the Vite build settings and baseline security headers; Vercel auto-detects `api/agent.js` and `api/contact.js` from the `api/` directory.
 - `public/resume.pdf` is the current one-page resume.
 
 ## Notes
 
-- History from the original repository is preserved; all changes are committed on top of `main` (`23b4c80`, `6e8f002`, `e547f7d`).
+- History from the original repository is preserved; all changes are committed on top of `main` (`23b4c80`, `6e8f002`, `e547f7d`, `e134983`, `ab4e52e`).
+- The résumé PDF attached for the IoT certification update (`Manoj_Kunwar (1).pdf`, created 2026-11-24) differs from the shipped `public/resume.pdf` (created 2026-08-04): it lists 780+ DSA problems and a 150+ day streak, adds Kubernetes/CI-CD, and shows only two projects. The site and shipped résumé were intentionally not changed on those points because they were outside the requested scope; confirm which résumé is authoritative before syncing them.
 - No internship or employment history appears in the resume, so none is shown on the site or claimed by the AI agent.
 - The project and the AI agent never claim prescriptions, pharmacy or health-monitoring features for CareOS, nor payments/bookings for Wanderlust, because those are not part of the verified implementations.
 - External platforms that block automated checks (LinkedIn, LeetCode, Codeforces) were verified by link format and manual availability, not by HTTP status.
-- On the QA machine, DNS for the Vercel domain repeatedly resolved to anycast addresses that intermittently timed out; live checks were retried and, where needed, pinned to a working Vercel anycast IP (`216.198.79.131`). The transient failures were local network path issues, not application errors.
+- On the QA machine, DNS for the Vercel domain repeatedly resolved to anycast addresses that intermittently timed out; live checks were retried and, where needed, pinned to a working Vercel anycast IP (`76.76.21.21` or `216.198.79.131`). The transient failures were local network path issues, not application errors. Lighthouse 13.9.1 was used for the final measurements (Lighthouse 12.8.2 reported `NO_LCP` on Chrome 159 in this environment).
