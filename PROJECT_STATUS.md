@@ -1,6 +1,6 @@
 # Project Status — Manoj Kunwar Portfolio
 
-_Last updated: 2026-12-24 (commit `30dfd68`)_
+_Last updated: 2026-12-24 (commit `d08083b`)_
 
 - **Repository:** `https://github.com/manoj-kunwar/portfolio` (branch `main`)
 - **Production:** `https://portfolio-three-ashen-84.vercel.app/`
@@ -13,16 +13,17 @@ _Last updated: 2026-12-24 (commit `30dfd68`)_
 |---|---|---|
 | Lint | `npm run lint` | Pass (no findings) |
 | Unit tests | `npm run test` | Pass — 44/44 tests across 3 files (`app.test.jsx`, `agent.test.js`, `api.test.js`) |
-| Production build | `npm run build` | Pass — app JS 145.1 kB (40.8 kB gzip), React vendor 181.0 kB (56.9 kB gzip), icons vendor 16.1 kB (6.3 kB gzip), CSS 56.8 kB (10.9 kB gzip) |
+| Production build | `npm run build` | Pass — app JS 145.6 kB (40.8 kB gzip), React vendor 181.0 kB (56.9 kB gzip), icons vendor 16.1 kB (6.3 kB gzip), CSS 56.8 kB (10.9 kB gzip) |
 | E2E tests | `npm run test:e2e` | Pass — 30/30 (desktop 1440, tablet 768, mobile Pixel 7, breakpoints 320–1920; run with `--workers=1` after ignoring Playwright output folders in the Vite watcher) |
 | Lighthouse (mobile, live production) | Performance / Accessibility / Best Practices / SEO | 98 / 100 / 100 / 100 (Lighthouse 13.9.1: FCP 0.9 s, LCP 2.3 s, TBT 70 ms, CLS 0; local preview 95–96 / 100 / 100 / 100) |
 | Lighthouse (desktop, live production) | Performance / Accessibility / Best Practices / SEO | 100 / 100 / 100 / 100 (Lighthouse 13.9.1: FCP 0.3 s, LCP 0.5 s, TBT 0 ms, CLS 0.003; one earlier run scored 97 due to Speed Index variance, retry returned 100) |
-| Live browser QA | Chromium at 1440 / 768 / 390, breakpoints 320–1920 | Pass — no console errors, failed requests, broken images or horizontal overflow at 320 / 375 / 390 / 430 / 768 / 1024 / 1440 / 1920; upgraded AI agent verified live at all three viewports: 6 topic shortcuts and 6 starter prompts, AI & LLM topic answer with CineMatch AI source chip, follow-up chip continues the thread, CareOS reply renders linkified URLs plus Live app / Source code chips, Copy answer shows "Answer copied", follow-up "How was CareOS built?" returns the architecture; contact form still reports `EMAIL_NOT_CONFIGURED` honestly; live JS/CSS hashes match the local build |
+| Live browser QA | Chromium at 1440 / 768 / 390, breakpoints 320–1920 | Pass — no console errors, failed requests, broken images or horizontal overflow at 320 / 375 / 390 / 430 / 768 / 1024 / 1440 / 1920; upgraded AI agent verified live at all three viewports: 6 topic shortcuts and 6 starter prompts, AI & LLM topic answer with CineMatch AI source chip, follow-up chip continues the thread, CareOS reply renders linkified URLs plus Live app / Source code chips, Copy answer shows "Answer copied", follow-up "How was CareOS built?" returns the architecture; contact form still reports `EMAIL_NOT_CONFIGURED` honestly; live JS/CSS hashes match the local build. After the copy pass, the live page was re-checked at 1440 / 390 / 320: updated hero, project, journey, toolkit, agent, contact and footer copy present, meta description updated, zero console errors and zero horizontal overflow; live JS hash matches the local build (`index-BtzdinFd.js`) |
 | Live API checks | `POST /api/agent`, `GET /api/agent`, `POST /api/contact` | `POST /api/agent` → 200 `{ provider: "knowledge", reply, followUps, sources }` (verified for "Compare CareOS and Wanderlust" → 3 follow-ups + CareOS/Wanderlust live sources, and "Which projects use LangChain?" → honest none-of-four answer citing CineMatch AI); `GET /api/agent` → 405; valid contact payload with no email key → 503 `EMAIL_NOT_CONFIGURED` |
 | Live static assets & headers | `/assets/manoj-profile*.webp`, `/assets/manoj-about.webp`, `/resume.pdf`, `/og.jpg`, `/robots.txt`, `/sitemap.xml`, `/site.webmanifest` | All HTTP 200 with correct content types and matching local SHA-256 hashes; security headers present (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) |
 
 ## Features shipped
 
+- **Portfolio copy polished across the whole site** — every visible string was reviewed and rewritten for clear, professional, consistent English: hero intro and availability pill, About story and values, all four project case studies (summaries, overviews, problems, build notes, engineering highlights), journey milestones, toolkit descriptions, AI agent feature/steps copy, contact invitation, footer tagline, page meta/Open Graph/Twitter descriptions and certificate notes. Verified facts, metrics, links and dates are unchanged; spelling is kept consistent in British English (`optimisation`, `authorised`, `organisation`, `programme`, `résumé`).
 - **Portraits replaced with black-and-white studio photos** — both supplied studio portraits now power the site: the straight-on portrait is the hero image and the tilted portrait is the About image. Old colour laptop/desk photos are gone from `public/assets/`, `public/og.jpg` and `docs/screenshots/`.
 - **Skills and certifications updated** — the technical toolkit now has six groups: Frontend, **AI Engineering** (LLMs, RAG, LangChain, Embeddings, Vector Databases), Backend, Data, Cloud & DevOps and Core CS. TypeScript sits in Frontend and Java in Core CS. The About section lists a fourth credential: **Introduction to Internet of Things — Elite, NPTEL · IIT Kharagpur** (12-week course, Jul–Oct 2026, 79%, linked to the certificate). The grounded AI agent picks up the new skills and certification automatically from `src/data/`.
 - **Grounded AI agent** (`#assistant`, section 05, in desktop nav and mobile dock as **AI**) — upgraded with a richer interface and a deeper grounded engine:
@@ -37,7 +38,7 @@ _Last updated: 2026-12-24 (commit `30dfd68`)_
   - **Send on WhatsApp** validates the form first, then opens `https://wa.me/916355499709?text=<composed draft>` so the visitor presses send in WhatsApp. No API key or Meta account is needed.
 - **Résumé download** — header, hero, AI section and footer links use `download="Manoj-Kunwar-Resume.pdf"` pointing at `public/resume.pdf`.
 - **Profile links** — labelled GitHub, LinkedIn, LeetCode and CodeChef links in the hero ("Find me on"), plus WhatsApp in the footer and contact area.
-- **Docs** — `.env.example` with placeholder optional variables, updated `README.md` (agent features, UI, metadata contract and file tree), refreshed `docs/screenshots/` (`desktop-home.png`, `mobile-home.png` and `about.png` show the studio portraits; `assistant.png` now captures the upgraded agent with sources and follow-ups) and updated SEO/OG/Twitter meta copy with a regenerated `public/og.jpg`.
+- **Docs** — `.env.example` with placeholder optional variables, updated `README.md` (agent features, UI, metadata contract and file tree), refreshed `docs/screenshots/` (`desktop-home.png`, `mobile-home.png`, `about.png`, `projects.png`, `assistant.png` and `contact.png` all recaptured from the current build with the polished copy) and updated SEO/OG/Twitter meta copy with a regenerated `public/og.jpg`.
 
 ## Environment / activation status
 
@@ -56,7 +57,7 @@ _Last updated: 2026-12-24 (commit `30dfd68`)_
 
 ## Notes
 
-- History from the original repository is preserved; all changes are committed on top of `main` (`23b4c80`, `6e8f002`, `e547f7d`, `e134983`, `ab4e52e`, `41cc188`, `30dfd68`).
+- History from the original repository is preserved; all changes are committed on top of `main` (`23b4c80`, `6e8f002`, `e547f7d`, `e134983`, `ab4e52e`, `41cc188`, `30dfd68`, `2087004`, `d08083b`).
 - The résumé PDF attached for the IoT certification update (`Manoj_Kunwar (1).pdf`, created 2026-11-24) differs from the shipped `public/resume.pdf` (created 2026-08-04): it lists 780+ DSA problems and a 150+ day streak, adds Kubernetes/CI-CD, and shows only two projects. The site and shipped résumé were intentionally not changed on those points because they were outside the requested scope; confirm which résumé is authoritative before syncing them.
 - No internship or employment history appears in the resume, so none is shown on the site or claimed by the AI agent.
 - The project and the AI agent never claim prescriptions, pharmacy or health-monitoring features for CareOS, nor payments/bookings for Wanderlust, because those are not part of the verified implementations.
