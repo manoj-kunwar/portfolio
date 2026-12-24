@@ -20,7 +20,7 @@ export const projects = [
     featured: true,
     image: "/assets/CareOS.webp",
     imageFallback: "/assets/CareOS.png",
-    githubUrl: "https://github.com/manoj-kunwar/Doctor-and-Patient",
+    githubUrl: "https://github.com/manoj-kunwar/CareOS",
     liveUrl: "https://doctor-and-patient.vercel.app/",
     isPrivate: false,
     technologies: ["React", "Node.js", "Express", "MongoDB", "WebRTC", "ZegoCloud", "JWT", "Tailwind CSS"],
