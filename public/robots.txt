@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://manojkunwar.dev/sitemap.xml
+Sitemap: https://portfolio-three-ashen-84.vercel.app/sitemap.xml

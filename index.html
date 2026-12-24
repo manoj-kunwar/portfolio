@@ -1,83 +1,99 @@
-<!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <title>Manoj Kunwar — Full-Stack Engineer & Systems Builder</title>
-    <meta name="description" content="Portfolio of Manoj Kunwar, a Full-Stack Engineer specializing in scalable MERN architectures, real-time WebRTC communications, low-latency REST APIs, and algorithmic problem solving." />
-    <meta name="keywords" content="Manoj Kunwar, Full-Stack Engineer, MERN Stack Developer, React Developer, Node.js, Express, MongoDB, WebRTC, Systems Architecture, LeetCode, Parul University, Nepal Developer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Manoj Kunwar — Full-Stack Engineer</title>
+    <meta
+      name="description"
+      content="Manoj Kunwar is a full-stack engineer building fast, reliable web products with React, Node.js and MongoDB. Explore CareOS, Wanderlust, Rozgar Nepal and the High School Youth Club platform."
+    />
     <meta name="author" content="Manoj Kunwar" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://manojkunwar.dev/" />
+    <meta name="theme-color" content="#F4F1EA" />
+    <link rel="canonical" href="https://portfolio-three-ashen-84.vercel.app/" />
 
-    <!-- Open Graph / Facebook -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://manojkunwar.dev/" />
-    <meta property="og:title" content="Manoj Kunwar — Full-Stack Engineer & Systems Builder" />
-    <meta property="og:description" content="Explore production digital platforms (CareOS, High School Youth Club, Wanderlust, Rozgar Nepal), low-latency system design, and civic technologies." />
-    <meta property="og:image" content="https://manojkunwar.dev/assets/manoj-profile.jpg" />
+    <meta property="og:site_name" content="Manoj Kunwar — Portfolio" />
+    <meta property="og:url" content="https://portfolio-three-ashen-84.vercel.app/" />
+    <meta property="og:title" content="Manoj Kunwar — Full-Stack Engineer" />
+    <meta
+      property="og:description"
+      content="Full-stack engineer shipping products that actually work — React, Node.js, MongoDB and everything in between."
+    />
+    <meta property="og:image" content="https://portfolio-three-ashen-84.vercel.app/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Manoj Kunwar - Full-Stack Engineer" />
+    <meta property="og:image:alt" content="Manoj Kunwar — Full-Stack Engineer portfolio" />
 
-    <!-- Twitter Card -->
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://manojkunwar.dev/" />
-    <meta name="twitter:title" content="Manoj Kunwar — Full-Stack Engineer & Systems Builder" />
-    <meta name="twitter:description" content="Explore production digital platforms (CareOS, High School Youth Club, Wanderlust, Rozgar Nepal), low-latency system design, and civic technologies." />
-    <meta name="twitter:image" content="https://manojkunwar.dev/assets/manoj-profile.jpg" />
+    <meta name="twitter:title" content="Manoj Kunwar — Full-Stack Engineer" />
+    <meta
+      name="twitter:description"
+      content="Full-stack engineer shipping products that actually work — React, Node.js, MongoDB and everything in between."
+    />
+    <meta name="twitter:image" content="https://portfolio-three-ashen-84.vercel.app/og.jpg" />
+    <meta name="twitter:image:alt" content="Manoj Kunwar — Full-Stack Engineer portfolio" />
 
-    <!-- Google Fonts with Display Swap -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/manoj-profile.webp"
+      imagesrcset="/assets/manoj-profile-320.webp 320w, /assets/manoj-profile.webp 600w"
+      imagesizes="(min-width: 1024px) 410px, (min-width: 640px) 430px, 84vw"
+      type="image/webp"
+      fetchpriority="high"
+    />
 
-    <!-- JSON-LD Structured Data Schema -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "@id": "https://manojkunwar.dev/#person",
-          "name": "Manoj Kunwar",
-          "jobTitle": "Full-Stack Engineer",
-          "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "Parul University"
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://portfolio-three-ashen-84.vercel.app/#person",
+            "name": "Manoj Kunwar",
+            "jobTitle": "Full-Stack Engineer",
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "Parul University" },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Vadodara",
+              "addressRegion": "Gujarat",
+              "addressCountry": "India"
+            },
+            "email": "mailto:manojkunwar626@gmail.com",
+            "telephone": "+916355499709",
+            "url": "https://portfolio-three-ashen-84.vercel.app/",
+            "sameAs": [
+              "https://github.com/manoj-kunwar",
+              "https://www.linkedin.com/in/manoj-kunwar56",
+              "https://leetcode.com/u/Manojkunwar/",
+              "https://www.codechef.com/users/manojkunwar_76"
+            ]
           },
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Dhangadhi",
-            "addressRegion": "Kailali",
-            "addressCountry": "Nepal"
-          },
-          "email": "mailto:manojkunwar626@gmail.com",
-          "telephone": "+916355499709",
-          "url": "https://manojkunwar.dev/",
-          "sameAs": [
-            "https://github.com/manoj-kunwar",
-            "https://www.linkedin.com/in/manoj-kunwar56",
-            "https://leetcode.com/u/Manojkunwar/",
-            "https://www.codechef.com/users/manojkunwar_76"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://manojkunwar.dev/#website",
-          "url": "https://manojkunwar.dev/",
-          "name": "Manoj Kunwar — Full-Stack Engineer Portfolio",
-          "author": {
-            "@id": "https://manojkunwar.dev/#person"
+          {
+            "@type": "WebSite",
+            "@id": "https://portfolio-three-ashen-84.vercel.app/#website",
+            "url": "https://portfolio-three-ashen-84.vercel.app/",
+            "name": "Manoj Kunwar — Full-Stack Engineer",
+            "author": { "@id": "https://portfolio-three-ashen-84.vercel.app/#person" }
           }
-        }
-      ]
-    }
+        ]
+      }
     </script>
   </head>
-  <body class="bg-[#080d1b] text-slate-100 font-sans selection:bg-indigo-500 selection:text-white antialiased overflow-x-hidden">
+  <body class="bg-paper font-sans text-ink antialiased">
+    <noscript>
+      <style>
+        .reveal { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

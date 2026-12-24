@@ -1,134 +1,53 @@
-import { useState, useEffect, useCallback, lazy, Suspense } from "react";
-import { AnimatePresence } from "framer-motion";
-import useTheme from "./hooks/useTheme.js";
-import Navbar from "./components/Navbar.jsx";
-import ScrollProgress from "./components/ScrollProgress.jsx";
-import BackToTop from "./components/BackToTop.jsx";
-import LoadingScreen from "./components/LoadingScreen.jsx";
-import GsapCursor from "./components/GsapCursor.jsx";
-import ErrorBoundary from "./components/ErrorBoundary.jsx";
+import { useCallback, useState } from "react";
+import Header from "./components/layout/Header.jsx";
+import MobileDock from "./components/layout/MobileDock.jsx";
+import Footer from "./components/layout/Footer.jsx";
+import Hero from "./components/sections/Hero.jsx";
+import StatsBand from "./components/sections/StatsBand.jsx";
+import Work from "./components/sections/Work.jsx";
+import About from "./components/sections/About.jsx";
+import Journey from "./components/sections/Journey.jsx";
+import Toolkit from "./components/sections/Toolkit.jsx";
+import Contact from "./components/sections/Contact.jsx";
+import CaseStudySheet from "./components/work/CaseStudySheet.jsx";
+import useActiveSection from "./hooks/useActiveSection.js";
 
-// Sections
-import Hero from "./sections/Hero.jsx";
-import About from "./sections/About.jsx";
-import Stats from "./sections/Stats.jsx";
-import Skills from "./sections/Skills.jsx";
-import Projects from "./sections/Projects.jsx";
-import Experience from "./sections/Experience.jsx";
-import CodingProfiles from "./sections/CodingProfiles.jsx";
-import Contact from "./sections/Contact.jsx";
-import Footer from "./sections/Footer.jsx";
-import SystemsInMotion from "./sections/SystemsInMotion.jsx";
-import { projects } from "./data/projects.js";
-
-// Lazy-loaded heavy overlays
-const CommandPalette = lazy(() => import("./components/CommandPalette.jsx"));
-const ProjectCaseStudyModal = lazy(() => import("./components/ProjectCaseStudyModal.jsx"));
-const ResumeModal = lazy(() => import("./components/ResumeModal.jsx"));
+const SECTION_IDS = ["home", "work", "about", "journey", "stack", "contact"];
 
 export default function App() {
-  const { theme, toggle } = useTheme();
-  const [resumeOpen, setResumeOpen] = useState(false);
-  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const [caseStudyProject, setCaseStudyProject] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const activeSection = useActiveSection(SECTION_IDS);
+  const [activeProject, setActiveProject] = useState(null);
 
-  useEffect(() => {
-    // Splash screen timeout
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 700);
-
-    const handleToggleCommand = () => {
-      setCommandPaletteOpen((prev) => !prev);
-    };
-
-    window.addEventListener("toggle-command-palette", handleToggleCommand);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("toggle-command-palette", handleToggleCommand);
-    };
-  }, []);
-
-  const openResume = useCallback(() => setResumeOpen(true), []);
-  const closeResume = useCallback(() => setResumeOpen(false), []);
-
-  const handleOpenCaseStudyById = useCallback((projectId) => {
-    const found = projects.find((p) => p.id === projectId);
-    if (found) setCaseStudyProject(found);
-  }, []);
+  const openProject = useCallback((project) => setActiveProject(project), []);
+  const closeProject = useCallback(() => setActiveProject(null), []);
 
   return (
-    <ErrorBoundary fallbackTitle="Portfolio Encountered an Unexpected Error">
-      <div className={`min-h-screen relative overflow-x-hidden ${theme === "light" ? "light" : ""}`}>
-        {/* Custom Contextual GSAP Cursor (Desktop Only) */}
-        <GsapCursor />
+    <div className="relative min-h-screen overflow-x-clip bg-paper">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-paper"
+      >
+        Skip to content
+      </a>
 
-        {/* Loading Screen */}
-        <AnimatePresence>
-          {isLoading && <LoadingScreen />}
-        </AnimatePresence>
+      <Header activeSection={activeSection} />
 
-        {/* Global Scroll Progress */}
-        <ScrollProgress />
+      <main id="main">
+        <Hero />
+        <StatsBand />
+        <Work onOpenProject={openProject} />
+        <About />
+        <Journey />
+        <Toolkit />
+        <Contact />
+      </main>
 
-        {/* Sticky Header Navbar */}
-        <Navbar theme={theme} toggleTheme={toggle} onOpenResume={openResume} />
+      <Footer />
+      <MobileDock activeSection={activeSection} />
 
-        {/* Main Content Sections */}
-        <main className="relative">
-          <Hero
-            onOpenResume={openResume}
-            onSelectProject={(p) => setCaseStudyProject(p)}
-          />
-          <About />
-          <Stats />
-          <SystemsInMotion onSelectProject={(p) => setCaseStudyProject(p)} />
-          <Projects onSelectProject={(p) => setCaseStudyProject(p)} />
-          <Skills onOpenProjectCaseStudy={handleOpenCaseStudyById} />
-          <Experience />
-          <CodingProfiles />
-          <Contact />
-        </main>
-
-        {/* Footer */}
-        <Footer />
-
-        {/* Floating Back To Top */}
-        <BackToTop />
-
-        {/* Lazy Loaded Keyboard Command Palette */}
-        <Suspense fallback={null}>
-          {commandPaletteOpen && (
-            <CommandPalette
-              open={commandPaletteOpen}
-              onClose={() => setCommandPaletteOpen(false)}
-              toggleTheme={toggle}
-              theme={theme}
-              onOpenResume={openResume}
-              onSelectProject={(p) => setCaseStudyProject(p)}
-            />
-          )}
-        </Suspense>
-
-        {/* Lazy Loaded Detailed Case Study Modal */}
-        <Suspense fallback={null}>
-          {caseStudyProject && (
-            <ProjectCaseStudyModal
-              project={caseStudyProject}
-              onClose={() => setCaseStudyProject(null)}
-            />
-          )}
-        </Suspense>
-
-        {/* Lazy Loaded Resume Modal */}
-        <Suspense fallback={null}>
-          {resumeOpen && (
-            <ResumeModal open={resumeOpen} onClose={closeResume} />
-          )}
-        </Suspense>
-      </div>
-    </ErrorBoundary>
+      {activeProject && (
+        <CaseStudySheet project={activeProject} onClose={closeProject} />
+      )}
+    </div>
   );
 }

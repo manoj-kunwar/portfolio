@@ -28,3 +28,11 @@ playwright-report
 test-results
 .playwright
 
+# Environment variables (never commit real credentials)
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+

@@ -1,64 +1,159 @@
 export const profile = {
   name: "Manoj Kunwar",
-  shortName: "MK",
   role: "Full-Stack Engineer",
-  title: "Full-Stack Engineer & Systems Builder",
-  supportingStatement: "Building scalable digital systems and human-centered web experiences with React, Node.js, and modern cloud technologies.",
-  headline: "Architecting resilient full-stack systems, low-latency APIs, and human-centered platforms.",
-  bio: "Full-stack engineer and Computer Science undergraduate specializing in modern MERN platforms, real-time WebRTC communications, and civic technologies. Proven record building and deploying production systems including CareOS (telemedicine), High School Youth Club (civic platform), Wanderlust (rental marketplace), and Rozgar Nepal (recruitment portal).",
+  availability: "Open to SDE & Full-Stack internships · 2027",
   email: "manojkunwar626@gmail.com",
-  phone: "+91 6355499709",
+  phone: "+91 63554 99709",
   phoneRaw: "+916355499709",
-  location: "Dhangadhi, Kailali, Nepal",
-  timezone: "NPT (UTC+5:45) / IST (UTC+5:30)",
-  availability: "Open to Full-Time Engineering Roles & Strategic Contracts",
-
-  avatar: "/assets/manoj-profile.webp",
-  avatarFallback: "/assets/manoj-profile.jpg",
-  aboutImage: "/assets/manoj-developer.webp",
-  aboutImageFallback: "/assets/manoj-developer.jpg",
-  resumePdf: "/resume.pdf",
-  resumeHtml: "/resume.html",
-
-  socials: [
-    {
-      label: "GitHub",
-      href: "https://github.com/manoj-kunwar",
-      icon: "Github",
-      username: "@manoj-kunwar",
-    },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/manoj-kunwar56",
-      icon: "Linkedin",
-      username: "manoj-kunwar56",
-    },
-    {
-      label: "Email",
-      href: "mailto:manojkunwar626@gmail.com",
-      icon: "Mail",
-      username: "manojkunwar626@gmail.com",
-    },
-    {
-      label: "WhatsApp",
-      href: "https://wa.me/+916355499709?text=Hello%20Manoj,%20I%20reviewed%20your%20engineering%20portfolio",
-      icon: "WhatsApp",
-      username: "+91 6355499709",
-    },
-  ],
-
-  education: {
-    institution: "Parul University",
-    campus: "Vadodara, Gujarat, India",
-    degree: "B.Tech in Computer Science & Engineering",
-    duration: "2023 – 2027",
-    gpa: "7.64 / 10 CGPA",
-    focus: [
-      "Data Structures & Algorithms",
-      "Object-Oriented Design",
-      "Database Management Systems",
-      "Operating Systems",
-      "Computer Networks",
+  location: "Vadodara, Gujarat, India",
+  hometown: "Dhangadhi, Nepal",
+  resumeUrl: "/resume.pdf",
+  github: "https://github.com/manoj-kunwar",
+  linkedin: "https://www.linkedin.com/in/manoj-kunwar56",
+  leetcode: "https://leetcode.com/u/Manojkunwar/",
+  codechef: "https://www.codechef.com/users/manojkunwar_76",
+  hero: {
+    headline: ["Full-stack engineer", "shipping products that"],
+    accent: "actually work.",
+    intro:
+      "I'm Manoj Kunwar — a full-stack developer from Nepal, finishing my B.Tech in Computer Science at Parul University. I turn complex ideas into fast, reliable web apps with React, Node.js and MongoDB.",
+    stackLine: ["React", "Node.js", "MongoDB", "AWS"],
+  },
+  about: {
+    lead: "I like owning the whole pipeline — schema design, API design, the interface, and the deploy.",
+    body: [
+      "Most of what I know comes from shipping real products instead of tutorials: a telemedicine platform with live video, a rental marketplace handling real traffic, a job portal for Nepal, and a community platform that a youth club actually uses.",
+      "I care about the details users feel — sub-300ms responses, layouts that hold up on a cheap phone, and interfaces that explain themselves. When I'm not building, I'm usually solving a DSA problem or reading about distributed systems.",
+    ],
+    values: [
+      {
+        title: "Performance is a feature",
+        body: "Indexes, aggregations and lean bundles — speed is part of the product, not an afterthought.",
+      },
+      {
+        title: "Clarity over cleverness",
+        body: "Readable code, predictable APIs and interfaces that make the next step obvious.",
+      },
+      {
+        title: "Own it end to end",
+        body: "From the first schema to the production deploy, I stay accountable for the whole outcome.",
+      },
     ],
   },
 };
+
+export const navLinks = [
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "journey", label: "Journey" },
+  { id: "stack", label: "Stack" },
+  { id: "contact", label: "Contact" },
+];
+
+export const dockLinks = [
+  { id: "home", label: "Home", icon: "home" },
+  { id: "work", label: "Work", icon: "layers" },
+  { id: "about", label: "About", icon: "user" },
+  { id: "contact", label: "Contact", icon: "mail" },
+];
+
+/** Sections grouped under the "About" tab of the mobile dock. */
+export const dockSectionMap = {
+  home: "home",
+  work: "work",
+  about: "about",
+  journey: "about",
+  stack: "about",
+  contact: "contact",
+};
+
+export const stats = [
+  {
+    id: "apps",
+    value: 4,
+    pad: 2,
+    label: "Production apps shipped",
+    detail: "Live, open source & built end to end",
+  },
+  {
+    id: "dsa",
+    value: 955,
+    suffix: "+",
+    label: "DSA problems solved",
+    detail: "LeetCode, GFG, HackerRank, Codeforces & CodeChef",
+  },
+  {
+    id: "leetcode",
+    value: 1666,
+    label: "Peak LeetCode rating",
+    detail: "30+ rated contests",
+  },
+  {
+    id: "cgpa",
+    value: 7.64,
+    decimals: 2,
+    label: "CGPA — B.Tech CSE",
+    detail: "Parul University, 2027",
+  },
+];
+
+export const education = {
+  school: "Parul University",
+  location: "Vadodara, Gujarat, India",
+  degree: "B.Tech in Computer Science & Engineering",
+  period: "2023 — 2027",
+  cgpa: "7.64 / 10",
+  coursework: [
+    "Data Structures & Algorithms",
+    "OOP",
+    "DBMS",
+    "Operating Systems",
+    "Computer Networks",
+  ],
+};
+
+export const certifications = [
+  {
+    id: "ibm-ai",
+    title: "Artificial Intelligence Fundamentals",
+    issuer: "IBM",
+    note: "AI principles, machine learning basics and model evaluation.",
+    url: "https://www.credly.com/badges/ec0de40d-57a6-4f64-adc2-d0eff71faafc/public_url",
+  },
+  {
+    id: "aws-cloud",
+    title: "Cloud Practitioner Essentials & Cloud Foundations",
+    issuer: "Amazon Web Services",
+    note: "Cloud architecture, IAM, S3, EC2, VPC and the Well-Architected Framework.",
+    url: "https://www.credly.com/badges/6c6f9913-3266-407d-a866-2a1e9917e346/public_url",
+  },
+  {
+    id: "smart-coder",
+    title: "Smart Coder — Diamond Certificate",
+    issuer: "Smart Interviews",
+    note: "Advanced algorithms, dynamic programming, graphs and complexity analysis.",
+    url: "https://smartinterviews.in/certificate/bf878cd2",
+  },
+];
+
+export const socialLinks = [
+  { label: "GitHub", href: "https://github.com/manoj-kunwar", handle: "@manoj-kunwar", icon: "github" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/manoj-kunwar56",
+    handle: "in/manoj-kunwar56",
+    icon: "linkedin",
+  },
+  {
+    label: "LeetCode",
+    href: "https://leetcode.com/u/Manojkunwar/",
+    handle: "@Manojkunwar",
+    icon: "code",
+  },
+  {
+    label: "CodeChef",
+    href: "https://www.codechef.com/users/manojkunwar_76",
+    handle: "@manojkunwar_76",
+    icon: "code",
+  },
+];

@@ -1,74 +1,71 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
-      fontFamily: {
-        sans: ["Inter", "Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
-        heading: ["Sora", "Inter", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
-      },
       colors: {
-        darkBg: "#0B1120",
-        darkCard: "rgba(15, 23, 42, 0.65)",
-        darkBorder: "rgba(255, 255, 255, 0.08)",
-        primary: {
-          DEFAULT: "#6366F1",
-          hover: "#4F46E5",
-          light: "rgba(99, 102, 241, 0.15)",
+        paper: {
+          DEFAULT: "#F4F1EA",
+          2: "#EFEBE2",
+          3: "#E7E2D8",
+        },
+        surface: "#FCFBF8",
+        ink: {
+          DEFAULT: "#12110F",
+          2: "#1C1A17",
+          3: "#2C2925",
         },
         accent: {
-          DEFAULT: "#06B6D4",
-          hover: "#0891B2",
-          light: "rgba(6, 182, 212, 0.15)",
+          DEFAULT: "#FF5A2B",
+          deep: "#C93E14",
+          soft: "#FFE7DD",
+          light: "#FFB7A1",
         },
-        purpleAccent: {
-          DEFAULT: "#8B5CF6",
-          hover: "#7C3AED",
-          light: "rgba(139, 92, 246, 0.15)",
-        },
-        textMain: "#F8FAFC",
-        textMuted: "#94A3B8",
-        // Light mode fallbacks
-        lightBg: "#F8FAFC",
-        lightCard: "rgba(255, 255, 255, 0.8)",
-        lightBorder: "rgba(0, 0, 0, 0.08)",
+        muted: "#625F59",
+        faint: "#676259",
+        line: "#E2DCD1",
+      },
+      fontFamily: {
+        sans: ['"Geist Variable"', "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        serif: ['"Instrument Serif"', "Georgia", "Cambria", "serif"],
+        mono: ['"Geist Mono Variable"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       boxShadow: {
-        glass: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
-        glowPrimary: "0 0 25px -5px rgba(99, 102, 241, 0.5)",
-        glowAccent: "0 0 25px -5px rgba(6, 182, 212, 0.5)",
-        glowPurple: "0 0 25px -5px rgba(139, 92, 246, 0.5)",
+        card: "0 1px 2px rgba(18,17,15,0.04), 0 14px 34px -18px rgba(18,17,15,0.16)",
+        lift: "0 30px 70px -28px rgba(18,17,15,0.38)",
+        dock: "0 20px 45px -14px rgba(18,17,15,0.5)",
+        sheet: "0 -24px 80px -20px rgba(18,17,15,0.4)",
+        badge: "0 10px 24px -10px rgba(18,17,15,0.45)",
+      },
+      transitionTimingFunction: {
+        smooth: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" },
+        "spin-slow": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
         },
-        pulseGlow: {
-          "0%, 100%": { opacity: 0.4, transform: "scale(1)" },
-          "50%": { opacity: 0.8, transform: "scale(1.05)" },
+        "pulse-dot": {
+          "0%": { boxShadow: "0 0 0 0 rgba(34,197,94,0.45)" },
+          "70%": { boxShadow: "0 0 0 7px rgba(34,197,94,0)" },
+          "100%": { boxShadow: "0 0 0 0 rgba(34,197,94,0)" },
         },
-        gradientShift: {
-          "0%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
-          "100%": { backgroundPosition: "0% 50%" },
+        "sheet-up": {
+          from: { transform: "translateY(48px)", opacity: "0" },
+          to: { transform: "translateY(0)", opacity: "1" },
         },
-        textShimmer: {
-          "0%": { backgroundPosition: "0% 50%" },
-          "100%": { backgroundPosition: "200% 50%" },
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
         },
       },
       animation: {
-        float: "float 6s ease-in-out infinite",
-        pulseGlow: "pulseGlow 8s ease-in-out infinite",
-        gradientShift: "gradientShift 8s ease infinite",
-        textShimmer: "textShimmer 5s linear infinite",
+        "spin-slow": "spin-slow 22s linear infinite",
+        "pulse-dot": "pulse-dot 2.4s ease-out infinite",
+        "sheet-up": "sheet-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "fade-in": "fade-in 0.25s ease-out both",
       },
-
     },
   },
   plugins: [],
 };
-
