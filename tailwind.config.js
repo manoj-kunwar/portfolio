@@ -58,12 +58,17 @@ export default {
           from: { opacity: "0" },
           to: { opacity: "1" },
         },
+        "message-in": {
+          from: { opacity: "0", transform: "translateY(8px)" },
+          to: { opacity: "1", transform: "none" },
+        },
       },
       animation: {
         "spin-slow": "spin-slow 22s linear infinite",
         "pulse-dot": "pulse-dot 2.4s ease-out infinite",
         "sheet-up": "sheet-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both",
         "fade-in": "fade-in 0.25s ease-out both",
+        "message-in": "message-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },

@@ -1,112 +1,94 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  Award,
+  Code2,
   Download,
+  Layers,
   Mail,
   RotateCcw,
   Send,
   ShieldCheck,
   Sparkles,
+  Target,
+  Trophy,
   Zap,
 } from "lucide-react";
 import Reveal from "../ui/Reveal.jsx";
 import SectionHeading from "../ui/SectionHeading.jsx";
 import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons.jsx";
+import { MessageBubble, TypingIndicator } from "../ui/AgentMessage.jsx";
 import { profile } from "../../data/profile.js";
 import { AGENT_GREETING, AGENT_SUGGESTIONS } from "../../lib/agentEngine.js";
 import { requestAgentReply } from "../../lib/agentClient.js";
 
 const INITIAL_MESSAGES = [
-  { id: "greeting", role: "assistant", content: AGENT_GREETING, provider: "knowledge" },
+  {
+    id: "greeting",
+    role: "assistant",
+    content: AGENT_GREETING,
+    provider: "knowledge",
+    followUps: [],
+    sources: [],
+  },
 ];
 
-const QUICK_PROMPTS = AGENT_SUGGESTIONS.slice(0, 4);
+const TOPICS = [
+  { label: "Projects", icon: Layers, prompt: "What has Manoj shipped?" },
+  { label: "Tech stack", icon: Code2, prompt: "What is his tech stack?" },
+  { label: "AI & LLM", icon: Sparkles, prompt: "What AI and LLM experience does he have?" },
+  { label: "DSA record", icon: Trophy, prompt: "What is his DSA record?" },
+  { label: "Role fit", icon: Target, prompt: "Is he a good fit for a full-stack internship?" },
+  { label: "Certifications", icon: Award, prompt: "What certifications does he have?" },
+];
 
 const FEATURES = [
   {
     icon: Sparkles,
     title: "Knows the work",
-    body: "Four shipped projects, stack, DSA record, education and availability.",
+    body: "Four shipped projects, AI engineering skills, DSA record, certifications and availability.",
   },
   {
     icon: ShieldCheck,
     title: "Grounded, not generic",
-    body: "Answers come from Manoj's resume and project data — no invented experience.",
+    body: "Answers come from Manoj's resume and project data — with sources, and no invented experience.",
   },
   {
     icon: Zap,
-    title: "Instant, 24/7",
-    body: "No sign-up, no waiting. Ask in your own words and get a straight answer.",
+    title: "Cited & instant",
+    body: "Follow-up ideas, copy-ready answers and cited pages — no sign-up, no waiting.",
   },
 ];
 
-function providerLabel(provider) {
-  return provider === "knowledge"
-    ? "Grounded in verified portfolio facts"
-    : "AI-generated · grounded in verified facts";
-}
-
-function MessageBubble({ message }) {
-  const isUser = message.role === "user";
-
-  return (
-    <div className={`flex items-start gap-2.5 ${isUser ? "justify-end" : ""}`}>
-      {!isUser && (
-        <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-accent">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
-      )}
-      <div className={`min-w-0 max-w-[88%] sm:max-w-[85%] ${isUser ? "order-1" : ""}`}>
-        <div
-          className={`whitespace-pre-wrap break-words rounded-2xl px-3.5 py-3 text-[13.5px] leading-relaxed sm:text-sm ${
-            isUser
-              ? "rounded-tr-md bg-ink text-paper"
-              : "rounded-tl-md border border-line bg-white text-ink shadow-card"
-          }`}
-        >
-          {message.content}
-        </div>
-        {!isUser && message.provider && (
-          <p className="mt-1.5 flex items-center gap-1.5 pl-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-faint">
-            <ShieldCheck className="h-3 w-3 shrink-0 text-accent-deep" aria-hidden="true" />
-            {providerLabel(message.provider)}
-          </p>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function TypingIndicator() {
-  return (
-    <div className="flex items-start gap-2.5" role="status" aria-label="AI agent is thinking">
-      <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-accent">
-        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-      </span>
-      <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-md border border-line bg-white px-4 py-3.5 shadow-card">
-        <span className="sr-only">Thinking…</span>
-        {[0, 150, 300].map((delay) => (
-          <span
-            key={delay}
-            aria-hidden="true"
-            className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted"
-            style={{ animationDelay: `${delay}ms` }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
+const STEPS = [
+  {
+    kicker: "Ask",
+    title: "Plain-English questions",
+    body: "Projects, AI and LLM work, stack, role fit, DSA, certifications or availability — tap a topic or type your own.",
+  },
+  {
+    kicker: "Retrieve",
+    title: "Grounded in verified facts",
+    body: "Every answer is built from Manoj's portfolio data using a strict fact sheet — not open-web guesses.",
+  },
+  {
+    kicker: "Cite",
+    title: "Sources and next questions",
+    body: "Each reply links the matching case study or profile, and suggests useful follow-ups to keep going.",
+  },
+];
 
 export default function Agent() {
   const [messages, setMessages] = useState(INITIAL_MESSAGES);
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(false);
+  const [copiedId, setCopiedId] = useState(null);
   const listRef = useRef(null);
   const inputRef = useRef(null);
   const requestRef = useRef(0);
   const abortRef = useRef(null);
   const idRef = useRef(0);
+  const copyTimerRef = useRef(null);
 
   const nextId = () => {
     idRef.current += 1;
@@ -128,6 +110,7 @@ export default function Agent() {
     () => () => {
       requestRef.current += 1;
       abortRef.current?.abort();
+      window.clearTimeout(copyTimerRef.current);
     },
     []
   );
@@ -154,7 +137,14 @@ export default function Agent() {
       if (requestRef.current !== token) return;
       setMessages((previous) => [
         ...previous,
-        { id: nextId(), role: "assistant", content: result.reply, provider: result.provider },
+        {
+          id: nextId(),
+          role: "assistant",
+          content: result.reply,
+          provider: result.provider,
+          followUps: result.followUps ?? [],
+          sources: result.sources ?? [],
+        },
       ]);
     } catch (error) {
       if (requestRef.current !== token || error?.name === "AbortError") return;
@@ -165,6 +155,8 @@ export default function Agent() {
           role: "assistant",
           content: `I couldn't reach the agent just now. Please try again, or email Manoj at ${profile.email}.`,
           provider: "knowledge",
+          followUps: [],
+          sources: [],
         },
       ]);
     } finally {
@@ -187,10 +179,35 @@ export default function Agent() {
     }
   };
 
+  const handleCopy = async (message) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(message.content);
+      } else {
+        const node = document.createElement("textarea");
+        node.value = message.content;
+        node.setAttribute("readonly", "");
+        node.style.position = "fixed";
+        node.style.opacity = "0";
+        document.body.appendChild(node);
+        node.select();
+        document.execCommand?.("copy");
+        document.body.removeChild(node);
+      }
+      setCopiedId(message.id);
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedId(null), 1800);
+    } catch {
+      // Clipboard can be blocked by browser permissions — fail quietly.
+    }
+  };
+
   const handleReset = () => {
     requestRef.current += 1;
     abortRef.current?.abort();
+    window.clearTimeout(copyTimerRef.current);
     setPending(false);
+    setCopiedId(null);
     setMessages(INITIAL_MESSAGES);
     setInput("");
     inputRef.current?.focus({ preventScroll: true });
@@ -198,6 +215,9 @@ export default function Agent() {
 
   const showSuggestions = messages.length === 1 && !pending;
   const resetDisabled = messages.length === 1 && !pending;
+  const latest = messages[messages.length - 1];
+  const showFollowUps =
+    messages.length > 1 && !pending && latest?.role === "assistant" && latest.followUps?.length > 0;
 
   return (
     <section
@@ -217,7 +237,7 @@ export default function Agent() {
                 </em>
               </>
             }
-            description="Skip the scrolling. Ask about projects, stack, fit or availability — and get an answer grounded in Manoj's verified portfolio data."
+            description="Skip the scrolling. Ask about projects, AI engineering, stack, role fit or availability — every answer is grounded in Manoj's verified portfolio data, with sources and smart follow-ups."
             action={
               <div className="inline-flex w-fit items-center gap-2.5 rounded-full border border-line bg-white px-4 py-2.5 text-[12.5px] font-semibold text-ink shadow-card">
                 <span className="relative flex h-2 w-2">
@@ -251,9 +271,32 @@ export default function Agent() {
                 </h3>
                 <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-muted">
                   Want to know if Manoj fits your team, how CareOS handles video, or
-                  what he&apos;s strongest at? Ask below — it&apos;s faster than reading a
-                  resume.
+                  what he&apos;s strongest at? Pick a topic or ask below — it&apos;s faster
+                  than reading a résumé.
                 </p>
+
+                <div className="mt-6">
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
+                    Explore by topic
+                  </p>
+                  <div className="mt-3 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
+                    {TOPICS.map((topic) => {
+                      const Icon = topic.icon;
+                      return (
+                        <button
+                          key={topic.label}
+                          type="button"
+                          onClick={() => submitQuestion(topic.prompt)}
+                          disabled={pending}
+                          className="inline-flex h-11 min-w-0 items-center gap-2 rounded-2xl border border-line bg-paper/50 px-3 text-left text-[12.5px] font-semibold text-ink transition duration-300 hover:border-ink/25 hover:bg-white active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+                        >
+                          <Icon className="h-[15px] w-[15px] shrink-0 text-accent-deep" aria-hidden="true" />
+                          <span className="truncate">{topic.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
                 <ul className="mt-6 space-y-4">
                   {FEATURES.map((feature) => {
@@ -342,7 +385,7 @@ export default function Agent() {
                       Manoj&apos;s AI agent
                     </p>
                     <p className="truncate text-[11.5px] text-muted">
-                      Verified portfolio knowledge
+                      {pending ? "Searching verified facts…" : "Verified portfolio knowledge"}
                     </p>
                   </div>
                 </div>
@@ -362,26 +405,61 @@ export default function Agent() {
                 role="log"
                 aria-live="polite"
                 aria-label="Conversation with Manoj's AI agent"
-                className="h-[370px] space-y-4 overflow-y-auto overscroll-contain bg-paper/40 px-4 py-5 sm:h-[410px] sm:px-5 lg:h-[430px]"
+                className="h-[420px] space-y-4 overflow-y-auto overscroll-contain bg-paper/40 px-4 py-5 sm:h-[470px] sm:px-5 lg:h-[520px]"
               >
                 {messages.map((message) => (
-                  <MessageBubble key={message.id} message={message} />
+                  <MessageBubble
+                    key={message.id}
+                    message={message}
+                    copied={copiedId === message.id}
+                    onCopy={handleCopy}
+                  />
                 ))}
 
                 {pending && <TypingIndicator />}
 
                 {showSuggestions && (
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {QUICK_PROMPTS.map((prompt) => (
-                      <button
-                        key={prompt}
-                        type="button"
-                        onClick={() => submitQuestion(prompt)}
-                        className="rounded-full border border-line bg-white px-3.5 py-2 text-left text-[12.5px] font-medium text-ink transition duration-300 hover:border-ink/25 hover:bg-paper-2 active:scale-[0.98]"
-                      >
-                        {prompt}
-                      </button>
-                    ))}
+                  <div className="animate-message-in pt-1">
+                    <p className="mb-2 pl-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-faint">
+                      Try one of these
+                    </p>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {AGENT_SUGGESTIONS.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => submitQuestion(prompt)}
+                          className="group flex min-h-[42px] items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-left text-[12.5px] font-medium leading-snug text-ink transition duration-300 hover:border-ink/25 hover:bg-paper-2 active:scale-[0.98]"
+                        >
+                          <span>{prompt}</span>
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5 shrink-0 text-faint transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-deep"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {showFollowUps && (
+                  <div className="animate-message-in pt-1">
+                    <p className="mb-2 pl-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-faint">
+                      Keep exploring
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {latest.followUps.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => submitQuestion(prompt)}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-left text-[12.5px] font-medium leading-snug text-ink transition duration-300 hover:border-ink/25 hover:bg-paper-2 active:scale-[0.98]"
+                        >
+                          {prompt}
+                          <ArrowUpRight className="h-3 w-3 shrink-0 text-accent-deep" aria-hidden="true" />
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
@@ -402,7 +480,7 @@ export default function Agent() {
                     onChange={(event) => setInput(event.target.value)}
                     onKeyDown={handleInputKeyDown}
                     maxLength={500}
-                    placeholder="Ask about projects or fit…"
+                    placeholder="Ask about projects, AI, fit…"
                     className="max-h-28 min-h-[42px] flex-1 resize-none bg-transparent px-3 py-2.5 text-[15px] leading-relaxed text-ink placeholder:text-faint focus:outline-none"
                   />
                   <button
@@ -422,6 +500,25 @@ export default function Agent() {
             </div>
           </Reveal>
         </div>
+
+        {/* How the agent works */}
+        <Reveal delay={160} className="mt-6">
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[28px] border border-line bg-line sm:grid-cols-3">
+            {STEPS.map((step, index) => (
+              <div key={step.kicker} className="bg-white p-5 sm:p-6">
+                <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
+                  <span className="text-accent-deep">0{index + 1}</span>
+                  <span className="h-px w-5 bg-current opacity-40" aria-hidden="true" />
+                  {step.kicker}
+                </p>
+                <p className="mt-3 text-[14px] font-bold tracking-[-0.01em] text-ink">
+                  {step.title}
+                </p>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

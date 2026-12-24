@@ -171,6 +171,41 @@ describe("Server helpers and API handlers", () => {
     expect(res.body.provider).toBe("knowledge");
     expect(res.body.reply).toContain("1666");
     expect(res.body.reply).toContain("30+ rated contests");
+    expect(res.body.followUps.length).toBeGreaterThan(0);
+    expect(res.body.sources).toEqual(
+      expect.arrayContaining([expect.objectContaining({ href: "https://leetcode.com/u/Manojkunwar/" })])
+    );
+  });
+
+  it("returns follow-ups and sources for hosted LLM replies too", async () => {
+    vi.stubEnv("GROQ_API_KEY", "gsk_test");
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      text: async () =>
+        JSON.stringify({ choices: [{ message: { content: "CareOS is his telemedicine platform." } }] }),
+    });
+    try {
+      const res = mockRes();
+      await agentHandler(
+        {
+          method: "POST",
+          headers: {},
+          socket: { remoteAddress: "203.0.113.12" },
+          body: { messages: [{ role: "user", content: "Tell me about CareOS" }] },
+        },
+        res
+      );
+
+      expect(res.statusCode).toBe(200);
+      expect(res.body.provider).toBe("groq");
+      expect(res.body.reply).toContain("CareOS");
+      expect(res.body.followUps).toContain("How was CareOS built?");
+      expect(res.body.sources.map((source) => source.href)).toContain("https://doctor-and-patient.vercel.app/");
+    } finally {
+      fetchSpy.mockRestore();
+      vi.unstubAllEnvs();
+    }
   });
 
   it("validates agent requests and rejects bad methods", async () => {

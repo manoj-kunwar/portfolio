@@ -232,6 +232,39 @@ test.describe("Portfolio", () => {
     await expect(assistant.getByText(/Peak LeetCode rating: 1666/i)).toHaveCount(0);
   });
 
+  test("AI agent offers a topic launchpad, sources and follow-up questions", async ({ page }) => {
+    await page.goto("/");
+    const assistant = page.locator("#assistant");
+    await assistant.scrollIntoViewIfNeeded();
+
+    // Topic launchpad sends a grounded question about AI/LLM work.
+    await assistant.getByRole("button", { name: "AI & LLM" }).click();
+    await expect(assistant.getByText(/AI Engineering — LLM features grounded in retrieval/i)).toBeVisible();
+    await expect(assistant.getByText(/CineMatch AI/).first()).toBeVisible();
+
+    // Source chips point at verified pages.
+    const repoSource = assistant.getByRole("link", { name: /CineMatch AI repo/i });
+    await expect(repoSource).toHaveAttribute("href", "https://github.com/manoj-kunwar/Langchain");
+    await expect(assistant.getByRole("link", { name: /Technical toolkit/i })).toHaveAttribute("href", "#stack");
+
+    // Follow-up chips continue the conversation.
+    await assistant.getByRole("button", { name: "Tell me about CineMatch AI" }).click();
+    await expect(assistant.getByText(/Mood-based movie recommender with LangChain & Gemini/i).last()).toBeVisible();
+    await expect(assistant.getByText(/not one of the four deployed case studies/i)).toBeVisible();
+
+    // Reset returns to the starters; project answers carry live-app sources and follow-ups.
+    await assistant.getByRole("button", { name: /reset/i }).click();
+    await expect(assistant.getByRole("button", { name: "What has Manoj shipped?" })).toBeVisible();
+    await assistant.getByRole("button", { name: "Tell me about CareOS" }).click();
+    await expect(assistant.getByRole("link", { name: /Live app/i })).toHaveAttribute(
+      "href",
+      "https://doctor-and-patient.vercel.app/"
+    );
+    await assistant.getByRole("button", { name: "How was CareOS built?" }).click();
+    await expect(assistant.getByText(/How CareOS is built/i)).toBeVisible();
+    await expect(assistant.getByText(/aggregation/i).first()).toBeVisible();
+  });
+
   test("contact form validates, sends through /api/contact, shows success and resets", async ({
     page,
   }) => {

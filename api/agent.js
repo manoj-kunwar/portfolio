@@ -1,4 +1,4 @@
-import { answerQuestion } from "../src/lib/agentEngine.js";
+import { getAgentMeta } from "../src/lib/agentEngine.js";
 import { getProviderConfig, generateLLMReply } from "../server/llm.js";
 import {
   HttpError,
@@ -73,11 +73,14 @@ export default async function handler(req, res) {
     const question = messages[messages.length - 1].content;
     const history = messages.slice(0, -1);
     const provider = getProviderConfig(process.env);
+    const meta = getAgentMeta(question, history);
+    const extras = { followUps: meta.followUps, sources: meta.sources };
 
     if (!provider) {
       return sendJson(res, 200, {
-        reply: answerQuestion(question, history),
+        reply: meta.reply,
         provider: "knowledge",
+        ...extras,
       });
     }
 
@@ -88,13 +91,14 @@ export default async function handler(req, res) {
         question,
         env: process.env,
       });
-      return sendJson(res, 200, { reply, provider: provider.name, model: provider.model });
+      return sendJson(res, 200, { reply, provider: provider.name, model: provider.model, ...extras });
     } catch (error) {
       console.error("[api/agent] LLM fallback:", error?.message || error);
       return sendJson(res, 200, {
-        reply: answerQuestion(question, history),
+        reply: meta.reply,
         provider: "knowledge",
         fallback: true,
+        ...extras,
       });
     }
   } catch (error) {
