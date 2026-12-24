@@ -82,9 +82,9 @@ export default function Hero() {
                 </a>
                 <a
                   href="#assistant"
-                  className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-accent/35 bg-accent-soft px-5 text-[15px] font-semibold text-accent-deep transition duration-300 ease-smooth hover:-translate-y-0.5 hover:border-accent/60 hover:bg-[#FFDCCB] active:scale-[0.97] sm:px-6"
+                  className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-accent/35 bg-accent-soft px-5 text-[15px] font-semibold text-ink transition duration-300 ease-smooth hover:-translate-y-0.5 hover:border-accent/60 hover:bg-[#FFDCCB] active:scale-[0.97] sm:px-6"
                 >
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  <Sparkles className="h-4 w-4 text-accent-deep" aria-hidden="true" />
                   Ask my AI
                 </a>
               </div>
