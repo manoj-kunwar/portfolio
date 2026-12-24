@@ -55,13 +55,6 @@ function findLastProject(history = []) {
   return null;
 }
 
-function findLastUserText(history = []) {
-  for (let i = history.length - 1; i >= 0; i -= 1) {
-    if (history[i]?.role === "user") return String(history[i].content || "");
-  }
-  return "";
-}
-
 function projectSummary(project) {
   return [
     `${project.title} — ${project.subtitle} (${project.domain}, ${project.year}).`,
@@ -403,7 +396,6 @@ export function answerQuestion(question, history = []) {
   }
 
   const lastProject = findLastProject(history);
-  const lastUser = findLastUserText(history).toLowerCase();
   const isFollowUp =
     includesAny(lower, ["more", "detail", "details", "how", "built", "architecture", "under the hood", "explain", "why", "what about it", "that project", "this project"]) ||
     /^(and|what else|tell me more|go on)\b/i.test(lower);

@@ -539,7 +539,8 @@ export default function Contact() {
                         Send on WhatsApp
                       </a>
                       <p className="text-center text-[11.5px] leading-relaxed text-faint">
-                        Email goes straight to Manoj&apos;s inbox via a form relay. WhatsApp
+                        Email goes straight to Manoj&apos;s inbox. If delivery isn&apos;t
+                        available, you&apos;ll get WhatsApp and email-app fallbacks. WhatsApp
                         opens your chat with the message pre-filled, ready to send. Nothing
                         is stored on this site.
                       </p>

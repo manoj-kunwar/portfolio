@@ -11,28 +11,23 @@ export class EmailError extends Error {
   }
 }
 
+const NOT_CONFIGURED_MESSAGE =
+  "Direct email delivery isn't set up yet, so your message wasn't sent. Please send it on WhatsApp or open it in your email app instead.";
+
 export function resolveProvider(env = process.env) {
   const wanted = String(env.CONTACT_PROVIDER || "").trim().toLowerCase();
   const available = {
     resend: Boolean(env.RESEND_API_KEY),
     web3forms: Boolean(env.WEB3FORMS_ACCESS_KEY),
     formspree: Boolean(env.FORMSPREE_FORM_ID),
-    formsubmit: true,
   };
 
   if (wanted) {
-    if (!(wanted in available)) {
-      throw new EmailError(`Unknown CONTACT_PROVIDER "${wanted}".`, {
-        status: 500,
+    if (!(wanted in available) || !available[wanted]) {
+      throw new EmailError(`CONTACT_PROVIDER "${wanted}" is missing or has no credentials.`, {
+        status: 503,
         code: "EMAIL_NOT_CONFIGURED",
-        publicMessage: "Email delivery is not configured yet.",
-      });
-    }
-    if (!available[wanted]) {
-      throw new EmailError(`CONTACT_PROVIDER is "${wanted}" but its credentials are missing.`, {
-        status: 500,
-        code: "EMAIL_NOT_CONFIGURED",
-        publicMessage: "Email delivery is not configured yet.",
+        publicMessage: NOT_CONFIGURED_MESSAGE,
       });
     }
     return wanted;
@@ -41,7 +36,7 @@ export function resolveProvider(env = process.env) {
   if (available.resend) return "resend";
   if (available.web3forms) return "web3forms";
   if (available.formspree) return "formspree";
-  return "formsubmit";
+  return null;
 }
 
 function buildEmailHtml(form, subject) {
@@ -89,48 +84,6 @@ async function sendViaResend(form, env, fetchImpl) {
     throw new EmailError(`Resend rejected the message (${response.status}): ${data.message || "unknown error"}`);
   }
   return { provider: "resend", id: data.id };
-}
-
-async function sendViaFormSubmit(form, env, fetchImpl) {
-  const to = env.CONTACT_TO_EMAIL || "manojkunwar626@gmail.com";
-  const subject = `Portfolio inquiry from ${singleLine(form.name)}: ${singleLine(form.subject)}`;
-  const response = await fetchImpl(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      name: singleLine(form.name),
-      email: form.email.trim(),
-      subject: singleLine(form.subject),
-      message: form.message.trim(),
-      _subject: subject,
-      _replyto: form.email.trim(),
-      _template: "table",
-      _captcha: "false",
-      _honey: "",
-    }),
-    signal: AbortSignal.timeout(15000),
-  });
-  const data = await parseJsonResponse(response);
-  const message = String(data.message || data.raw || "").trim();
-  const success = data.success === true || data.success === "true" || data.success === "True";
-
-  if (success) return { provider: "formsubmit" };
-
-  if (/activat/i.test(message)) {
-    throw new EmailError("FormSubmit form is awaiting owner activation.", {
-      status: 503,
-      code: "EMAIL_ACTIVATION_PENDING",
-      publicMessage:
-        "Email delivery is waiting for a one-time activation link. Please use WhatsApp or email Manoj directly — or ask Manoj to click the FormSubmit activation email.",
-    });
-  }
-
-  throw new EmailError(
-    `FormSubmit rejected the message (${response.status}): ${message || "unknown error"}`
-  );
 }
 
 async function sendViaWeb3Forms(form, env, fetchImpl) {
@@ -197,6 +150,14 @@ export async function sendContactEmail(form, { env = process.env, fetchImpl = fe
   }
 
   const provider = resolveProvider(env);
+  if (!provider) {
+    throw new EmailError("No email provider is configured.", {
+      status: 503,
+      code: "EMAIL_NOT_CONFIGURED",
+      publicMessage: NOT_CONFIGURED_MESSAGE,
+    });
+  }
+
   switch (provider) {
     case "resend":
       return sendViaResend(form, env, fetchImpl);
@@ -205,6 +166,10 @@ export async function sendContactEmail(form, { env = process.env, fetchImpl = fe
     case "formspree":
       return sendViaFormspree(form, env, fetchImpl);
     default:
-      return sendViaFormSubmit(form, env, fetchImpl);
+      throw new EmailError(`Unsupported provider "${provider}".`, {
+        status: 503,
+        code: "EMAIL_NOT_CONFIGURED",
+        publicMessage: NOT_CONFIGURED_MESSAGE,
+      });
   }
 }

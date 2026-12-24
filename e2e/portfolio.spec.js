@@ -299,9 +299,9 @@ test.describe("Portfolio", () => {
         contentType: "application/json",
         body: JSON.stringify({
           ok: false,
-          code: "EMAIL_ACTIVATION_PENDING",
+          code: "EMAIL_NOT_CONFIGURED",
           error:
-            "Email delivery is waiting for a one-time activation link. Please use WhatsApp or email Manoj directly.",
+            "Direct email delivery isn't set up yet, so your message wasn't sent. Please send it on WhatsApp or open it in your email app instead.",
         }),
       });
     });
@@ -319,7 +319,7 @@ test.describe("Portfolio", () => {
     await contact.getByRole("button", { name: /send email/i }).click();
 
     await expect(contact.getByText(/message not sent yet/i)).toBeVisible();
-    await expect(contact.getByText(/waiting for a one-time activation link/i)).toBeVisible();
+    await expect(contact.getByText(/isn't set up yet, so your message wasn't sent/i)).toBeVisible();
     await expect(contact.getByRole("heading", { name: "Message sent." })).toHaveCount(0);
 
     const tryWhatsApp = contact.getByRole("link", { name: /try whatsapp/i });

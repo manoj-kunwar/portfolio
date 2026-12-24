@@ -1,6 +1,6 @@
 # Manoj Kunwar — Personal Developer Portfolio
 
-A premium, mobile-first developer portfolio for **Manoj Kunwar**, a full-stack engineer building production web products with React, Node.js and MongoDB. The site presents real, resume-verified work — CareOS, Wanderlust, Rozgar Nepal and the High School Youth Club platform — with interactive case studies, a technical toolkit, competitive-programming records, certifications, a **grounded AI agent**, and a contact form that sends **real email or WhatsApp messages**.
+A premium, mobile-first developer portfolio for **Manoj Kunwar**, a full-stack engineer building production web products with React, Node.js and MongoDB. The site presents real, resume-verified work — CareOS, Wanderlust, Rozgar Nepal and the High School Youth Club platform — with interactive case studies, a technical toolkit, competitive-programming records, certifications, a **grounded AI agent**, and a contact form that **delivers email through a configured provider and sends WhatsApp messages in one tap**.
 
 **Live site:** [portfolio-three-ashen-84.vercel.app](https://portfolio-three-ashen-84.vercel.app/)
 
@@ -16,7 +16,7 @@ Visitors can explore:
 - An interactive technical toolkit grouped into Frontend, Backend, Data, Cloud & DevOps and Core CS.
 - Eight competitive-programming profile links and contest results.
 - A **grounded AI agent** that answers questions about Manoj's projects, stack, DSA record, fit and availability using only verified portfolio data.
-- A **contact form that really sends**: `POST /api/contact` delivers email through the configured provider, with an honest error state and WhatsApp/email fallbacks if delivery is unavailable. **Send on WhatsApp** opens a click-to-chat with the composed message pre-filled.
+- A **contact form built to send for real**: `POST /api/contact` delivers email through Resend, Web3Forms or Formspree when a provider key is configured, and returns an honest error (never a fake success) with WhatsApp, `mailto:` and copy-message fallbacks when email delivery is unavailable. **Send on WhatsApp** opens a click-to-chat with the composed message pre-filled.
 - A prominent **résumé download** in the header, hero, AI section and footer, plus labelled GitHub, LinkedIn, LeetCode, CodeChef and WhatsApp links.
 
 All personal details, project metrics and links come from Manoj's resume, existing portfolio content and public repositories. No companies, experience, statistics or testimonials were invented.
@@ -65,7 +65,8 @@ All screenshots are captured from the production build on this project.
   - Optional upgrade: add a `GROQ_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` or `OPENROUTER_API_KEY` in Vercel and `/api/agent` calls that model with a strict fact-sheet system prompt. If the provider errors or times out, the endpoint falls back to the knowledge engine automatically. The browser also falls back to the local engine if `/api/agent` is unreachable.
   - The agent speaks about Manoj in the third person, never pretends to be him, never invents experience or features, and refuses private/sensitive details.
 - **Contact that sends** — name, email, subject and message validation with inline errors and a hidden honeypot field.
-  - **Send email** posts to `/api/contact`, which validates again server-side, applies a best-effort per-IP rate limit and relays the message through Resend, Web3Forms, Formspree or FormSubmit AJAX (see [Environment Variables](#environment-variables)). Success shows a clear "Message sent." state; failures show an honest error with WhatsApp, `mailto:` and copy-message fallbacks — the UI never fakes a sent state.
+  - **Send email** posts to `/api/contact`, which validates again server-side, applies a best-effort per-IP rate limit and relays the message through Resend, Web3Forms or Formspree (see [Environment Variables](#environment-variables)). Success shows a clear "Message sent." state; failures and missing configuration show an honest "Message not sent yet" alert with WhatsApp, `mailto:` and copy-message fallbacks — the UI never fakes a sent state.
+  - **Email delivery requires a provider key.** No email credentials are committed to this repository. With no key configured, the endpoint returns `503 EMAIL_NOT_CONFIGURED` immediately; add a `RESEND_API_KEY` (or Web3Forms/Formspree credentials) in Vercel to switch the same button live with no code changes.
   - **Send on WhatsApp** builds a `https://wa.me/916355499709?text=…` click-to-chat link with the composed draft. Validation must pass first, then WhatsApp opens with the message ready for the visitor to press send.
   - Direct copy-email and `mailto:` actions remain available.
 - **Résumé download** — header, hero, AI section and footer links use `download="Manoj-Kunwar-Resume.pdf"` pointing at `public/resume.pdf`.
@@ -90,13 +91,13 @@ All screenshots are captured from the production build on this project.
 | State & logic | React hooks, IntersectionObserver, `requestAnimationFrame` |
 | Serverless API | Vercel Node functions (`/api/agent`, `/api/contact`) with shared helpers in `server/`; the same handlers are mounted by a Vite dev/preview middleware so local tests exercise real endpoints |
 | AI (optional) | Groq, OpenAI, Gemini or OpenRouter chat-completions API; built-in grounded knowledge engine when no key is set |
-| Email (optional) | Resend, Web3Forms, Formspree, or zero-config FormSubmit AJAX |
+| Email (optional) | Resend, Web3Forms or Formspree (configured via environment variables) |
 | Messaging | WhatsApp click-to-chat (`wa.me`) |
 | Testing | Vitest, React Testing Library, user-event, jsdom, Playwright |
 | Linting | oxlint |
 | CI/CD | GitHub Actions, Vercel |
 
-No database or secrets are required: the AI agent and contact form work without any environment variables (with the email activation caveat described below).
+No database and no secrets are required to build or run the site: the AI agent works with zero configuration, WhatsApp click-to-chat works with zero configuration, and the contact form needs only an email provider key (such as a free Resend API key) before the **Send email** button can deliver.
 
 ---
 
@@ -123,7 +124,7 @@ portfolio/
 │   └── site.webmanifest           # PWA manifest
 ├── server/
 │   ├── agentPrompt.js             # Verified fact sheet + strict grounding system prompt
-│   ├── email.js                   # Email provider selection, sending and error codes
+│   ├── email.js                   # Resend / Web3Forms / Formspree sending and error codes
 │   ├── http.js                    # JSON body parsing, rate limiting, escaping helpers
 │   └── llm.js                     # OpenAI-compatible provider calls
 ├── src/
@@ -197,7 +198,7 @@ Useful scripts:
 
 ## Environment Variables
 
-**None are required.** The AI agent and contact form have working zero-config defaults. Everything below is optional and only needed for upgrades. Use `.env.local` locally and Vercel → Project → Settings → Environment Variables in production. Never commit real credentials; `.gitignore` excludes `.env` and `.env.*` (except `.env.example`).
+**None are required to build or run the site**, but automatic email delivery needs one of the contact provider keys below. The AI agent and WhatsApp click-to-chat work with zero configuration. Use `.env.local` locally and Vercel → Project → Settings → Environment Variables in production. Never commit real credentials; `.gitignore` excludes `.env` and `.env.*` (except `.env.example`).
 
 ### AI agent (`/api/agent`)
 
@@ -221,9 +222,11 @@ Provider priority without `AGENT_PROVIDER`: Groq → OpenAI → Gemini → OpenR
 | `CONTACT_FROM_EMAIL` | Verified sender for Resend (defaults to `Portfolio <onboarding@resend.dev>`) |
 | `WEB3FORMS_ACCESS_KEY` | Send via [Web3Forms](https://web3forms.com) |
 | `FORMSPREE_FORM_ID` | Send via [Formspree](https://formspree.io) |
-| `CONTACT_PROVIDER` | Optional: force `resend`, `web3forms`, `formspree` or `formsubmit` |
+| `CONTACT_PROVIDER` | Optional: force `resend`, `web3forms` or `formspree` |
 
-Provider priority without `CONTACT_PROVIDER`: Resend → Web3Forms → Formspree → FormSubmit AJAX. **With no variables set, FormSubmit is used and requires a one-time activation click** in the inbox of `manojkunwar626@gmail.com` (FormSubmit emails an "Activate Form" link on first use). Until that link is clicked, `/api/contact` returns HTTP 503 with code `EMAIL_ACTIVATION_PENDING`; the UI shows an honest "Message not sent yet" state with WhatsApp, `mailto:` and copy-message fallbacks. Adding a Resend key and verifying a sender removes this dependency.
+Provider priority without `CONTACT_PROVIDER`: Resend → Web3Forms → Formspree. **With no provider credentials set, `/api/contact` returns HTTP 503 with code `EMAIL_NOT_CONFIGURED`** and the UI shows an honest "Message not sent yet" alert with WhatsApp, `mailto:` and copy-message fallbacks. To turn the **Send email** button live, add a provider key in Vercel — for example a free [Resend](https://resend.com) key (verify a sender domain, or use `onboarding@resend.dev` as `CONTACT_FROM_EMAIL` for testing to your own inbox) and redeploy. No code changes are needed.
+
+> Zero-config relays such as FormSubmit were evaluated and deliberately not used: FormSubmit's Cloudflare challenge blocks requests from Vercel's serverless runtime (HTTP 403) and browser-side requests took 30–70 seconds in testing. Returning an honest configuration error plus working WhatsApp and email-app fallbacks is safer than a relay that silently fails.
 
 The endpoint validates every field again on the server, caps message length (5,000 characters), strips CR/LF from header fields, escapes HTML for the email body, silently accepts honeypot submissions, and applies a best-effort in-memory rate limit (6 messages / 10 minutes per IP; 40 agent questions / 5 minutes per IP). Serverless rate limits are per instance and are a speed bump, not a global quota.
 

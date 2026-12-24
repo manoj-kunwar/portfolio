@@ -61,7 +61,9 @@ export default async function handler(req, res) {
       return sendJson(res, 200, { ok: true, provider: result.provider });
     } catch (error) {
       if (error instanceof EmailError) {
-        if (error.status >= 500) console.error("[api/contact] delivery error:", error.message);
+        if (error.status >= 500 && error.code !== "EMAIL_NOT_CONFIGURED") {
+          console.error("[api/contact] delivery error:", error.message);
+        }
         return sendJson(res, error.status, {
           ok: false,
           code: error.code,

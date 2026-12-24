@@ -259,9 +259,9 @@ describe("Contact form", () => {
       status: 503,
       json: async () => ({
         ok: false,
-        code: "EMAIL_ACTIVATION_PENDING",
+        code: "EMAIL_NOT_CONFIGURED",
         error:
-          "Email delivery is waiting for a one-time activation link. Please use WhatsApp or email Manoj directly.",
+          "Direct email delivery isn't set up yet, so your message wasn't sent. Please send it on WhatsApp or open it in your email app instead.",
       }),
     });
     render(<App />);
@@ -270,7 +270,7 @@ describe("Contact form", () => {
     await user.click(screen.getByRole("button", { name: /send email/i }));
 
     expect(await screen.findByText(/message not sent yet/i)).toBeInTheDocument();
-    expect(screen.getByText(/waiting for a one-time activation link/i)).toBeInTheDocument();
+    expect(screen.getByText(/isn't set up yet, so your message wasn't sent/i)).toBeInTheDocument();
     expect(screen.queryByText("Message sent.")).not.toBeInTheDocument();
 
     const whatsapp = screen.getByRole("link", { name: /try whatsapp/i });

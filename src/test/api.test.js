@@ -38,8 +38,8 @@ function jsonResponse(data, { ok = true, status = 200 } = {}) {
 }
 
 describe("Contact email providers", () => {
-  it("selects providers in priority order and honours CONTACT_PROVIDER", () => {
-    expect(resolveProvider({})).toBe("formsubmit");
+  it("selects configured providers in priority order and honours CONTACT_PROVIDER", () => {
+    expect(resolveProvider({})).toBeNull();
     expect(resolveProvider({ RESEND_API_KEY: "re_test" })).toBe("resend");
     expect(resolveProvider({ WEB3FORMS_ACCESS_KEY: "key" })).toBe("web3forms");
     expect(resolveProvider({ FORMSPREE_FORM_ID: "abc" })).toBe("formspree");
@@ -47,6 +47,17 @@ describe("Contact email providers", () => {
       resolveProvider({ RESEND_API_KEY: "re_test", CONTACT_PROVIDER: "formspree", FORMSPREE_FORM_ID: "abc" })
     ).toBe("formspree");
     expect(() => resolveProvider({ CONTACT_PROVIDER: "web3forms" })).toThrow(EmailError);
+    expect(() => resolveProvider({ CONTACT_PROVIDER: "formsubmit" })).toThrow(EmailError);
+  });
+
+  it("returns an honest EMAIL_NOT_CONFIGURED error when no provider is set — never a fake success", async () => {
+    const fetchImpl = vi.fn();
+    await expect(sendContactEmail(validForm, { env: {}, fetchImpl })).rejects.toMatchObject({
+      status: 503,
+      code: "EMAIL_NOT_CONFIGURED",
+      publicMessage: expect.stringMatching(/wasn't sent/i),
+    });
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it("sends via Resend with reply_to and escapes HTML in the email", async () => {
@@ -68,34 +79,27 @@ describe("Contact email providers", () => {
     expect(payload.subject).not.toMatch(/[\r\n]/);
   });
 
-  it("reports FormSubmit activation as EMAIL_ACTIVATION_PENDING instead of pretending to send", async () => {
-    const fetchImpl = vi.fn().mockResolvedValue(
-      jsonResponse({
-        success: "false",
-        message:
-          "This form needs Activation. We've sent you an email containing an 'Activate Form' link.",
-      })
+  it("surfaces provider failures instead of pretending to send", async () => {
+    const badResend = vi.fn().mockResolvedValue(
+      jsonResponse({ message: "API key is invalid" }, { ok: false, status: 401 })
     );
+    await expect(
+      sendContactEmail(validForm, { env: { RESEND_API_KEY: "re_bad" }, fetchImpl: badResend })
+    ).rejects.toMatchObject({ code: "EMAIL_SEND_FAILED" });
 
-    await expect(sendContactEmail(validForm, { env: {}, fetchImpl })).rejects.toMatchObject({
-      status: 503,
-      code: "EMAIL_ACTIVATION_PENDING",
-    });
-    expect(fetchImpl.mock.calls[0][0]).toBe(
-      "https://formsubmit.co/ajax/manojkunwar626%40gmail.com"
-    );
-  });
+    const okWeb3 = vi.fn().mockResolvedValue(jsonResponse({ success: true }));
+    await expect(
+      sendContactEmail(validForm, { env: { WEB3FORMS_ACCESS_KEY: "key" }, fetchImpl: okWeb3 })
+    ).resolves.toEqual({ provider: "web3forms" });
+    const [web3Url, web3Options] = okWeb3.mock.calls[0];
+    expect(web3Url).toBe("https://api.web3forms.com/submit");
+    expect(JSON.parse(web3Options.body).access_key).toBe("key");
 
-  it("treats FormSubmit success as delivered and rejects other failures", async () => {
-    const okFetch = vi.fn().mockResolvedValue(jsonResponse({ success: "true", message: "ok" }));
-    await expect(sendContactEmail(validForm, { env: {}, fetchImpl: okFetch })).resolves.toEqual({
-      provider: "formsubmit",
-    });
-
-    const badFetch = vi.fn().mockResolvedValue(jsonResponse({ success: "false", message: "nope" }));
-    await expect(sendContactEmail(validForm, { env: {}, fetchImpl: badFetch })).rejects.toMatchObject({
-      code: "EMAIL_SEND_FAILED",
-    });
+    const okFormspree = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+    await expect(
+      sendContactEmail(validForm, { env: { FORMSPREE_FORM_ID: "abc" }, fetchImpl: okFormspree })
+    ).resolves.toEqual({ provider: "formspree" });
+    expect(okFormspree.mock.calls[0][0]).toBe("https://formspree.io/f/abc");
   });
 
   it("rejects oversized messages before contacting any provider", async () => {
@@ -235,5 +239,21 @@ describe("Server helpers and API handlers", () => {
     );
     expect(botRes.statusCode).toBe(200);
     expect(botRes.body).toEqual({ ok: true, provider: "ignored" });
+  });
+
+  it("returns 503 EMAIL_NOT_CONFIGURED for a valid contact submission when no provider key is set", async () => {
+    const res = mockRes();
+    await contactHandler(
+      {
+        method: "POST",
+        headers: {},
+        socket: { remoteAddress: "203.0.113.14" },
+        body: validForm,
+      },
+      res
+    );
+    expect(res.statusCode).toBe(503);
+    expect(res.body.code).toBe("EMAIL_NOT_CONFIGURED");
+    expect(res.body.error).toMatch(/wasn't sent/i);
   });
 });
