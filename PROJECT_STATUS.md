@@ -15,8 +15,9 @@ _Last updated: 2026-12-24_
 | Unit tests | `npm run test` | Pass — 13/13 tests |
 | Production build | `npm run build` | Pass |
 | E2E tests | `npm run test:e2e` | Pass — 18/18 (desktop 1440, tablet 768, mobile Pixel 7, breakpoints 320–1920) |
-| Lighthouse (mobile) | Performance / Accessibility / Best Practices / SEO | 96 / 100 / 100 / 100 |
-| Lighthouse (desktop) | Performance / Accessibility / Best Practices / SEO | 100 / 100 / 100 / 100 |
+| Lighthouse (mobile, live production) | Performance / Accessibility / Best Practices / SEO | 99 / 100 / 100 / 100 |
+| Lighthouse (desktop, live production) | Performance / Accessibility / Best Practices / SEO | 100 / 100 / 100 / 100 |
+| Live browser QA | Chromium at 1440 / 768 / 390, breakpoints 320–1920 | Pass — no console errors, failed requests, broken images or overflow |
 
 ## Content and assets
 
