@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -47,6 +48,17 @@ function localApiPlugin() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), localApiPlugin()],
+  resolve: {
+    alias: [
+      {
+        // Resolve icons through a narrow local re-export instead of lucide-react's
+        // ~1,700-module barrel entry (cold builds and tests stay fast). The regex
+        // only matches the bare package name, not deep icon-file imports.
+        find: /^lucide-react$/,
+        replacement: fileURLToPath(new URL("./src/lib/icons.js", import.meta.url)),
+      },
+    ],
+  },
   server: {
     watch: {
       // Playwright writes these during test runs; ignoring them avoids page reloads mid-test.

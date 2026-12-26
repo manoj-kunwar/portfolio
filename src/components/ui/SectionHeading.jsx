@@ -17,14 +17,14 @@ export default function SectionHeading({
         action ? "lg:flex-row lg:items-end lg:justify-between" : ""
       } ${className}`.trim()}
     >
-      <div className="max-w-2xl">
+      <div className="max-w-3xl">
         <p className={`eyebrow ${dark ? "!text-paper/55" : ""}`}>
           <span className={dark ? "text-accent" : "text-accent-deep"}>{index}</span>
           <span className="h-px w-6 bg-current opacity-40" aria-hidden="true" />
           {label}
         </p>
         <h2
-          className={`mt-4 text-[2.15rem] font-bold leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[3.4rem] ${
+          className={`mt-4 text-[2.35rem] font-bold leading-[0.98] tracking-[-0.045em] sm:text-5xl lg:text-[3.75rem] ${
             dark ? "text-paper" : "text-ink"
           }`}
         >
@@ -32,7 +32,7 @@ export default function SectionHeading({
         </h2>
         {description && (
           <p
-            className={`mt-4 max-w-xl text-[15.5px] leading-relaxed sm:text-base ${
+            className={`mt-5 max-w-[600px] text-[15.5px] leading-relaxed sm:text-base ${
               dark ? "text-paper/60" : "text-muted"
             }`}
           >
@@ -40,7 +40,7 @@ export default function SectionHeading({
           </p>
         )}
       </div>
-      {action}
+      {action && <div className="shrink-0">{action}</div>}
     </div>
   );
 }

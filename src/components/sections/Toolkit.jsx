@@ -91,16 +91,16 @@ export default function Toolkit() {
                       tabIndex={isActive ? 0 : -1}
                       onClick={() => setActiveId(group.id)}
                       onKeyDown={(event) => onTabKeyDown(event, index)}
-                      className={`inline-flex shrink-0 items-center justify-between gap-4 rounded-full px-4 py-2.5 text-left text-sm font-semibold transition-colors duration-300 lg:w-full lg:rounded-2xl lg:px-4 lg:py-3 ${
+                      className={`inline-flex shrink-0 items-center justify-between gap-4 rounded-full px-4 py-2.5 text-left text-sm font-semibold transition duration-300 ease-smooth lg:w-full lg:rounded-2xl lg:px-4 lg:py-3 ${
                         isActive
-                          ? "bg-paper text-ink"
-                          : "border border-white/10 text-paper/65 hover:bg-white/[0.06] hover:text-paper lg:border-transparent"
+                          ? "bg-accent text-ink shadow-[0_10px_30px_-12px_rgba(201,242,77,0.6)]"
+                          : "border border-white/10 text-paper/65 hover:border-white/20 hover:bg-white/[0.06] hover:text-paper lg:border-transparent lg:hover:border-white/10"
                       }`}
                     >
                       <span className="whitespace-nowrap lg:whitespace-normal">{group.label}</span>
                       <span
-                        className={`font-mono text-[10.5px] font-medium ${
-                          isActive ? "text-muted" : "text-paper/55"
+                        className={`font-mono text-[10.5px] font-semibold ${
+                          isActive ? "text-ink/60" : "text-paper/45"
                         }`}
                       >
                         {String(group.skills.length).padStart(2, "0")}
@@ -134,7 +134,7 @@ export default function Toolkit() {
                 {active.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 text-left text-[14.5px] font-semibold tracking-[-0.01em] text-paper transition duration-300 hover:border-white/25 hover:bg-white/[0.1] sm:px-5 sm:text-[15.5px]"
+                    className="inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 text-left text-[14.5px] font-semibold tracking-[-0.01em] text-paper transition duration-300 ease-smooth hover:-translate-y-0.5 hover:border-accent/45 hover:bg-white/[0.09] sm:px-5 sm:text-[15.5px]"
                   >
                     <span
                       className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"

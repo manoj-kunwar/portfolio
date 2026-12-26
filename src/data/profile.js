@@ -17,13 +17,13 @@ export const profile = {
     headline: ["Full-stack engineer", "shipping products that"],
     accent: "actually work.",
     intro:
-      "I'm Manoj Kunwar, a full-stack engineer from Nepal finishing my B.Tech in Computer Science at Parul University. I turn complex ideas into fast, reliable web products with React, Node.js and MongoDB.",
+      "I'm Manoj Kunwar, a full-stack engineer from Nepal finishing my B.Tech in Computer Science at Parul University. I design and ship complete web products — most recently CareOS and Wanderlust, both live today — with React, Node.js and MongoDB.",
     stackLine: ["React", "Node.js", "MongoDB", "AWS"],
   },
   about: {
     lead: "I like owning the whole pipeline — from database schema and API design to the interface and the production deploy.",
     body: [
-      "Most of what I know comes from shipping real products rather than following tutorials: a telemedicine platform with live video, a rental marketplace built for real traffic, a job portal for Nepal, and a community platform that a local youth club uses.",
+      "Most of what I know comes from shipping real products rather than following tutorials: CareOS, a telemedicine platform with live video, and Wanderlust, a stay-booking marketplace with an AI trip planner. Both are live, open source and were rebuilt end to end in 2026.",
       "I care about the details users notice — sub-300ms responses, layouts that hold up on low-cost phones, and interfaces that explain themselves. When I'm not building, I'm usually solving a DSA problem or reading about distributed systems.",
     ],
     values: [
@@ -74,14 +74,14 @@ export const dockSectionMap = {
 export const stats = [
   {
     id: "apps",
-    value: 4,
+    value: 2,
     pad: 2,
-    label: "Production apps shipped",
-    detail: "Live, open source and built end to end",
+    label: "Live products shipped",
+    detail: "CareOS & Wanderlust · open source, end to end",
   },
   {
     id: "dsa",
-    value: 955,
+    value: 900,
     suffix: "+",
     label: "DSA problems solved",
     detail: "LeetCode, GFG, HackerRank, Codeforces & CodeChef",

@@ -4,6 +4,7 @@ import {
   Award,
   Code2,
   Download,
+  Eye,
   Layers,
   Mail,
   RotateCcw,
@@ -46,7 +47,7 @@ const FEATURES = [
   {
     icon: Sparkles,
     title: "Knows the work",
-    body: "Four shipped projects, AI engineering skills, DSA record, certifications and availability.",
+    body: "Two live products — CareOS and Wanderlust — plus AI engineering skills, DSA record, certifications and availability.",
   },
   {
     icon: ShieldCheck,
@@ -330,13 +331,23 @@ export default function Agent() {
                     download="Manoj-Kunwar-Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center justify-between gap-2 rounded-2xl bg-accent px-3.5 text-[13px] font-bold text-ink transition duration-300 hover:bg-[#FF6E45] active:scale-[0.98]"
+                    className="inline-flex h-11 items-center justify-between gap-2 rounded-2xl bg-accent px-3.5 text-[13px] font-bold text-ink transition duration-300 hover:bg-accent-light active:scale-[0.98]"
                   >
                     <span className="inline-flex items-center gap-2 whitespace-nowrap">
                       <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                       Download résumé
                     </span>
                     <ArrowUpRight className="hidden h-3.5 w-3.5 shrink-0 min-[380px]:block" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={profile.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View résumé (PDF)"
+                    className="inline-flex h-11 items-center gap-2 rounded-2xl border border-line bg-white px-3.5 text-[13px] font-semibold text-ink transition duration-300 hover:border-ink/25 active:scale-[0.98]"
+                  >
+                    <Eye className="h-4 w-4 shrink-0 text-accent-deep" aria-hidden="true" />
+                    View résumé
                   </a>
                   <a
                     href={profile.github}
@@ -358,7 +369,7 @@ export default function Agent() {
                   </a>
                   <a
                     href="#contact"
-                    className="inline-flex h-11 items-center gap-2 rounded-2xl border border-line bg-white px-3.5 text-[13px] font-semibold text-ink transition duration-300 hover:border-ink/25 active:scale-[0.98]"
+                    className="inline-flex h-11 items-center gap-2 rounded-2xl border border-line bg-white px-3.5 text-[13px] font-semibold text-ink transition duration-300 hover:border-ink/25 active:scale-[0.98] min-[380px]:col-span-2"
                   >
                     <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                     Contact Manoj

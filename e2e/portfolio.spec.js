@@ -66,7 +66,7 @@ test.describe("Portfolio", () => {
     const loadedImages = await page.evaluate(() =>
       Array.from(document.images).filter((img) => img.naturalWidth > 0).length
     );
-    // 2 portraits + 4 project covers are all visible on the page.
+    // 2 portraits + 2 project covers (+ 2 hero mini-covers) are all loaded on the page.
     expect(loadedImages).toBeGreaterThanOrEqual(6);
 
     expect(errors).toEqual([]);
@@ -173,12 +173,16 @@ test.describe("Portfolio", () => {
     await expect(dialog).toHaveCount(0);
     expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
 
-    // Secondary project card opens the same sheet.
-    await page.getByRole("button", { name: /read the rozgar nepal case study/i }).click();
+    // The second live product opens the same sheet.
+    await page.getByRole("button", { name: /read the wanderlust case study/i }).click();
     const secondDialog = page.getByRole("dialog");
     await expect(secondDialog).toBeVisible();
-    await expect(secondDialog.getByText("One application per role")).toBeVisible();
-    await expect(secondDialog.getByRole("heading", { name: "Rozgar Nepal", level: 2 })).toBeVisible();
+    await expect(secondDialog.getByText("Overlap-proof bookings")).toBeVisible();
+    await expect(secondDialog.getByRole("heading", { name: "Wanderlust", level: 2 })).toBeVisible();
+    await expect(secondDialog.getByRole("link", { name: /visit live site/i })).toHaveAttribute(
+      "href",
+      "https://wanderlust-pdro.onrender.com/"
+    );
     await secondDialog.getByRole("button", { name: "Close case study" }).click();
     await expect(secondDialog).toHaveCount(0);
   });
@@ -240,17 +244,19 @@ test.describe("Portfolio", () => {
     // Topic launchpad sends a grounded question about AI/LLM work.
     await assistant.getByRole("button", { name: "AI & LLM" }).click();
     await expect(assistant.getByText(/AI Engineering — LLM features grounded in retrieval/i)).toBeVisible();
-    await expect(assistant.getByText(/CineMatch AI/).first()).toBeVisible();
+    await expect(assistant.getByText(/Google Gemini/).first()).toBeVisible();
+    await expect(assistant.getByText(/CineMatch AI/)).toHaveCount(0);
 
     // Source chips point at verified pages.
-    const repoSource = assistant.getByRole("link", { name: /CineMatch AI repo/i });
-    await expect(repoSource).toHaveAttribute("href", "https://github.com/manoj-kunwar/Langchain");
+    const liveSource = assistant.getByRole("link", { name: /Wanderlust live/i });
+    await expect(liveSource).toHaveAttribute("href", "https://wanderlust-pdro.onrender.com/");
     await expect(assistant.getByRole("link", { name: /Technical toolkit/i })).toHaveAttribute("href", "#stack");
 
     // Follow-up chips continue the conversation.
-    await assistant.getByRole("button", { name: "Tell me about CineMatch AI" }).click();
-    await expect(assistant.getByText(/Mood-based movie recommender with LangChain & Gemini/i).last()).toBeVisible();
-    await expect(assistant.getByText(/not one of the four deployed case studies/i)).toBeVisible();
+    await assistant.getByRole("button", { name: "Tell me about Wanderlust" }).click();
+    await expect(assistant.getByText(/Booking & trip-planning marketplace/i).last()).toBeVisible();
+    await expect(assistant.getByText(/wanderlust-pdro\.onrender\.com/).first()).toBeVisible();
+    await expect(assistant.getByText(/StayNest/)).toHaveCount(0);
 
     // Reset returns to the starters; project answers carry live-app sources and follow-ups.
     await assistant.getByRole("button", { name: /reset/i }).click();
@@ -378,6 +384,15 @@ test.describe("Portfolio", () => {
       await expect(resumeLinks.nth(i)).toHaveAttribute("href", "/resume.pdf");
       await expect(resumeLinks.nth(i)).toHaveAttribute("download", "Manoj-Kunwar-Resume.pdf");
     }
+
+    const viewLinks = page.getByRole("link", { name: /view résumé/i });
+    const viewCount = await viewLinks.count();
+    expect(viewCount).toBeGreaterThanOrEqual(3);
+    for (let i = 0; i < viewCount; i += 1) {
+      await expect(viewLinks.nth(i)).toHaveAttribute("href", "/resume.pdf");
+      expect(await viewLinks.nth(i).getAttribute("download")).toBeNull();
+      await expect(viewLinks.nth(i)).toHaveAttribute("target", "_blank");
+    }
     const resume = await request.get("/resume.pdf");
     expect(resume.status()).toBe(200);
     expect(resume.headers()["content-type"]).toContain("pdf");
@@ -386,8 +401,11 @@ test.describe("Portfolio", () => {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
 
-    for (const title of ["CareOS", "Wanderlust", "Rozgar Nepal", "High School Youth Club"]) {
+    for (const title of ["CareOS", "Wanderlust"]) {
       await expect(page.getByRole("heading", { name: title, exact: true }).first()).toBeVisible();
+    }
+    for (const retired of ["Rozgar Nepal", "High School Youth Club"]) {
+      await expect(page.getByText(retired, { exact: true })).toHaveCount(0);
     }
 
     const hrefs = await page
@@ -395,13 +413,15 @@ test.describe("Portfolio", () => {
       .evaluateAll((els) => els.map((el) => el.getAttribute("href")));
     const external = [...new Set(hrefs.filter((href) => href?.startsWith("http")))];
 
-    expect(external.length).toBeGreaterThanOrEqual(15);
+    expect(external.length).toBeGreaterThanOrEqual(10);
     external.forEach((href) => expect(new URL(href).protocol).toBe("https:"));
 
     expect(hrefs).toContain("https://github.com/manoj-kunwar/Wanderlust");
     expect(hrefs).toContain("https://github.com/manoj-kunwar/CareOS");
-    expect(hrefs).toContain("https://github.com/manoj-kunwar/Rozgar");
-    expect(hrefs).toContain("https://github.com/manoj-kunwar/youth_club");
+    expect(hrefs).toContain("https://doctor-and-patient.vercel.app/");
+    expect(hrefs).toContain("https://doctor-and-patient-admin.vercel.app/");
+    expect(hrefs).toContain("https://careos-nmob.onrender.com/api/health");
+    expect(hrefs.some((href) => /Rozgar|youth_club/i.test(href || ""))).toBe(false);
     expect(hrefs).toContain("mailto:manojkunwar626@gmail.com");
     expect(hrefs).toContain("https://wa.me/916355499709");
     expect(hrefs).toContain("https://www.linkedin.com/in/manoj-kunwar56");
@@ -439,18 +459,48 @@ test.describe("Portfolio", () => {
 
       const layout = await page.evaluate(() => {
         const rect = document.querySelector("h1")?.getBoundingClientRect();
+
+        // The header pill hides overflow, so a squeezed CTA would be silently
+        // clipped instead of widening the page. Check every visible control.
+        const pill = document.querySelector("header > div > div");
+        const pillRect = pill?.getBoundingClientRect();
+        const headerKids = pill
+          ? Array.from(pill.children)
+              .filter((el) => {
+                const style = getComputedStyle(el);
+                const box = el.getBoundingClientRect();
+                return style.position !== "absolute" && style.display !== "none" && box.width > 0;
+              })
+              .map((el) => {
+                const box = el.getBoundingClientRect();
+                return {
+                  label: el.getAttribute("aria-label") || el.tagName,
+                  left: box.left,
+                  right: box.right,
+                };
+              })
+          : [];
+
         return {
           overflow:
             document.documentElement.scrollWidth - document.documentElement.clientWidth,
           h1Left: rect?.left ?? 0,
           h1Right: rect?.right ?? 0,
           bodyOverflowX: getComputedStyle(document.body).overflowX,
+          headerClipped: pillRect
+            ? headerKids
+                .filter((k) => k.left < pillRect.left - 0.5 || k.right > pillRect.right + 0.5)
+                .map((k) => k.label)
+            : ["missing header"],
+          headerOverlap: headerKids.some((k, i) => i > 0 && k.left < headerKids[i - 1].right - 0.5),
         };
       });
 
       expect(layout.overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(1);
       expect(layout.h1Left, `h1 left edge at ${width}px`).toBeGreaterThanOrEqual(0);
       expect(layout.h1Right, `h1 right edge at ${width}px`).toBeLessThanOrEqual(width + 1);
+      expect(layout.headerClipped, `clipped header controls at ${width}px`).toEqual([]);
+      expect(layout.headerOverlap, `overlapping header controls at ${width}px`).toBe(false);
 
       if (width < 768) {
         await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();

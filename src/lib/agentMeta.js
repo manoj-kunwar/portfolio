@@ -1,5 +1,5 @@
 import { profile } from "../data/profile.js";
-import { projects, otherRepos } from "../data/projects.js";
+import { projects } from "../data/projects.js";
 
 /**
  * Context-aware follow-up questions and verified sources attached to every
@@ -52,14 +52,13 @@ export const FOLLOW_UPS = {
     "What is his tech stack?",
   ],
   "projects-year": ["What has Manoj shipped?", "Tell me about CareOS", "What is his timeline?"],
-  "other-repos": [
-    "Tell me about CineMatch AI",
+  "other-projects": [
     "What has Manoj shipped?",
+    "Tell me about Wanderlust",
     "How do I contact Manoj?",
   ],
-  "other-repo": ["What other repos does he have?", "What has Manoj shipped?", "How do I contact Manoj?"],
   ai: [
-    "Tell me about CineMatch AI",
+    "Tell me about Wanderlust",
     "Does he have an IoT certification?",
     "Which projects use LangChain?",
   ],
@@ -132,20 +131,20 @@ export const SOURCES = {
   ],
   projects: [site("Selected work", "#work"), site("GitHub profile", profile.github)],
   "projects-year": [site("Journey timeline", "#journey"), site("Selected work", "#work")],
-  "other-repos": [site("GitHub profile", profile.github)],
-  "other-repo": ({ repo }) =>
-    repo ? [site(`${repo.name} repo`, repo.href), site("GitHub profile", profile.github)] : [site("GitHub profile", profile.github)],
+  "other-projects": [site("GitHub profile", profile.github), site("Selected work", "#work")],
   ai: [
     site("Technical toolkit", "#stack"),
-    site("CineMatch AI repo", otherRepos.find((repo) => repo.name === "CineMatch AI")?.href || profile.github),
+    site(
+      "Wanderlust live",
+      projects.find((item) => item.id === "wanderlust")?.liveUrl || "#work"
+    ),
     site("Certifications in About", "#about"),
   ],
   "skill-group": [site("Technical toolkit", "#stack")],
   skills: [site("Technical toolkit", "#stack")],
-  "tech-projects": ({ project, entry } = {}) => {
+  "tech-projects": ({ project } = {}) => {
     const sources = [];
     if (project) sources.push(site(`${project.title} live`, project.liveUrl));
-    if (entry?.repoHref) sources.push(site("Repo", entry.repoHref));
     sources.push(site("Technical toolkit", "#stack"), site("Selected work", "#work"));
     return sources.slice(0, 3);
   },
@@ -164,7 +163,7 @@ export const SOURCES = {
     site("GitHub profile", profile.github),
     site("LinkedIn", profile.linkedin),
   ],
-  resume: [site("Download résumé", profile.resumeUrl)],
+  resume: [site("View résumé", profile.resumeUrl), site("Download résumé", profile.resumeUrl)],
   availability: [site("About Manoj", "#about"), site("Résumé", profile.resumeUrl)],
   location: [site("About Manoj", "#about")],
   fit: [site("Résumé", profile.resumeUrl), site("About Manoj", "#about")],

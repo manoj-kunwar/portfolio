@@ -218,7 +218,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex h-[54px] shrink-0 items-center justify-center gap-2 rounded-2xl bg-accent px-5 text-sm font-bold text-ink transition duration-300 hover:bg-[#FF6E45] active:scale-[0.97]"
+                    className="inline-flex h-[54px] shrink-0 items-center justify-center gap-2 rounded-2xl bg-accent px-5 text-sm font-bold text-ink transition duration-300 hover:bg-accent-light active:scale-[0.97]"
                   >
                     {copied === "email" ? (
                       <Check className="h-4 w-4" aria-hidden="true" />

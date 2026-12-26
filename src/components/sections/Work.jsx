@@ -2,15 +2,11 @@ import { ArrowUpRight } from "lucide-react";
 import SectionHeading from "../ui/SectionHeading.jsx";
 import Reveal from "../ui/Reveal.jsx";
 import FeaturedProject from "../work/FeaturedProject.jsx";
-import ProjectCard from "../work/ProjectCard.jsx";
 import { GithubIcon } from "../ui/BrandIcons.jsx";
-import { otherRepos, projects } from "../../data/projects.js";
+import { projects } from "../../data/projects.js";
 import { profile } from "../../data/profile.js";
 
 export default function Work({ onOpenProject }) {
-  const featured = projects.filter((project) => project.featured);
-  const more = projects.filter((project) => !project.featured);
-
   return (
     <section id="work" className="section-pad relative">
       <div className="container-x">
@@ -20,19 +16,19 @@ export default function Work({ onOpenProject }) {
             label="Selected work"
             title={
               <>
-                Work that ships &amp;{" "}
+                Two live products.{" "}
                 <em className="font-serif font-normal italic tracking-[-0.02em] text-accent-deep">
-                  scales.
+                  Zero demos.
                 </em>
               </>
             }
-            description="Four production products — a telemedicine platform, a rental marketplace, a job portal and a community platform. Each one is live, open source and built end to end."
+            description="CareOS and Wanderlust — both rebuilt end to end in 2026, both open source and both running in production today. Open either case study for the engineering decisions behind them."
             action={
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-light group h-11 w-fit px-5 text-sm"
+                className="btn-light group h-12 w-fit px-5 text-sm"
               >
                 <GithubIcon className="h-4 w-4" />
                 More on GitHub
@@ -46,7 +42,7 @@ export default function Work({ onOpenProject }) {
         </Reveal>
 
         <div className="mt-12 space-y-16 sm:mt-16 lg:space-y-24">
-          {featured.map((project, index) => (
+          {projects.map((project, index) => (
             <FeaturedProject
               key={project.id}
               project={project}
@@ -56,48 +52,34 @@ export default function Work({ onOpenProject }) {
           ))}
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:mt-20 md:grid-cols-2 lg:gap-6">
-          {more.map((project, index) => (
-            <Reveal key={project.id} delay={index * 90} className="h-full">
-              <ProjectCard project={project} onOpen={onOpenProject} />
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="mt-10 sm:mt-12">
-          <div className="rounded-[28px] border border-line bg-white/60 p-5 sm:p-7">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-              <h3 className="text-lg font-bold tracking-[-0.02em] text-ink">
-                More projects on GitHub
-              </h3>
-              <p className="text-sm text-muted">
-                Always building — currently exploring AI-powered applications.
-              </p>
+        <Reveal className="mt-16 sm:mt-20">
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col gap-5 rounded-[30px] border border-line bg-surface px-6 py-7 transition duration-500 ease-smooth hover:-translate-y-1 hover:border-ink/20 hover:shadow-card sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-8"
+          >
+            <div className="flex items-start gap-4">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink text-paper transition-colors duration-500 group-hover:bg-accent group-hover:text-ink">
+                <GithubIcon className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
+                  Always building
+                </p>
+                <p className="mt-1.5 text-[1.3rem] font-bold leading-snug tracking-[-0.03em] text-ink sm:text-[1.55rem]">
+                  More experiments, notes and older builds live on GitHub.
+                </p>
+              </div>
             </div>
-            <ul className="mt-5 grid gap-2.5 sm:grid-cols-3">
-              {otherRepos.map((repo) => (
-                <li key={repo.name}>
-                  <a
-                    href={repo.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex h-full flex-col rounded-2xl border border-line bg-white px-4 py-4 transition duration-300 ease-smooth hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-card"
-                  >
-                    <span className="flex items-center justify-between gap-2 text-[14.5px] font-bold tracking-[-0.01em] text-ink">
-                      {repo.name}
-                      <ArrowUpRight
-                        className="h-4 w-4 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <span className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-                      {repo.description}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <span className="inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-full border border-line bg-white px-5 text-sm font-semibold text-ink transition duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-paper sm:self-auto">
+              @manoj-kunwar
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </span>
+          </a>
         </Reveal>
       </div>
     </section>

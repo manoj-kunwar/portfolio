@@ -10,7 +10,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: 96px;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -22,12 +22,12 @@
   }
 
   ::selection {
-    background: #ff5a2b;
-    color: #12110f;
+    background: #c9f24d;
+    color: #0b0d0c;
   }
 
   :focus-visible {
-    outline: 2px solid #12110f;
+    outline: 2px solid #6f9412;
     outline-offset: 3px;
     border-radius: 8px;
   }
@@ -66,7 +66,7 @@
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10;
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
   }
 
   .section-pad {
@@ -89,8 +89,20 @@
     @apply btn border border-line bg-white text-ink hover:border-ink/25;
   }
 
+  .btn-accent {
+    @apply btn bg-accent text-ink hover:bg-[#D6FA68];
+  }
+
+  .btn-ghost-dark {
+    @apply btn border border-white/15 bg-white/[0.04] text-paper hover:border-white/30 hover:bg-white/[0.09];
+  }
+
   .icon-btn {
     @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink transition duration-300 ease-smooth hover:-translate-y-0.5 hover:border-ink/25 active:scale-95;
+  }
+
+  .icon-btn-dark {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-paper transition duration-300 ease-smooth hover:-translate-y-0.5 hover:border-accent/60 hover:bg-white/[0.08] active:scale-95;
   }
 
   .card {
@@ -102,13 +114,25 @@
   }
 
   .dot-grid {
-    background-image: radial-gradient(rgba(18, 17, 15, 0.16) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(11, 13, 12, 0.16) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .dot-grid-dark {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
     background-size: 18px 18px;
   }
 
   .dark-grid {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
-    background-size: 22px 22px;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 54px 54px;
+  }
+
+  .light-grid {
+    background-image: linear-gradient(rgba(11, 13, 12, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 13, 12, 0.045) 1px, transparent 1px);
+    background-size: 54px 54px;
   }
 }
 
@@ -151,22 +175,22 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #efebe2;
+  background: #ece8dd;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cfc8bb;
+  background: #c7c0b2;
   border-radius: 999px;
-  border: 2px solid #efebe2;
+  border: 2px solid #ece8dd;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b4ac9e;
+  background: #aba393;
 }
 
 /* Rotating circular badge */
 .badge-ring {
-  animation: spin-slow 22s linear infinite;
+  animation: spin-slow 24s linear infinite;
 }
 
 @keyframes spin-slow {

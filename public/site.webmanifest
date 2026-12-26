@@ -1,11 +1,11 @@
 {
   "name": "Manoj Kunwar — Full-Stack Engineer",
   "short_name": "Manoj Kunwar",
-  "description": "Portfolio of Manoj Kunwar, full-stack engineer building fast, useful web products with React, Node.js and MongoDB.",
+  "description": "Portfolio of Manoj Kunwar, full-stack engineer building live web products — CareOS and Wanderlust — with React, Node.js and MongoDB.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4F1EA",
-  "theme_color": "#F4F1EA",
+  "background_color": "#0B0D0C",
+  "theme_color": "#0B0D0C",
   "icons": [
     {
       "src": "/icon-192.png",

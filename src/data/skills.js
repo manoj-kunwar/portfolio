@@ -73,6 +73,8 @@ export const skillGroups = [
       "GitHub",
       "Postman",
       "GitHub Actions",
+      "Kubernetes",
+      "CI/CD",
     ],
   },
   {

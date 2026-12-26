@@ -25,11 +25,15 @@ export default function About() {
           />
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Portrait + education */}
           <div className="lg:col-span-5">
             <Reveal className="relative">
-              <div className="relative overflow-hidden rounded-[32px] border border-line bg-paper-2">
+              <div
+                aria-hidden="true"
+                className="absolute -left-3 -top-3 h-20 w-20 rounded-[26px] border border-accent-deep/25 bg-accent-soft"
+              />
+              <div className="relative overflow-hidden rounded-[32px] border border-line bg-paper-2 shadow-card">
                 <img
                   src="/assets/manoj-about.webp"
                   width="941"
@@ -39,9 +43,9 @@ export default function About() {
                   decoding="async"
                   className="aspect-[5/4.6] w-full object-cover object-[50%_30%] sm:aspect-[5/4.2]"
                 />
-                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl border border-white/40 bg-white/90 px-3.5 py-3 backdrop-blur-md sm:inset-x-4 sm:bottom-4">
+                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl border border-white/60 bg-white/95 px-3.5 py-3 shadow-card backdrop-blur-md sm:inset-x-4 sm:bottom-4">
                   <div className="flex items-center gap-2.5">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent-soft text-accent-deep">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-accent">
                       <MapPin className="h-[18px] w-[18px]" aria-hidden="true" />
                     </span>
                     <div>
@@ -51,7 +55,7 @@ export default function About() {
                       <p className="text-[11.5px] text-muted">Originally from {profile.hometown}</p>
                     </div>
                   </div>
-                  <span className="hidden shrink-0 rounded-full bg-[#E9F9EF] px-3 py-1.5 text-[11px] font-semibold text-[#166534] sm:inline-flex">
+                  <span className="hidden shrink-0 rounded-full bg-accent-soft px-3 py-1.5 text-[11px] font-bold text-accent-deep sm:inline-flex">
                     Open to remote
                   </span>
                 </div>
@@ -59,9 +63,9 @@ export default function About() {
             </Reveal>
 
             <Reveal delay={100}>
-              <div className="card mt-4 p-5 sm:p-6">
+              <div className="card mt-4 p-5 shadow-card sm:p-6">
                 <div className="flex items-start gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-ink text-paper">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-ink text-accent">
                     <GraduationCap className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -94,9 +98,9 @@ export default function About() {
           </div>
 
           {/* Story, values and credentials */}
-          <div className="lg:col-span-7 lg:pl-4">
+          <div className="lg:col-span-7 lg:pl-2">
             <Reveal>
-              <p className="max-w-[34ch] text-[1.7rem] font-semibold leading-[1.22] tracking-[-0.03em] text-ink sm:max-w-[40ch] sm:text-[2.05rem]">
+              <p className="max-w-[34ch] text-[1.75rem] font-semibold leading-[1.2] tracking-[-0.035em] text-ink sm:max-w-[42ch] sm:text-[2.15rem]">
                 {profile.about.lead}
               </p>
             </Reveal>
@@ -118,9 +122,9 @@ export default function About() {
                   return (
                     <div
                       key={value.title}
-                      className="rounded-2xl border border-line bg-white p-4 sm:p-5"
+                      className="group rounded-[22px] border border-line bg-white p-4 transition duration-500 ease-smooth hover:-translate-y-1 hover:border-ink/15 hover:shadow-card sm:p-5"
                     >
-                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent-deep">
+                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent-deep transition-colors duration-500 group-hover:bg-ink group-hover:text-accent">
                         <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                       </span>
                       <h3 className="mt-4 text-[14.5px] font-bold leading-snug tracking-[-0.01em] text-ink">
@@ -134,22 +138,22 @@ export default function About() {
             </Reveal>
 
             <Reveal delay={180}>
-              <div className="mt-9">
-                <p className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
+              <div className="mt-10">
+                <p className="flex items-center gap-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-faint">
                   <Award className="h-4 w-4 text-accent-deep" aria-hidden="true" />
                   Certifications &amp; credentials
                 </p>
-                <ul className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
+                <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                   {certifications.map((cert) => (
                     <li key={cert.id} className="h-full">
                       <a
                         href={cert.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex h-full flex-col rounded-2xl border border-line bg-white p-4 transition duration-300 ease-smooth hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-card"
+                        className="group flex h-full flex-col rounded-[22px] border border-line bg-white p-4 transition duration-300 ease-smooth hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-card sm:p-5"
                       >
                         <span className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-deep">
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-deep">
                             {cert.issuer}
                           </span>
                           <ArrowUpRight

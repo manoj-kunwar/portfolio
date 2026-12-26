@@ -76,7 +76,7 @@ export default function CaseStudySheet({ project, onClose }) {
         aria-label="Close case study"
         tabIndex={-1}
         onClick={() => onCloseRef.current?.()}
-        className="absolute inset-0 h-full w-full cursor-default bg-ink/60 backdrop-blur-sm animate-fade-in"
+        className="absolute inset-0 h-full w-full cursor-default bg-ink/70 backdrop-blur-md animate-fade-in"
       />
 
       <div
@@ -85,41 +85,61 @@ export default function CaseStudySheet({ project, onClose }) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[32px] bg-surface shadow-sheet outline-none animate-sheet-up sm:max-h-[88dvh] sm:max-w-[900px] sm:rounded-[32px]"
+        className="relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[32px] bg-surface shadow-sheet outline-none animate-sheet-up sm:max-h-[88dvh] sm:max-w-[920px] sm:rounded-[34px]"
       >
         <button
           ref={closeRef}
           type="button"
           onClick={() => onCloseRef.current?.()}
           aria-label="Close case study"
-          className="absolute right-5 top-5 z-30 grid h-10 w-10 place-items-center rounded-full border border-white/70 bg-white/95 text-ink shadow-card backdrop-blur transition duration-300 hover:scale-105 active:scale-95 sm:right-7 sm:top-7"
+          className="absolute right-5 top-5 z-30 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-ink/85 text-paper shadow-badge backdrop-blur transition duration-300 hover:scale-105 hover:bg-ink active:scale-95 sm:right-7 sm:top-7"
         >
           <X className="h-[18px] w-[18px]" aria-hidden="true" />
         </button>
 
         <div
-          className="relative shrink-0 px-3 pt-4 sm:px-5 sm:pt-5"
+          className="relative shrink-0 overflow-hidden px-3 pt-4 sm:px-5 sm:pt-5"
           style={{ backgroundColor: project.tint }}
         >
+          <span aria-hidden="true" className="light-grid pointer-events-none absolute inset-0 opacity-60" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-white/50 blur-[60px]"
+          />
           <span
             aria-hidden="true"
             className="absolute left-1/2 top-2 h-1.5 w-10 -translate-x-1/2 rounded-full bg-ink/20 sm:hidden"
           />
-          <div className="overflow-hidden rounded-[22px] border border-black/5 bg-white shadow-[0_18px_40px_-24px_rgba(18,17,15,0.35)]">
+
+          <div className="relative mx-5 mb-3 flex items-center gap-2.5 sm:mx-8 sm:mb-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/85 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-ink backdrop-blur">
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: project.accent }}
+                aria-hidden="true"
+              />
+              {project.domain}
+            </span>
+            <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink/55">
+              {project.year} · {project.status}
+            </span>
+          </div>
+
+          <div className="relative mx-2 overflow-hidden rounded-[22px] border border-black/5 bg-white shadow-[0_22px_48px_-24px_rgba(11,13,12,0.5)] sm:mx-3 sm:rounded-[26px]">
             <img
               src={project.cover}
               srcSet={coverSrcSet(project.cover)}
-              sizes="(min-width: 640px) 860px, 100vw"
+              sizes="(min-width: 640px) 880px, 100vw"
               width={project.coverWidth}
               height={project.coverHeight}
               alt={project.coverAlt}
-              className="h-[164px] w-full object-cover object-top sm:h-[248px]"
+              className="aspect-[3/2] max-h-[300px] w-full object-cover object-top sm:max-h-[360px]"
             />
           </div>
         </div>
 
-        <div className="overflow-y-auto overscroll-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-5 sm:px-9 sm:pb-10 sm:pt-7">
-          <p className="flex flex-wrap items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
+        <div className="overflow-y-auto overscroll-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6 sm:px-10 sm:pb-10 sm:pt-8">
+          <p className="flex flex-wrap items-center gap-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-muted">
             <span className="text-accent-deep">{project.index}</span>
             <span className="h-px w-5 bg-line" aria-hidden="true" />
             {project.domain}
@@ -129,11 +149,11 @@ export default function CaseStudySheet({ project, onClose }) {
 
           <h2
             id={titleId}
-            className="mt-3 text-[2rem] font-bold leading-[1.02] tracking-[-0.035em] text-ink sm:text-[2.6rem]"
+            className="mt-3 text-[2.1rem] font-bold leading-[0.98] tracking-[-0.04em] text-ink sm:text-[2.8rem]"
           >
             {project.title}
           </h2>
-          <p className="mt-1.5 text-[15px] font-medium text-muted">{project.subtitle}</p>
+          <p className="mt-2 text-[15px] font-medium text-muted">{project.subtitle}</p>
           <p className="mt-4 max-w-[68ch] text-[15.5px] leading-relaxed text-muted">
             {project.overview}
           </p>
@@ -143,7 +163,7 @@ export default function CaseStudySheet({ project, onClose }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-dark group h-11 flex-1 px-5 text-sm sm:flex-none"
+              className="btn-dark group h-12 flex-1 px-6 text-sm sm:flex-none"
             >
               Visit live site
               <ArrowUpRight
@@ -155,7 +175,7 @@ export default function CaseStudySheet({ project, onClose }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-light h-11 flex-1 px-5 text-sm sm:flex-none"
+              className="btn-light h-12 flex-1 px-6 text-sm sm:flex-none"
             >
               <GithubIcon className="h-4 w-4" />
               View source
@@ -163,13 +183,33 @@ export default function CaseStudySheet({ project, onClose }) {
             </a>
           </div>
 
-          <dl className="mt-7 grid grid-cols-3 gap-3 rounded-2xl border border-line bg-white px-4 py-4 sm:px-6">
+          {project.liveLinks?.length > 1 && (
+            <div className="mt-4 flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+                Deployables
+              </span>
+              {project.liveLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1.5 text-[11.5px] font-semibold text-ink transition duration-300 hover:border-ink/30 hover:bg-paper"
+                >
+                  {link.label}
+                  <ArrowUpRight className="h-3 w-3 text-faint" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )}
+
+          <dl className="mt-7 grid grid-cols-3 gap-3 rounded-[22px] border border-line bg-white px-4 py-5 sm:px-6">
             {project.proof.map((item) => (
               <div key={item.label} className="flex flex-col">
                 <dt className="order-2 mt-1.5 text-[11px] leading-snug text-muted sm:text-xs">
                   {item.label}
                 </dt>
-                <dd className="order-1 text-lg font-bold leading-none tracking-[-0.02em] text-ink sm:text-2xl">
+                <dd className="order-1 text-[1.3rem] font-bold leading-none tracking-[-0.03em] text-ink sm:text-2xl">
                   {item.value}
                 </dd>
               </div>
@@ -189,7 +229,7 @@ export default function CaseStudySheet({ project, onClose }) {
             <h3 className="font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-faint">
               What I built
             </h3>
-            <ul className="mt-3 space-y-3">
+            <ul className="mt-3.5 space-y-3">
               {project.built.map((line) => (
                 <li key={line} className="flex gap-3 text-[15px] leading-relaxed text-ink/85">
                   <span
@@ -212,9 +252,9 @@ export default function CaseStudySheet({ project, onClose }) {
               {project.highlights.map((item, index) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-line bg-white p-4 sm:p-5"
+                  className="rounded-[20px] border border-line bg-white p-4 transition duration-300 hover:-translate-y-0.5 hover:shadow-card sm:p-5"
                 >
-                  <span className="font-mono text-[11px] font-medium text-accent-deep">
+                  <span className="font-mono text-[11px] font-semibold text-accent-deep">
                     0{index + 1}
                   </span>
                   <h4 className="mt-2 text-[15.5px] font-bold leading-snug tracking-[-0.01em] text-ink">
@@ -232,12 +272,23 @@ export default function CaseStudySheet({ project, onClose }) {
             </h3>
             <ol className="mt-3 grid grid-cols-2 gap-2.5 md:grid-cols-4">
               {project.flow.map((item, index) => (
-                <li key={item.step} className="rounded-2xl bg-ink p-4 text-paper">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                <li
+                  key={item.step}
+                  className="relative overflow-hidden rounded-[20px] bg-ink p-4 text-paper"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-accent/20 blur-2xl"
+                  />
+                  <span className="relative font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
                     0{index + 1}
                   </span>
-                  <p className="mt-2 text-[14.5px] font-bold tracking-[-0.01em]">{item.step}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-paper/60">{item.detail}</p>
+                  <p className="relative mt-2 text-[14.5px] font-bold tracking-[-0.01em]">
+                    {item.step}
+                  </p>
+                  <p className="relative mt-1 text-xs leading-relaxed text-paper/60">
+                    {item.detail}
+                  </p>
                 </li>
               ))}
             </ol>

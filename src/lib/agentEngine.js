@@ -1,5 +1,5 @@
 import { profile, education, certifications } from "../data/profile.js";
-import { projects, otherRepos } from "../data/projects.js";
+import { projects } from "../data/projects.js";
 import { skillGroups } from "../data/skills.js";
 import { codingStats, codingProfiles, timeline, achievementHighlight } from "../data/journey.js";
 import { buildMeta } from "./agentMeta.js";
@@ -12,9 +12,7 @@ import { buildMeta } from "./agentMeta.js";
 
 const PROJECT_ALIASES = {
   careos: ["careos", "telemedicine", "doctor", "patient", "clinic", "healthcare", "health care"],
-  wanderlust: ["wanderlust", "staynest", "rental", "airbnb", "listing"],
-  rozgar: ["rozgar", "job portal", "job board", "hiring platform", "jobs platform"],
-  "youth-club": ["youth club", "youth-club", "high school youth", "community platform"],
+  wanderlust: ["wanderlust", "staynest", "stay nest", "rental", "airbnb", "stay booking", "trip planner"],
 };
 
 const GROUP_ALIASES = {
@@ -22,7 +20,7 @@ const GROUP_ALIASES = {
   ai: ["ai", "artificial intelligence", "llm", "llms", "rag", "retrieval augmented generation", "retrieval", "langchain", "embedding", "embeddings", "vector database", "vector databases", "vector db", "vector store", "generative ai", "genai", "machine learning"],
   backend: ["backend", "back-end", "back end", "node", "node.js", "nodejs", "express", "rest api", "rest apis", "api", "jwt", "passport", "authentication", "bcrypt"],
   data: ["database", "databases", "mongodb", "mongo", "mongoose", "redis", "mysql", "sql", "aggregation", "indexing"],
-  cloud: ["cloud", "aws", "docker", "devops", "vercel", "render", "deployment", "deploy", "git", "github actions", "postman"],
+  cloud: ["cloud", "aws", "docker", "kubernetes", "k8s", "ci/cd", "cicd", "devops", "vercel", "render", "deployment", "deploy", "git", "github actions", "postman"],
   core: ["core cs", "fundamentals", "oop", "dbms", "operating systems", "computer networks", "networks", "java", "c++", "c language", "data structures"],
 };
 
@@ -31,12 +29,6 @@ const CERT_ALIASES = {
   "aws-cloud": ["aws cloud", "amazon web services", "cloud practitioner", "cloud foundations", "aws certification", "aws certificate"],
   "smart-coder": ["smart coder", "smartcoder", "smart interviews", "diamond certificate", "diamond"],
   "nptel-iot": ["nptel", "iot", "internet of things", "iit kharagpur"],
-};
-
-const OTHER_REPO_ALIASES = {
-  "CineMatch AI": ["cinematch", "cine match", "langchain repo", "movie recommender"],
-  QuickDine: ["quickdine", "quick dine", "restaurant booking"],
-  "Mini ERP + CRM": ["mini erp", "erp", "crm"],
 };
 
 const CERT_INTENT_WORDS = [
@@ -68,10 +60,6 @@ function findGroup(text) {
 
 function findCert(text) {
   return certifications.find((cert) => includesAny(text, CERT_ALIASES[cert.id] ?? [])) ?? null;
-}
-
-function findOtherRepo(text) {
-  return otherRepos.find((repo) => includesAny(text, OTHER_REPO_ALIASES[repo.name] ?? [])) ?? null;
 }
 
 function findLastProject(history = []) {
@@ -176,9 +164,9 @@ function bestProjectAnswer() {
   const careos = projects.find((item) => item.id === "careos");
   const wanderlust = projects.find((item) => item.id === "wanderlust");
   return [
-    "Start with CareOS — it shows the widest range: MERN, real-time video with ZegoCloud, JWT role-based access and a MongoDB aggregation pipeline for appointments.",
+    "Start with CareOS — it shows the widest range: three deployed apps, a React 19 “Clinical Calm” design system, ZegoCloud video rooms and role-scoped JWT access.",
     "",
-    "Then look at Wanderlust (live as StayNest) for server-rendered MVC, Passport auth, compound indexes and a Cloudinary image pipeline.",
+    "Then look at Wanderlust for server-rendered MVC, an overlap-checked booking engine, a Gemini-powered trip planner and compound indexes.",
     "",
     `CareOS: ${careos.liveUrl} · Wanderlust: ${wanderlust.liveUrl}`,
   ].join("\n");
@@ -186,13 +174,13 @@ function bestProjectAnswer() {
 
 function projectsAnswer() {
   return [
-    `Manoj has shipped ${projects.length} production projects end to end:`,
+    `Manoj has ${projects.length} live products, both rebuilt and shipped in 2026:`,
     ...projects.map(
       (project) =>
         `• ${project.title} (${project.year}) — ${project.subtitle}. ${project.tech.slice(0, 4).join(", ")}. ${project.liveUrl}`
     ),
     "",
-    "CareOS and Wanderlust are the deepest full-stack builds. Ask me about any one for the engineering story.",
+    "Both are live, open source and built end to end. Ask me about either one for the engineering story.",
   ].join("\n");
 }
 
@@ -200,6 +188,11 @@ function projectsByYearAnswer(year) {
   const event = timeline.find((item) => item.year === year);
   const matches = projects.filter((project) => String(project.year) === year);
   const lines = [`What happened in ${year}:`];
+  if (!event && !matches.length && year !== "2026" && year !== "2027") {
+    lines.push(
+      "• Nothing new is listed for that year in the current portfolio timeline — CareOS and Wanderlust were both rebuilt and relaunched in 2026."
+    );
+  }
   if (event) lines.push(`• ${event.title} — ${event.body}`);
   if (matches.length) {
     lines.push(
@@ -219,36 +212,27 @@ function projectsByYearAnswer(year) {
   return lines.join("\n");
 }
 
-function otherReposAnswer() {
+function otherProjectsAnswer() {
   return [
-    "Other public repositories on GitHub:",
-    ...otherRepos.map((repo) => `• ${repo.name} — ${repo.description}. ${repo.href}`),
+    "This portfolio deliberately showcases only Manoj's two live products: CareOS and Wanderlust.",
+    "Other public repositories live on GitHub, but they aren't presented here as shipped case studies — so I won't invent features for them.",
     "",
-    `See everything at ${profile.github}.`,
-  ].join("\n");
-}
-
-function otherRepoAnswer(repo) {
-  return [
-    `${repo.name} — ${repo.description}.`,
-    `Repository: ${repo.href}`,
-    "",
-    "It's a public GitHub repository, not one of the four deployed case studies on this site — so I only have the description above, and I won't invent features. Ask Manoj for the deep dive.",
+    `Browse everything at ${profile.github}.`,
   ].join("\n");
 }
 
 function aiAnswer() {
-  const cinematch = otherRepos.find((repo) => repo.name === "CineMatch AI");
+  const wanderlust = projects.find((item) => item.id === "wanderlust");
   const ibm = certifications.find((cert) => cert.id === "ibm-ai");
   return [
     "AI Engineering — LLM features grounded in retrieval and real data.",
     "",
     "• Core skills: LLMs, RAG, LangChain, Embeddings, Vector Databases.",
-    `• Public repo: ${cinematch.name} — ${cinematch.description} (${cinematch.href}).`,
+    `• In production: Wanderlust's AI trip planner uses Google Gemini to turn real listings and experiences into day-by-day itineraries, with a deterministic fallback when no API key is configured (${wanderlust.liveUrl}).`,
     `• Certification: ${ibm.title} — ${ibm.issuer}.`,
     "• In practice: this portfolio's AI agent answers from a verified fact sheet, with follow-up questions, cited sources and a deterministic fallback when no hosted LLM is configured.",
     "",
-    'Want proof? Ask about "CineMatch AI" or "Which projects use LangChain?"',
+    'Want proof? Ask about "Wanderlust" or "How was Wanderlust built?"',
   ].join("\n");
 }
 
@@ -256,11 +240,11 @@ function fitAnswer() {
   return [
     "Short answer: yes — Manoj is a strong fit for a full-stack internship or new-grad SDE role.",
     "",
-    "• Ships end to end: four production apps, from MongoDB schema and Express APIs to React interfaces and deploys.",
-    "• Strong fundamentals: 955+ DSA problems solved, peak LeetCode rating 1666 across 30+ rated contests.",
-    "• Real backend depth: JWT/RBAC, aggregation pipelines, Redis caching, Cloudinary and WebSocket video in CareOS.",
+    "• Ships end to end: two live products, CareOS and Wanderlust — both rebuilt and shipped in 2026, from MongoDB schema and Express APIs to React interfaces and deploys.",
+    "• Strong fundamentals: 900+ DSA problems solved, peak LeetCode rating 1666 across 30+ rated contests.",
+    "• Real backend depth: role-scoped JWT/RBAC, atomic slot booking, aggregation pipelines and server-signed ZegoCloud video tokens in CareOS; overlap-checked bookings, compound indexes and a Gemini-backed trip planner in Wanderlust.",
     "",
-    `He is open to SDE and full-stack internships or new-grad roles starting in 2027. Next step: download his resume at ${profile.resumeUrl} or email ${profile.email}.`,
+    `He is open to SDE and full-stack internships or new-grad roles starting in 2027. Next step: view or download his résumé at ${profile.resumeUrl} or email ${profile.email}.`,
   ].join("\n");
 }
 
@@ -269,10 +253,10 @@ function roleFitAnswer(lower) {
     return [
       "Frontend fit: strong — and he owns the backend too.",
       "",
-      "• Interfaces: React.js, Next.js, TypeScript, Tailwind CSS and Bootstrap — used in CareOS (React SPA), High School Youth Club (Next.js + TypeScript) and Rozgar Nepal.",
-      "• Full-stack range: 4 production apps shipped end to end, 955+ DSA problems solved and a peak LeetCode rating of 1666 across 30+ contests.",
+      "• Interfaces: React.js, Next.js, TypeScript, Tailwind CSS and Bootstrap — used in CareOS (React 19 + Vite) and Wanderlust (EJS + Bootstrap + Mapbox GL).",
+      "• Full-stack range: two live products rebuilt and shipped in 2026, 900+ DSA problems solved and a peak LeetCode rating of 1666 across 30+ contests.",
       "",
-      `He is open to SDE and full-stack internships or new-grad roles starting in 2027. Next step: download his resume at ${profile.resumeUrl} or email ${profile.email}.`,
+      `He is open to SDE and full-stack internships or new-grad roles starting in 2027. Next step: view or download his résumé at ${profile.resumeUrl} or email ${profile.email}.`,
     ].join("\n");
   }
   if (includesAny(lower, ["backend", "back-end", "back end", "api developer", "node developer", "server"])) {
@@ -280,10 +264,10 @@ function roleFitAnswer(lower) {
       "Backend fit: strong — APIs, auth and data modelling are his depth.",
       "",
       "• Core stack: Node.js, Express.js, REST APIs, MVC, JWT, Passport.js and bcrypt on MongoDB.",
-      "• In production: JWT/RBAC and an aggregation pipeline in CareOS, Redis caching and a compound index in Rozgar Nepal, compound indexes and Passport sessions in Wanderlust.",
-      "• Proof: 4 production apps shipped end to end and 955+ DSA problems solved.",
+      "• In production: role-scoped JWT/RBAC, atomic slot booking and aggregation pipelines in CareOS; Passport sessions, compound indexes and an overlap-checked booking engine in Wanderlust.",
+      "• Proof: two live products shipped end to end and 900+ DSA problems solved.",
       "",
-      `He is open to SDE and full-stack internships or new-grad roles starting in 2027. Next step: download his resume at ${profile.resumeUrl} or email ${profile.email}.`,
+      `He is open to SDE and full-stack internships or new-grad roles starting in 2027. Next step: view or download his résumé at ${profile.resumeUrl} or email ${profile.email}.`,
     ].join("\n");
   }
   if (includesAny(lower, ["ai engineer", "ml engineer", "machine learning", "llm", "genai", "generative ai", "ai role", "ai developer", "ai internship"])) {
@@ -291,7 +275,7 @@ function roleFitAnswer(lower) {
       "AI engineering fit: growing, with real building blocks.",
       "",
       "• Listed AI skills: LLMs, RAG, LangChain, Embeddings and Vector Databases, plus IBM Artificial Intelligence Fundamentals.",
-      "• Public repo: CineMatch AI — a mood-based movie recommender built with LangChain & Gemini.",
+      "• Shipped AI: Wanderlust's trip planner uses Google Gemini to turn real listings into day-by-day itineraries, with a deterministic fallback when no API key is configured.",
       "• Shipped proof: this portfolio's AI agent is grounded in a verified fact sheet with cited sources and a deterministic fallback.",
       `He is open to SDE and full-stack internships or new-grad roles starting in 2027 — and would bring that AI toolkit to a full-stack team. Resume: ${profile.resumeUrl} · ${profile.email}`,
     ].join("\n");
@@ -303,7 +287,7 @@ function experienceAnswer() {
   return [
     "Manoj doesn't list formal internship or employment history yet — he graduates with his B.Tech in CSE in 2027.",
     "",
-    "What he does have is four production projects built and deployed end to end, 955+ DSA problems solved, and certifications from IBM, AWS, Smart Interviews and NPTEL (IIT Kharagpur).",
+    "What he does have is two live products — CareOS and Wanderlust, both rebuilt and shipped in 2026 — plus 900+ DSA problems solved and certifications from IBM, AWS, Smart Interviews and NPTEL (IIT Kharagpur).",
     "",
     `He's open to SDE and full-stack internships or new-grad roles starting in 2027. For role details, email ${profile.email} or message him on WhatsApp (${profile.whatsapp}).`,
   ].join("\n");
@@ -325,7 +309,7 @@ function resumeAnswer() {
   return [
     `Manoj's one-page resume is available as a PDF: ${profile.resumeUrl}`,
     "",
-    "It covers his B.Tech CSE background at Parul University (CGPA 7.64), four projects, DSA record, certifications and contact details. Use the Download résumé button in the header or hero.",
+    "It covers his B.Tech CSE background at Parul University (CGPA 7.64), his CareOS and Wanderlust projects, DSA record, certifications and contact details. Use the View résumé button to read it in the browser, or Download résumé to save a copy — both are in the header, hero and contact section.",
   ].join("\n");
 }
 
@@ -343,16 +327,16 @@ function dsaAnswer(text) {
   if (includesAny(text, ["leetcode", "lc"])) {
     return [
       "Peak LeetCode rating: 1666, earned across 30+ rated contests.",
-      "He has also solved 955+ DSA problems across LeetCode, GFG, HackerRank, Codeforces and CodeChef.",
+      "He has also solved 900+ DSA problems across LeetCode, GFG, HackerRank, Codeforces and CodeChef.",
       `Profile: ${profile.leetcode}`,
     ].join("\n");
   }
   if (includesAny(text, ["codechef"])) {
     return [
-      "CodeChef max rating: 1386 across 17 rated contests.",
+      "CodeChef max rating: 1386 across 17 rated contests (current 1382).",
       `Profile: ${profile.codechef}`,
       "",
-      "Across all platforms he has solved 955+ DSA problems, with a 266+ day coding streak and 7 Codolio badges.",
+      "Across all platforms he has solved 900+ DSA problems, with a 150+ day coding streak and 7 Codolio badges.",
     ].join("\n");
   }
   const profileAliases = {
@@ -370,7 +354,7 @@ function dsaAnswer(text) {
       `${profileMatch.name} profile: ${profileMatch.href}`,
       `Handle: ${profileMatch.handle}`,
       "",
-      `No separate ${profileMatch.name} rating is listed on the site — the verified numbers are 955+ DSA problems solved across platforms, 266+ day coding streak and 7 Codolio badges.`,
+      `No separate ${profileMatch.name} rating is listed on the site — the verified numbers are 900+ DSA problems solved across platforms, 150+ day coding streak and 7 Codolio badges.`,
     ].join("\n");
   }
   return [
@@ -399,7 +383,7 @@ function skillsAnswer(text) {
       "Manoj's toolkit, grouped:",
       ...skillGroups.map((item) => `• ${item.label}: ${item.skills.join(", ")}`),
       "",
-      "His day-to-day stack is React, Next.js, TypeScript, JavaScript and Java, Node.js, Express and MongoDB, with Redis, Docker and AWS when the product needs them. He also works with LLMs, RAG, LangChain, embeddings and vector databases.",
+      "His day-to-day stack is React, Next.js, TypeScript, JavaScript and Java, Node.js, Express and MongoDB, with Docker, Kubernetes, CI/CD and AWS when the product needs them. He also works with LLMs, RAG, LangChain, embeddings and vector databases.",
     ].join("\n");
   }
   return null;
@@ -468,7 +452,7 @@ function aboutAnswer() {
   return [
     `${profile.name} is a ${profile.role.toLowerCase()} finishing his B.Tech in Computer Science at Parul University in 2027.`,
     "",
-    "He builds end-to-end web products with React, Node.js and MongoDB — four are live, including CareOS (telemedicine) and Wanderlust (rental marketplace). He has solved 955+ DSA problems and holds a peak LeetCode rating of 1666.",
+    "He builds end-to-end web products with React, Node.js and MongoDB — two are live today: CareOS (telemedicine) and Wanderlust (booking marketplace). He has solved 900+ DSA problems and holds a peak LeetCode rating of 1666.",
     "",
     `${profile.availability}. Based in ${profile.location}, originally from ${profile.hometown}.`,
   ].join("\n");
@@ -508,9 +492,9 @@ function sensitiveAnswer() {
 function helpAnswer() {
   return [
     "I can answer from Manoj's verified portfolio data:",
-    "• Projects — CareOS, Wanderlust, Rozgar Nepal and High School Youth Club, plus other public repos",
+    "• Projects — CareOS and Wanderlust, his two live products (both rebuilt in 2026)",
     "• Engineering — frontend, AI engineering, backend, data, cloud and core CS",
-    "• Proof — 955+ DSA problems, ratings, certifications and education",
+    "• Proof — 900+ DSA problems, ratings, certifications and education",
     "• Hiring — role fit, availability and how to reach Manoj",
     "",
     'Try "What has Manoj shipped?", "How was CareOS built?" or "Is he a good fit for a full-stack internship?"',
@@ -550,7 +534,9 @@ const TECH_ALIAS_OVERRIDES = {
   llms: ["llms", "llm", "large language models"],
   embeddings: ["embeddings", "embedding"],
   "vector databases": ["vector databases", "vector database", "vector db", "vector store"],
-  "github actions": ["github actions", "ci/cd", "ci cd", "cicd"],
+  "github actions": ["github actions"],
+  kubernetes: ["kubernetes", "k8s"],
+  "ci/cd": ["ci/cd", "ci cd", "cicd", "continuous integration", "continuous deployment"],
   mysql: ["mysql"],
   postman: ["postman"],
   java: ["java"],
@@ -581,6 +567,8 @@ const TECH_DISPLAY = {
   embeddings: "Embeddings",
   "vector databases": "Vector Databases",
   "github actions": "GitHub Actions",
+  kubernetes: "Kubernetes",
+  "ci/cd": "CI/CD",
   mysql: "MySQL",
   postman: "Postman",
   java: "Java",
@@ -603,7 +591,7 @@ function buildTechCatalog() {
     const key = normalizeTech(raw);
     if (!key || key.length < 2) return;
     if (!catalog.has(key)) {
-      catalog.set(key, { key, name: TECH_DISPLAY[key] || raw, aliases: new Set(), skills: new Set(), projectIds: new Set(), repoNames: new Set(), groups: new Set() });
+      catalog.set(key, { key, name: TECH_DISPLAY[key] || raw, aliases: new Set(), skills: new Set(), projectIds: new Set(), groups: new Set() });
     }
     const entry = catalog.get(key);
     entry.aliases.add(key);
@@ -617,22 +605,12 @@ function buildTechCatalog() {
       }
     }
     if (source.type === "project") entry.projectIds.add(source.id);
-    if (source.type === "repo") entry.repoNames.add(source.name);
   };
 
   skillGroups.forEach((group) => group.skills.forEach((label) => add(label, { type: "skill", label })));
   projects.forEach((project) => project.tech.forEach((label) => add(label, { type: "project", id: project.id })));
   Object.entries(TECH_ALIAS_OVERRIDES).forEach(([key]) => {
-    if (!catalog.has(key)) catalog.set(key, { key, name: TECH_DISPLAY[key] || key, aliases: new Set([key, ...TECH_ALIAS_OVERRIDES[key]]), skills: new Set(), projectIds: new Set(), repoNames: new Set(), groups: new Set() });
-  });
-  // Repos whose description mentions a catalogued technology (e.g. CineMatch AI → LangChain).
-  catalog.forEach((entry) => {
-    otherRepos.forEach((repo) => {
-      const haystack = `${repo.name} ${repo.description}`.toLowerCase();
-      if ([...entry.aliases].some((alias) => alias.length > 2 && haystack.includes(alias))) {
-        entry.repoNames.add(repo.name);
-      }
-    });
+    if (!catalog.has(key)) catalog.set(key, { key, name: TECH_DISPLAY[key] || key, aliases: new Set([key, ...TECH_ALIAS_OVERRIDES[key]]), skills: new Set(), projectIds: new Set(), groups: new Set() });
   });
   return catalog;
 }
@@ -655,8 +633,6 @@ function matchTech(text) {
 }
 
 const UNKNOWN_TECH = {
-  kubernetes: "Kubernetes",
-  k8s: "Kubernetes",
   python: "Python",
   django: "Django",
   flask: "Flask",
@@ -697,15 +673,14 @@ function unknownTechAnswer(name) {
 
 function techProjectsAnswer(entry) {
   const matchedProjects = projects.filter((project) => entry.projectIds.has(project.id));
-  const matchedRepos = otherRepos.filter((repo) => entry.repoNames.has(repo.name));
   const matchedGroups = skillGroups.filter((group) => entry.groups.has(group.id));
   const lines = [];
 
   if (matchedProjects.length) {
     lines.push(
       matchedProjects.length === 1
-        ? `One of Manoj's four shipped projects uses ${entry.name}:`
-        : `${matchedProjects.length} of Manoj's four shipped projects use ${entry.name}:`,
+        ? `One of Manoj's two live products uses ${entry.name}:`
+        : `Both of Manoj's two live products use ${entry.name}:`,
       ...matchedProjects.map(
         (project) =>
           `• ${project.title} (${project.year}) — ${project.subtitle}. Proof: ${project.proof
@@ -714,15 +689,7 @@ function techProjectsAnswer(entry) {
       )
     );
   } else {
-    lines.push(`None of Manoj's four shipped projects lists ${entry.name} in its stack.`);
-  }
-
-  if (matchedRepos.length) {
-    lines.push(
-      "",
-      matchedRepos.length === 1 ? `Public repo using ${entry.name}:` : `Public repos using ${entry.name}:`,
-      ...matchedRepos.map((repo) => `• ${repo.name} — ${repo.description}. ${repo.href}`)
-    );
+    lines.push(`Neither of Manoj's two live products lists ${entry.name} in its stack.`);
   }
 
   if (matchedGroups.length) {
@@ -898,23 +865,20 @@ function resolve(question, history = []) {
     const entry = matchTech(lower);
     if (entry) {
       const firstMatch = projects.find((item) => entry.projectIds.has(item.id));
-      const matchedRepo = otherRepos.find((repo) => entry.repoNames.has(repo.name));
       return {
         reply: techProjectsAnswer(entry),
         topic: "tech-projects",
-        extra: { entry: { ...entry, repoHref: matchedRepo?.href }, project: firstMatch },
+        extra: { entry, project: firstMatch },
       };
     }
   }
 
-  // Other repositories (before generic projects so "other projects" routes here).
-  if (includesAny(lower, ["other repo", "other repos", "other project", "other projects", "cinematch", "quickdine", "erp", "crm", "more repos", "github repos", "repositories", "side projects", "additional projects"])) {
-    const repo = findOtherRepo(lower);
-    if (repo) return { reply: otherRepoAnswer(repo), topic: "other-repo", extra: { repo } };
-    return { reply: otherReposAnswer(), topic: "other-repos" };
+  // The showcase only lists live products; point other-repo questions at GitHub.
+  if (includesAny(lower, ["other repo", "other repos", "other project", "other projects", "more repos", "github repos", "repositories", "side projects", "additional projects", "more projects", "older projects", "past projects", "cinematch", "quickdine", "mini erp"])) {
+    return { reply: otherProjectsAnswer(), topic: "other-projects" };
   }
 
-  // Year-specific milestones ("What did he ship in 2025?").
+  // Year-specific milestones ("What did he ship in 2026?").
   const yearMatch = lower.match(/\b(2023|2024|2025|2026|2027)\b/);
   if (yearMatch) {
     return { reply: projectsByYearAnswer(yearMatch[1]), topic: "projects-year", extra: { year: yearMatch[1] } };

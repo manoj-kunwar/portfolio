@@ -3,7 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "../App.jsx";
 import { profile, certifications, stats } from "../data/profile.js";
-import { projects, otherRepos } from "../data/projects.js";
+import { projects } from "../data/projects.js";
 import { skillGroups } from "../data/skills.js";
 import { codingProfiles, timeline } from "../data/journey.js";
 import {
@@ -13,12 +13,13 @@ import {
 } from "../lib/contact.js";
 
 describe("Portfolio data integrity", () => {
-  it("has four complete projects with valid links and case study content", () => {
-    expect(projects).toHaveLength(4);
-    expect(new Set(projects.map((project) => project.id)).size).toBe(4);
+  it("showcases exactly the two live products with complete case study content", () => {
+    expect(projects.map((project) => project.id)).toEqual(["careos", "wanderlust"]);
 
     projects.forEach((project) => {
       expect(project.title).toBeTruthy();
+      expect(project.year).toBe("2026");
+      expect(project.status).toBe("Live");
       expect(project.summary.length).toBeGreaterThan(40);
       expect(project.tech.length).toBeGreaterThanOrEqual(5);
       expect(project.proof).toHaveLength(3);
@@ -28,17 +29,23 @@ describe("Portfolio data integrity", () => {
       expect(project.cover).toMatch(/^\/assets\/.+\.webp$/);
       expect(project.liveUrl).toMatch(/^https:\/\//);
       expect(project.githubUrl).toMatch(/^https:\/\/github\.com\/manoj-kunwar\//);
+      expect(project.liveLinks.length).toBeGreaterThanOrEqual(2);
     });
 
-    expect(projects.find((project) => project.id === "wanderlust").githubUrl).toBe(
-      "https://github.com/manoj-kunwar/Wanderlust"
-    );
-    expect(projects.find((project) => project.id === "careos").githubUrl).toBe(
-      "https://github.com/manoj-kunwar/CareOS"
-    );
+    const careos = projects.find((project) => project.id === "careos");
+    const wanderlust = projects.find((project) => project.id === "wanderlust");
+    expect(careos.githubUrl).toBe("https://github.com/manoj-kunwar/CareOS");
+    expect(careos.liveUrl).toBe("https://doctor-and-patient.vercel.app/");
+    expect(wanderlust.githubUrl).toBe("https://github.com/manoj-kunwar/Wanderlust");
+    expect(wanderlust.liveUrl).toBe("https://wanderlust-pdro.onrender.com/");
+    expect(wanderlust.liveHost).toBe("wanderlust-pdro.onrender.com");
+    expect(JSON.stringify(wanderlust)).not.toMatch(/StayNest|staynest-btlq/i);
+    // Facts must stay truthful: no unbuilt CareOS features, no missing Wanderlust booking engine.
+    expect(JSON.stringify(careos)).not.toMatch(/prescription|pharmacy|payment/i);
+    expect(wanderlust.summary).toMatch(/booking/i);
   });
 
-  it("keeps profile, skills, journey and other repositories populated", () => {
+  it("keeps profile, skills and journey populated without retired projects", () => {
     expect(profile.email).toBe("manojkunwar626@gmail.com");
     expect(profile.resumeUrl).toBe("/resume.pdf");
     expect(profile.github).toContain("github.com/manoj-kunwar");
@@ -55,17 +62,28 @@ describe("Portfolio data integrity", () => {
     expect(skillGroups.length).toBeGreaterThanOrEqual(6);
     skillGroups.forEach((group) => expect(group.skills.length).toBeGreaterThanOrEqual(5));
     const allSkills = skillGroups.flatMap((group) => group.skills);
-    ["TypeScript", "Java", "LLMs", "RAG", "LangChain", "Embeddings", "Vector Databases"].forEach(
-      (skill) => expect(allSkills).toContain(skill)
-    );
+    [
+      "TypeScript",
+      "Java",
+      "LLMs",
+      "RAG",
+      "LangChain",
+      "Embeddings",
+      "Vector Databases",
+      "Kubernetes",
+      "CI/CD",
+    ].forEach((skill) => expect(allSkills).toContain(skill));
     const aiGroup = skillGroups.find((group) => group.id === "ai");
     expect(aiGroup.label).toBe("AI Engineering");
     expect(aiGroup.skills).toEqual(["LLMs", "RAG", "LangChain", "Embeddings", "Vector Databases"]);
 
     expect(timeline.length).toBe(4);
+    expect(timeline.map((item) => item.year)).toEqual(["2023", "2024", "2026", "Now"]);
     expect(codingProfiles.length).toBe(8);
     codingProfiles.forEach((item) => expect(item.href).toMatch(/^https:\/\//));
-    expect(otherRepos).toHaveLength(3);
+
+    const dataDump = JSON.stringify({ projects, timeline, profile });
+    expect(dataDump).not.toMatch(/Rozgar|High School Youth Club|youth_club|CineMatch|QuickDine|Mini ERP/);
   });
 
   it("reports resume-verified metrics without unverified claims", () => {
@@ -73,7 +91,7 @@ describe("Portfolio data integrity", () => {
     const dsa = stats.find((stat) => stat.id === "dsa");
     expect(leetcode.value).toBe(1666);
     expect(leetcode.detail).toBe("30+ rated contests");
-    expect(dsa.value).toBe(955);
+    expect(dsa.value).toBe(900);
     expect(dsa.detail).not.toMatch(/six/i);
   });
 });
@@ -90,11 +108,28 @@ describe("Hero and navigation", () => {
     const workLink = screen.getByRole("link", { name: /see selected work/i });
     expect(workLink).toHaveAttribute("href", "#work");
 
-    const resumeLinks = screen.getAllByRole("link", { name: /résumé/i });
-    expect(resumeLinks.length).toBeGreaterThanOrEqual(3);
-    resumeLinks.forEach((link) => {
+    // Hero mini-cards preview only the two live products.
+    const liveCards = screen.getByText(/live right now/i).parentElement;
+    expect(within(liveCards).getByText(/^CareOS/)).toBeInTheDocument();
+    expect(within(liveCards).getByText(/^Wanderlust/)).toBeInTheDocument();
+    expect(within(liveCards).queryByText(/Rozgar|Youth/i)).not.toBeInTheDocument();
+
+    // Download résumé links save the PDF with a stable filename.
+    const downloadLinks = screen.getAllByRole("link", { name: /download résumé/i });
+    expect(downloadLinks.length).toBeGreaterThanOrEqual(3);
+    downloadLinks.forEach((link) => {
       expect(link).toHaveAttribute("href", "/resume.pdf");
       expect(link).toHaveAttribute("download", "Manoj-Kunwar-Resume.pdf");
+    });
+
+    // View résumé links open the PDF in a new tab without forcing a download.
+    const viewLinks = screen.getAllByRole("link", { name: /view résumé/i });
+    expect(viewLinks.length).toBeGreaterThanOrEqual(3);
+    viewLinks.forEach((link) => {
+      expect(link).toHaveAttribute("href", "/resume.pdf");
+      expect(link).not.toHaveAttribute("download");
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
     });
 
     expect(screen.getByRole("link", { name: /ask my ai/i })).toHaveAttribute(
@@ -124,7 +159,7 @@ describe("Hero and navigation", () => {
 });
 
 describe("Selected work and case studies", () => {
-  it("lists all four projects with live and source links", () => {
+  it("lists both live products with live and source links, and nothing older", () => {
     render(<App />);
 
     projects.forEach((project) => {
@@ -135,6 +170,14 @@ describe("Selected work and case studies", () => {
       expect(live).toHaveAttribute("href", project.liveUrl);
       expect(source).toHaveAttribute("href", project.githubUrl);
     });
+
+    ["CareOS", "Wanderlust"].forEach((title) => {
+      expect(screen.getByRole("heading", { name: title, exact: true })).toBeInTheDocument();
+    });
+    expect(screen.queryByText(/Rozgar/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/High School Youth Club/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/CineMatch|QuickDine|Mini ERP/i)).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /^read the .+ case study$/i })).toHaveLength(2);
   });
 
   it("opens the CareOS case study, locks scroll and closes with Escape", async () => {
@@ -155,16 +198,18 @@ describe("Selected work and case studies", () => {
     expect(document.body.style.overflow).not.toBe("hidden");
   });
 
-  it("opens a secondary project sheet and closes with the close button", async () => {
+  it("opens the Wanderlust case study and closes with the close button", async () => {
     const user = userEvent.setup();
     render(<App />);
 
     await user.click(
-      screen.getByRole("button", { name: /read the rozgar nepal case study/i })
+      screen.getByRole("button", { name: /read the wanderlust case study/i })
     );
 
-    const dialog = screen.getByRole("dialog", { name: /rozgar nepal/i });
-    expect(within(dialog).getByText("One application per role")).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog", { name: /wanderlust/i });
+    expect(within(dialog).getByText("Overlap-proof bookings")).toBeInTheDocument();
+    expect(within(dialog).getByText("Engineering highlights")).toBeInTheDocument();
+    expect(within(dialog).getAllByText(/booking engine/i).length).toBeGreaterThan(0);
 
     const closeButton = within(dialog)
       .getAllByRole("button", { name: /close case study/i })

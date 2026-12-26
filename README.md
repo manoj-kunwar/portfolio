@@ -1,6 +1,8 @@
 # Manoj Kunwar — Personal Developer Portfolio
 
-A premium, mobile-first developer portfolio for **Manoj Kunwar**, a full-stack engineer building production web products with React, Node.js and MongoDB. The site presents real, resume-verified work — CareOS, Wanderlust, Rozgar Nepal and the High School Youth Club platform — with interactive case studies, a technical toolkit, competitive-programming records, certifications, a **grounded AI agent**, and a contact form that **delivers email through a configured provider and sends WhatsApp messages in one tap**.
+A gallery-grade, mobile-first developer portfolio for **Manoj Kunwar**, a full-stack engineer building production web products with React, Node.js and MongoDB. The site showcases his two recently rebuilt, live products — **CareOS** and **Wanderlust** — with interactive case studies, a technical toolkit, competitive-programming records, certifications, a **grounded AI agent**, and a contact form that **delivers email through a configured provider and sends WhatsApp messages in one tap**.
+
+The design is dark-first and art-directed: obsidian ink surfaces, warm bone paper, an acid-lime accent, self-hosted Geist paired with Instrument Serif, numbered chapters, subtle grid textures, and restrained hover/reveal motion. CareOS and Wanderlust each carry their own tint (sage and peach) so the two case studies read as distinct gallery pieces.
 
 **Live site:** [portfolio-three-ashen-84.vercel.app](https://portfolio-three-ashen-84.vercel.app/)
 
@@ -10,14 +12,14 @@ A premium, mobile-first developer portfolio for **Manoj Kunwar**, a full-stack e
 
 Visitors can explore:
 
-- A concise introduction and verified headline numbers, including 955+ DSA problems solved and a 7.64 CGPA at Parul University.
-- Four production projects with live and source links, plus a full case-study sheet for each (problem, contribution, engineering highlights, architecture flow and stack).
-- Background, education, four certifications (IBM, AWS, Smart Interviews and NPTEL IoT) and a from-first-year-to-now journey timeline.
+- A dark hero with a concise introduction, availability, verified headline numbers (2 live products shipped, 900+ DSA problems solved, peak LeetCode 1666, 7.64 CGPA) and live-product preview cards.
+- **Two live products** — [CareOS](https://doctor-and-patient.vercel.app/) and [Wanderlust](https://wanderlust-pdro.onrender.com/) — with live and source links, secondary deployable links and a full case-study sheet for each (problem, contribution, engineering highlights, architecture flow and stack). Older experiments live only behind a single "More on GitHub" link.
+- Background, education, four certifications (IBM, AWS, Smart Interviews and NPTEL IoT) and a journey timeline that runs from 2023 foundations to the 2026 CareOS and Wanderlust relaunch.
 - An interactive technical toolkit grouped into Frontend, AI Engineering, Backend, Data, Cloud & DevOps and Core CS — including TypeScript, Java, LLMs, RAG, LangChain, Embeddings and Vector Databases.
 - Eight competitive-programming profile links and contest results.
 - A **grounded AI agent** with a topic launchpad, suggested starters, follow-up questions, cited sources and copy-ready answers. It covers projects and comparisons, AI/LLM work, technology-to-project lookups, role fit, DSA, certifications, education and availability — using only verified portfolio data.
 - A **contact form built to send for real**: `POST /api/contact` delivers email through Resend, Web3Forms or Formspree when a provider key is configured, and returns an honest error (never a fake success) with WhatsApp, `mailto:` and copy-message fallbacks when email delivery is unavailable. **Send on WhatsApp** opens a click-to-chat with the composed message pre-filled.
-- A prominent **résumé download** in the header, hero, AI section and footer, plus labelled GitHub, LinkedIn, LeetCode, CodeChef and WhatsApp links.
+- A prominent **résumé** — view the latest one-page PDF in a new tab or download it — from the header, hero, AI section and footer, plus labelled GitHub, LinkedIn, LeetCode, CodeChef and WhatsApp links.
 
 All personal details, project metrics and links come from Manoj's resume, existing portfolio content and public repositories. No companies, experience, statistics or testimonials were invented.
 
@@ -47,22 +49,26 @@ All screenshots are captured from the current build of this project.
 | --- | --- |
 | ![Projects section](docs/screenshots/projects.png) | ![About section](docs/screenshots/about.png) |
 
+| Journey and competitive programming | Wanderlust case study |
+| --- | --- |
+| ![Journey and competitive programming](docs/screenshots/journey.png) | ![Wanderlust case study sheet](docs/screenshots/case-study.png) |
+
 ---
 
 ## Features
 
-- **Premium responsive design** — warm editorial palette, Geist + Instrument Serif typography, consistent tokens for radius, spacing, borders and shadows.
-- **Sticky navigation** — active-section indicator, scroll-progress accent line, skip-to-content link and a five-tab floating mobile dock (Home, Work, AI, About, Contact) with 44px+ touch targets.
-- **Hero section** — name, role, availability, primary CTAs (`See selected work`, `Download résumé`, `Ask my AI`), a row of labelled profile links and a black-and-white studio portrait composition with verified metrics.
-- **Verified stats band** — production apps shipped, DSA problems solved, peak LeetCode rating and CGPA.
-- **Selected work** — two large featured project rows and two compact project cards with domain, year, proof points and technology tags.
-- **Interactive case-study sheet** — bottom sheet on mobile and centred modal on desktop with focus trapping, Escape/backdrop close, scroll lock and real project links.
+- **Gallery-grade responsive design** — dark-first palette (obsidian ink `#0B0D0C`, warm bone `#F3F0E8`, acid-lime `#C9F24D` with a readable deep accent for light surfaces), Geist + Instrument Serif typography, numbered chapters, grid/dot textures, and consistent tokens for radius, spacing, borders and shadows.
+- **Floating navigation** — a dark glass pill header with a lime active pill, scroll-progress bar, skip-to-content link, a résumé download (icon-only below `lg`, labelled from `lg` up) and a "Let's talk" CTA from `lg` up — hidden at 768–1023px so the pill never clips a control — plus a five-tab floating mobile dock (Home, Work, AI, About, Contact) with 44px+ touch targets.
+- **Hero section** — dark stage with name, availability pill, primary CTAs (`See selected work`, `View résumé` / `Download` segmented control, `Ask my AI`), labelled profile links, a rotated studio portrait card with a spinning badge, and live-product mini cards for CareOS and Wanderlust.
+- **Verified stats band** — Live products shipped (2 — CareOS & Wanderlust), DSA problems solved, peak LeetCode rating and CGPA.
+- **Selected work** — two large alternating gallery rows (CareOS on sage, Wanderlust on peach) with live status, year, domain, proof points, technology tags, secondary deployable links and a single "More on GitHub" link instead of a retired-project strip.
+- **Interactive case-study sheet** — bottom sheet on mobile and centred modal on desktop with focus trapping, Escape/backdrop close, scroll lock, real project links and the extra deployables for each product.
 - **About section** — studio portrait, story, engineering values, education card and four credential links: IBM Artificial Intelligence Fundamentals, AWS Cloud Practitioner Essentials & Cloud Foundations, Smart Coder Diamond (Smart Interviews) and NPTEL Elite in Introduction to Internet of Things (IIT Kharagpur).
-- **Journey and competitive programming** — timeline of milestones, contest statistics, achievements and eight profile links.
+- **Journey and competitive programming** — four-milestone timeline (2023 foundation, 2024 first production build of Wanderlust v1, 2026 CareOS + Wanderlust relaunch, Now) beside a dark competitive-programming card with contest statistics, achievements and eight profile links.
 - **Technical toolkit** — keyboard-accessible tabs (arrow keys, Home/End) across six skill groups — Frontend, AI Engineering, Backend, Data, Cloud & DevOps and Core CS — with no invented proficiency bars. The AI Engineering group covers LLMs, RAG, LangChain, Embeddings and Vector Databases; TypeScript sits in Frontend and Java in Core CS.
 - **AI agent** — chat UI with a six-topic launchpad (Projects, Tech stack, AI & LLM, DSA record, Role fit, Certifications), six starter suggestions, typing indicator, Enter-to-send / Shift+Enter newline, reset and grounded provider label.
   - **Rich, cited replies** — answers render paragraphs, bullets and clickable URLs/emails, with copy-answer feedback, verified source chips (case study, live app, source code, profile or credential) and context-aware follow-up questions. A compact "how it works" strip explains Ask → Retrieve → Cite.
-  - **Deeper grounded engine** — the deterministic knowledge engine (`src/lib/agentEngine.js` + `src/lib/agentMeta.js`) built from the same verified data that powers the site (`provider: "knowledge"`) handles project deep-dives and comparisons, technology-to-project lookups ("Which projects use Redis?"), AI/LLM work (including CineMatch AI and IBM AI Fundamentals), per-certification detail, frontend/backend/AI role-fit answers, year milestones, and context follow-ups. It answers honestly when a technology is not listed, resists prompt-injection attempts, and never invents experience or features.
+  - **Deeper grounded engine** — the deterministic knowledge engine (`src/lib/agentEngine.js` + `src/lib/agentMeta.js`) built from the same verified data that powers the site (`provider: "knowledge"`) handles deep-dives and comparisons for CareOS and Wanderlust, technology-to-project lookups ("Which projects use Redis?"), AI/LLM work (Wanderlust's Google Gemini trip planner with deterministic fallback, the grounded portfolio agent and IBM AI Fundamentals), per-certification detail, frontend/backend/AI role-fit answers, year milestones, and context follow-ups. Questions about other repositories get an honest "only these two live products are showcased, more lives on GitHub" answer. It answers honestly when a technology is not listed, resists prompt-injection attempts, and never invents experience or features.
   - **Structured API metadata** — `/api/agent` returns `followUps` and `sources` alongside `reply` and `provider` in every mode (local engine, hosted LLM and fallback); the browser sanitises them before rendering.
   - Optional upgrade: add a `GROQ_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` or `OPENROUTER_API_KEY` in Vercel and `/api/agent` calls that model with a strict fact-sheet system prompt. If the provider errors or times out, the endpoint falls back to the knowledge engine automatically. The browser also falls back to the local engine if `/api/agent` is unreachable.
   - The agent speaks about Manoj in the third person, never pretends to be him, never invents experience or features, and refuses private/sensitive details.
@@ -71,13 +77,13 @@ All screenshots are captured from the current build of this project.
   - **Email delivery requires a provider key.** No email credentials are committed to this repository. With no key configured, the endpoint returns `503 EMAIL_NOT_CONFIGURED` immediately; add a `RESEND_API_KEY` (or Web3Forms/Formspree credentials) in Vercel to switch the same button live with no code changes.
   - **Send on WhatsApp** builds a `https://wa.me/916355499709?text=…` click-to-chat link with the composed draft. Validation must pass first, then WhatsApp opens with the message ready for the visitor to press send.
   - Direct copy-email and `mailto:` actions remain available.
-- **Résumé download** — header, hero, AI section and footer links use `download="Manoj-Kunwar-Resume.pdf"` pointing at `public/resume.pdf`.
-- **Responsive footer** — branding, navigation, social (GitHub, LinkedIn, LeetCode, CodeChef, WhatsApp) and contact links, résumé download, copyright and back-to-top button.
+- **Résumé — view and download** — the latest one-page PDF at `public/resume.pdf` (900+ DSA problems, 150+ day coding streak, Java/TypeScript/Kubernetes/CI/CD, AI & LLM skills and the current Wanderlust deployment). `View résumé` opens it in a new tab (hero, AI section, footer); `Download résumé` saves it as `Manoj-Kunwar-Resume.pdf` (header, hero, AI section, footer).
+- **Dark footer** — lime monogram, oversized wordmark, navigation, social (GitHub, LinkedIn, LeetCode, CodeChef, WhatsApp) and contact links, résumé download, copyright and back-to-top button.
 - **Animation with care** — lightweight CSS/IntersectionObserver reveals, count-up stats and hover transitions; everything respects `prefers-reduced-motion`.
 - **Accessible** — semantic landmarks, labelled controls, visible focus rings, WCAG AA contrast for text and keyboard-operable dialogs/tabs.
 - **SEO and sharing** — title, meta description, canonical URL, Open Graph and Twitter cards with a generated 1200×630 `og.jpg`, JSON-LD Person/WebSite schema, sitemap, robots.txt and web manifest.
 - **Performance** — responsive WebP variants (`srcset`/`sizes`) for every project cover and the portrait, lazy loading below the fold, preloaded hero image, Fontsource self-hosted fonts, hashed vendor chunks and no animation/3D libraries.
-- **Quality gates** — oxlint, Vitest + React Testing Library (components, engine and API handlers), Playwright E2E across desktop/tablet/mobile and a GitHub Actions CI workflow.
+- **Quality gates** — oxlint, Vitest + React Testing Library (44 tests across components, the agent engine and API handlers), Playwright E2E (30 tests across desktop/tablet/mobile, including header-clipping and 320–1920px overflow checks) and a GitHub Actions CI workflow.
 
 ---
 
@@ -137,10 +143,10 @@ portfolio/
 │   │   ├── layout/                # Header, MobileDock, Footer
 │   │   ├── sections/              # Hero, StatsBand, Work, About, Journey, Toolkit, Agent, Contact
 │   │   ├── ui/                    # Logo, Reveal, CountUp, SectionHeading, BrandIcons, AgentMessage
-│   │   └── work/                  # FeaturedProject, ProjectCard, CaseStudySheet
+│   │   └── work/                  # FeaturedProject, CaseStudySheet
 │   ├── data/
 │   │   ├── profile.js             # Identity, nav, stats, education, certifications, socials
-│   │   ├── projects.js            # Case-study content for projects and other repos
+│   │   ├── projects.js            # Case-study content for CareOS and Wanderlust
 │   │   ├── skills.js              # Skill groups
 │   │   └── journey.js             # Timeline, coding stats and profiles
 │   ├── hooks/                     # useActiveSection, useReveal, useScrollLock, useScrollProgress
@@ -149,6 +155,7 @@ portfolio/
 │   │   ├── agentEngine.js         # Deterministic grounded answer engine and intent router
 │   │   ├── agentMeta.js           # Per-topic follow-up prompts and verified source links
 │   │   ├── contact.js             # Validation, mailto + WhatsApp link builders
+│   │   ├── icons.js               # Narrow lucide-react icon re-export (aliased in vite.config.js)
 │   │   ├── images.js              # Responsive image helpers
 │   │   └── scroll.js              # Smooth scrolling and clipboard helpers
 │   └── test/                      # Vitest setup, component, engine and API handler tests
@@ -246,7 +253,7 @@ npm run build
 npm run preview
 ```
 
-The build output is written to `dist/`. The current build is roughly 116 kB app JS (33 kB gzip), 181 kB React vendor JS (57 kB gzip), 16 kB icons vendor JS (6 kB gzip) and 56 kB CSS (11 kB gzip), plus self-hosted font files and static images.
+The build output is written to `dist/`. The current build is roughly 149 kB app JS (41 kB gzip), 181 kB React vendor JS (57 kB gzip), 16 kB icons vendor JS (6.4 kB gzip) and 65 kB CSS (12.2 kB gzip), plus self-hosted font files and static images. `vite.config.js` aliases `lucide-react` to `src/lib/icons.js` so only the 35 icons the site uses are resolved and bundled instead of the package's ~1,700-module barrel entry.
 
 ---
 

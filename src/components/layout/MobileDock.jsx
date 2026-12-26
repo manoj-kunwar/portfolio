@@ -29,7 +29,7 @@ export default function MobileDock({ activeSection = "home" }) {
               aria-current={isActive ? "page" : undefined}
               className={`flex h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold tracking-wide transition-colors duration-300 ${
                 isActive
-                  ? "bg-paper text-ink"
+                  ? "bg-accent text-ink"
                   : "text-paper/60 active:text-paper"
               }`}
             >
