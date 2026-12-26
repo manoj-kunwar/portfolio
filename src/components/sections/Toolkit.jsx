@@ -100,7 +100,7 @@ export default function Toolkit() {
                       <span className="whitespace-nowrap lg:whitespace-normal">{group.label}</span>
                       <span
                         className={`font-mono text-[10.5px] font-semibold ${
-                          isActive ? "text-ink/60" : "text-paper/45"
+                          isActive ? "text-ink/60" : "text-paper/60"
                         }`}
                       >
                         {String(group.skills.length).padStart(2, "0")}
